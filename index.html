@@ -3519,9 +3519,10 @@ function renderLab(){
  const btn="rounded-xl border px-3 py-2 font-bold text-sm ";
  const primary="bg-indigo-600 text-white border-indigo-600";
  const plain="bg-white text-slate-800 border-slate-200";
- const tabs=["hangul","particle","tense","listen","roleplay","sentence","register","writing"].map((m,i)=>'<button class="'+btn+(lab.mode===m?primary:plain)+'" onclick="labMode(\''+m+'\')">'+["Hangul builder","Particles","Verb tenses","Listening","Role-play","Sentence builder","Speech styles","Handwriting"][i]+'</button>').join("");
+ const tabs=["hangul","particle","tense","connect","pronunciation","number","social","listen","roleplay","sentence","register","writing"].map((m,i)=>'<button class="'+btn+(lab.mode===m?primary:plain)+'" onclick="labMode(\''+m+'\')">'+["Hangul builder","Particles","Verb tenses","Connect ideas","Pronunciation","Numbers & counters","Read the room","Listening","Role-play","Sentence builder","Speech styles","Handwriting"][i]+'</button>').join("");
  let body="";
- if(["particle","tense"].includes(lab.mode)){body=conceptBody();}
+ if(["connect","pronunciation","number","social"].includes(lab.mode)){body=deepBody();}
+ else if(["particle","tense"].includes(lab.mode)){body=conceptBody();}
  else if(["sentence","register","writing"].includes(lab.mode)){body=extraLabBody();if(lab.mode==="sentence"&&ex.checked)body+=sentenceExplanation();if(lab.mode==="register")body+=registerExplanation();}
  else if(lab.mode==="hangul"){
  const char=String.fromCharCode(44032+(lab.i*21+lab.v)*28+lab.t);
@@ -3629,11 +3630,75 @@ function detailedQuiz(q,record){
  if(!record.isCorrect)html+='<p class="text-sm"><strong>Your choice:</strong> '+chosen+'<br><strong>Best answer:</strong> '+right+'</p>';
  html+='<p class="text-sm">'+(q.enExplanation||q.explanation)+'</p>';
  if(q.level===7)html+='<p class="text-sm"><strong>Use it in context:</strong> '+q.dialogueExample+'</p><p class="text-sm">'+q.enDialogueExample+'</p><p class="text-xs">'+q.enRegisterTip+'</p>';
- else if(q.level<=2)html+='<p class="text-sm">Try changing the noun or verb in the interactive lab and compare the result.</p><button class="bg-indigo-600 text-white rounded-lg px-3 py-2 text-sm font-bold" onclick="openConcept('+q.level+')">Practice the rule →</button>';
+ else if(q.level<=3)html+='<p class="text-sm">Try changing the noun or verb in the interactive lab and compare the result.</p><button class="bg-indigo-600 text-white rounded-lg px-3 py-2 text-sm font-bold" onclick="openConcept('+q.level+')">Practice the rule →</button>';
  else html+='<p class="text-sm">Read the sentence again. Identify the clue that supports the answer before retrying.</p>';
  return html+'</section>';
 }
-function openConcept(level){switchTab("lab");labMode(level===1?"hangul":"particle")}
+function openConcept(level){const q=ALL_QUESTIONS.find(x=>x.id===state.activeQuestionId);const cat=q?.category||"";switchTab("lab");labMode(/숫자|단위/.test(cat)?"number":/시제|미래|과거/.test(cat)?"tense":/연결|조건|목적|순서|동시/.test(cat)?"connect":level===1?"hangul":level===2?"particle":"sentence")}
+
+
+const connectData=[
+["비가 많이","와서","오지만","오면","집에서 쉬었어요.","It rained heavily, so I rested at home.","-아서/어서 connects a reason to its result.","Reason","Contrast","Condition"],
+["한국어가","어렵지만","어려워서","어려우면","재미있어요.","Korean is difficult, but fun.","-지만 contrasts two facts.","Contrast","Reason","Condition"],
+["시간이","있으면","있어서","있지만","같이 영화 볼래요?","If you have time, shall we watch a movie?","-(으)면 introduces a condition.","Condition","Reason","Contrast"],
+["친구를","만나러","만나지만","만나면서","서울에 갔어요.","I went to Seoul to meet a friend.","-(으)러 expresses the purpose of movement.","Purpose","Contrast","Simultaneous action"],
+["음악을","들으면서","들으려고","들으면","산책하는 것이 제 취미예요.","Walking while listening to music is my hobby.","-(으)면서 connects simultaneous actions.","Simultaneous action","Intention","Condition"],
+["수업이","끝난 후에","끝나기 전에","끝나는 동안","복습했어요.","I reviewed after class ended.","-(으)ㄴ 후에 marks an action after another.","After","Before","During"]];
+const pronunciationData=[
+["한국어","한구거","국 + 어 → 구거","Linking · 연음","When a final ㄱ is followed by a vowel-initial syllable, its sound links to the next syllable.","Korean language"],
+["먹어요","머거요","먹 + 어 → 머거","Linking · 연음","The final ㄱ moves into the onset of 어 in pronunciation.","eat (polite)"],
+["밥을","바블","밥 + 을 → 바블","Linking · 연음","The final ㅂ links to the following vowel in 을.","rice (object)"],
+["국물","궁물","ㄱ + ㅁ → ㅇ + ㅁ","Nasalization · 비음화","Before ㅁ or ㄴ, final ㄱ is pronounced as ㅇ.","broth"],
+["앞문","암문","ㅍ + ㅁ → ㅁ + ㅁ","Nasalization · 비음화","Final ㅍ is pronounced like final ㅂ, then becomes ㅁ before ㅁ.","front door"],
+["신라","실라","ㄴ + ㄹ → ㄹ + ㄹ","Liquid assimilation · 유음화","In this word, ㄴ and ㄹ are pronounced as two ㄹ sounds.","Silla"],
+["학교","학꾜","ㄱ + ㄱ → ㄱ + ㄲ","Tensification · 된소리되기","After final ㄱ, the following ㄱ becomes tense ㄲ in this word.","school"],
+["좋다","조타","ㅎ + ㄷ → ㅌ","Aspiration · 거센소리되기","ㅎ combines with ㄷ to produce aspirated ㅌ.","to be good"],
+["같이","가치","ㅌ + 이 → 치","Palatalization · 구개음화","Final ㅌ before the vowel 이 in this ending is pronounced as ㅊ.","together"],
+["읽어요","일거요","ㄺ + 어 → ㄹ + 거","Linking · 연음","In this form of 읽다, ㄹ stays in the first syllable and ㄱ links to the vowel.","read (polite)"]];
+const numberContexts=[
+["Coffee order","Native Korean","잔","cups","커피","Use native Korean numbers with 잔. 하나, 둘, 셋, 넷 become 한, 두, 세, 네 before counters."],
+["Restaurant group","Native Korean","명","people","","Use native Korean numbers with 명 to count people."],
+["Shopping quantity","Native Korean","개","items","","Use native Korean numbers with 개 for general objects."],
+["Clock hour","Native Korean","시","o’clock","","Native Korean numbers express hours; minutes use Sino-Korean numbers."],
+["Clock minute","Sino-Korean","분","minutes","","Use Sino-Korean numbers for minutes."],
+["Price","Sino-Korean","천 원","thousand won","","Prices use Sino-Korean numbers. 천 원 means 1,000 won; omit 일 before 천."],
+["Calendar month","Sino-Korean","월","month","","Months use Sino-Korean numbers. June and October have special forms: 유월, 시월."],
+["Floor","Sino-Korean","층","floor","","Building floors generally use Sino-Korean numbers."]];
+const nativeNumbers=["한","두","세","네","다섯","여섯","일곱","여덟","아홉","열","열한","열두"];
+const sinoNumbers=["일","이","삼","사","오","육","칠","팔","구","십","십일","십이"];
+function numberForm(ctx,n){let a=ctx[1]==="Native Korean"?nativeNumbers[n-1]:sinoNumbers[n-1];if(ctx[2]==="월"&&n===6)a="유";if(ctx[2]==="월"&&n===10)a="시";if(ctx[2]==="천 원"&&n===1)a="";return (a+((ctx[2]==="월"||ctx[2]==="층"||ctx[2]==="천 원"&&n===1)?"":" ")+ctx[2]).trim()}
+const socialData=[
+["Meeting a new teacher","처음 뵙겠습니다.","안녕, 뭐 해?","처음 뵙겠습니다 means 'Nice to meet you' in a respectful first meeting.","A close friend's casual greeting is too familiar in this situation.","처음 만나서 반갑습니다."],
+["A close friend shares exciting news","대박! 진짜?","삼가 조의를 표합니다.","대박 expresses surprise or excitement in informal conversation.","The other expression offers condolences and does not fit happy news.","와, 정말 잘됐다!"],
+["Asking staff to repeat a sentence","다시 한번 말씀해 주세요.","다시 말해!","말씀 is an honorific form of 말; 주세요 makes the request polite.","A direct informal imperative may sound rude to unfamiliar staff.","죄송하지만 천천히 말씀해 주세요."],
+["Ordering food with a friend","덜 맵게 해 주세요.","맵지?","덜 means less; 해 주세요 politely requests a change.","맵지? asks for confirmation, not a change in spice level.","안 맵게 해 주실 수 있나요?"],
+["Your colleague finishes a difficult task","수고하셨어요.","잘 자!","수고하셨어요 acknowledges effort; consider workplace relationships and context.","잘 자 is an informal bedtime farewell, not a work acknowledgment.","고생 많으셨어요."],
+["A K-pop fan asks about your favorite member","제 최애는 민수예요.","저는 막차를 탔어요.","최애 means the person or character you like most; it is fandom vocabulary.","막차 means the last train or bus, unrelated to the question.","누구를 가장 좋아하세요?"],
+["A friend looks sad after an exam","괜찮아? 무슨 일이야?","축하해!","괜찮아? checks on someone; 무슨 일이야? invites them to explain.","Congratulations do not fit an obviously upsetting situation.","힘들었겠다. 이야기하고 싶어?"],
+["Leaving a restaurant after eating","잘 먹었습니다.","잘 먹겠습니다.","잘 먹었습니다 thanks the host or staff after the meal.","잘 먹겠습니다 is conventionally used before eating.","맛있게 먹었습니다. 감사합니다."]];
+let deep={connect:0,pronunciation:0,number:0,quantity:3,social:0,answer:null,reveal:false};
+function deepSelect(key,n){deep[key]=n;deep.answer=null;deep.reveal=false;renderLab()}
+function deepAnswer(n){deep.answer=n;renderLab()}
+function deepReveal(){deep.reveal=!deep.reveal;renderLab()}
+function deepNext(){let k=lab.mode;deepSelect(k,(deep[k]+1)%({connect:connectData.length,pronunciation:pronunciationData.length,number:numberContexts.length,social:socialData.length}[k]))}
+function deepHear(){let k=lab.mode;if(k==="connect"){let q=connectData[deep.connect];speakKorean(q[0]+" "+q[1]+" "+q[4])}else if(k==="pronunciation"){speakKorean(pronunciationData[deep.pronunciation][0],.8)}else if(k==="number"){let c=numberContexts[deep.number];speakKorean((c[4]+" "+numberForm(c,deep.quantity)).trim())}else{speakKorean(socialData[deep.social][1])}}
+function deepPanel(title,desc){return '<div class="border rounded-xl bg-indigo-50 p-4"><h3 class="font-bold text-xl">'+title+'</h3><p class="text-sm mt-2">'+desc+'</p></div>'}
+function deepBody(){
+ const next=exButton("Next example","deepNext()",true),hear=exButton("Listen","deepHear()");
+ if(lab.mode==="connect"){
+ const q=connectData[deep.connect],chosen=deep.answer===null?"?":q[deep.answer+1],ok=deep.answer===0;
+ return deepPanel("Connect ideas, not just words","Choose an ending to express the relationship in the English sentence. Compare how other endings change the meaning.")+
+ '<p class="font-bold">'+q[5]+'</p><div class="flex flex-wrap gap-2 items-center text-lg font-bold"><span class="bg-slate-100 p-3 rounded-lg">'+q[0]+'</span><span class="bg-indigo-100 p-3 rounded-lg">'+chosen+'</span><span class="bg-teal-50 p-3 rounded-lg">'+q[4]+'</span></div><div class="grid gap-2">'+[0,1,2].map(i=>(i+deep.connect)%3).map(i=>exButton(q[i+1]+" · "+q[i+7],"deepAnswer("+i+")",deep.answer===i)).join("")+'</div>'+(deep.answer===null?"":'<div aria-live="polite" class="border rounded-lg p-4"><strong>'+(ok?"Correct!":"This ending expresses "+q[deep.answer+7].toLowerCase()+", not the intended "+q[7].toLowerCase()+".")+'</strong><p>'+q[6]+'</p><p class="font-bold mt-2">'+q[0]+" "+q[1]+" "+q[4]+'</p></div>'+hear+(ok?next:""));
+ }
+ if(lab.mode==="pronunciation"){
+ const q=pronunciationData[deep.pronunciation];return deepPanel("From spelling to sound","Korean spelling and pronunciation can differ. Listen to the word before revealing the sound change.")+'<div class="flex flex-wrap gap-2">'+pronunciationData.map((x,i)=>exButton(x[0],"deepSelect(\'pronunciation\',"+i+")",deep.pronunciation===i)).join("")+'</div><div class="bg-slate-50 rounded-xl p-5 text-center"><p class="text-sm">Written Korean · '+q[5]+'</p><p class="text-4xl font-bold">'+q[0]+'</p></div>'+hear+exButton(deep.reveal?"Hide explanation":"Reveal sound change","deepReveal()",true)+(deep.reveal?'<div class="grid grid-cols-2 gap-2 text-center"><div class="border rounded-xl p-3"><small>Spelling</small><p class="text-3xl font-bold">'+q[0]+'</p></div><div class="border rounded-xl bg-teal-50 p-3"><small>Approximate Hangul pronunciation</small><p class="text-3xl font-bold">['+q[1]+']</p></div></div><div class="border rounded-xl p-4"><strong>'+q[3]+'</strong><p class="text-lg font-bold text-indigo-700">'+q[2]+'</p><p>'+q[4]+'</p><p class="text-xs mt-2">Audio uses browser text-to-speech; the pronunciation spelling is a guide, not a replacement for standard spelling.</p></div>'+next:"");
+ }
+ if(lab.mode==="number"){
+ const c=numberContexts[deep.number],n=deep.quantity,form=numberForm(c,n),correct=c[1]==="Native Korean"?0:1;
+ return deepPanel("Numbers in real Korean life","Choose a context and quantity. Decide which number system Korean uses, then check how the counter changes the expression.")+'<div class="flex flex-wrap gap-2">'+numberContexts.map((x,i)=>exButton(x[0],"deepSelect(\'number\',"+i+")",deep.number===i)).join("")+'</div><div class="flex gap-3 items-center justify-center">'+exButton("−","deepSelect(\'quantity\',"+Math.max(1,n-1)+")")+'<span class="text-4xl font-bold">'+n+'</span>'+exButton("+","deepSelect(\'quantity\',"+Math.min(12,n+1)+")")+'<span>'+c[3]+'</span></div><div class="grid grid-cols-2 gap-2">'+exButton("Native Korean","deepAnswer(0)",deep.answer===0)+exButton("Sino-Korean","deepAnswer(1)",deep.answer===1)+'</div>'+(deep.answer===null?"":'<div aria-live="polite" class="border rounded-xl p-4"><strong>'+(deep.answer===correct?"Correct!":"Not quite. Use "+c[1]+" numbers here.")+'</strong><p class="text-3xl font-bold text-indigo-700 mt-2">'+(c[4]+" "+form).trim()+'</p><p>'+c[5]+'</p><p class="text-xs mt-2">Compare: native '+nativeNumbers[n-1]+' (counter form) · Sino-Korean '+sinoNumbers[n-1]+'</p></div>'+hear+next);
+ }
+ const q=socialData[deep.social],ok=deep.answer===0;return deepPanel("Read the room · 눈치","Choose language that fits the relationship and situation. Learn why a grammatically possible expression may still be inappropriate.")+'<p class="font-bold text-lg">'+q[0]+'</p><div class="grid gap-2">'+[0,1].map(i=>(i+deep.social)%2).map(i=>exButton(q[i+1],"deepAnswer("+i+")",deep.answer===i)).join("")+'</div>'+(deep.answer===null?"":'<div aria-live="polite" class="rounded-xl border p-4"><strong>'+(ok?"Good choice!":"Think about the relationship and situation.")+'</strong><p class="mt-2">'+q[3]+'</p><p class="mt-2">'+q[4]+'</p><p class="mt-2 font-bold">Another natural expression: '+q[5]+'</p></div>'+hear+(ok?next:""));
+}
 
 // Initialize App
     window.addEventListener("DOMContentLoaded", () => {

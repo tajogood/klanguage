@@ -190,7 +190,7 @@
           <span class="text-xs text-slate-400 hidden sm:inline">단축키: <kbd class="px-1.5 py-0.5 bg-white border rounded text-slate-600">1~4</kbd> 보기 선택 · <kbd class="px-1.5 py-0.5 bg-white border rounded text-slate-600">Enter</kbd> 다음 문제</span>
         </div>
 
-        <button onclick="switchTab('kculture')" class="mb-3 bg-amber-100 border border-amber-300 rounded-xl px-4 py-3 font-bold text-amber-900 w-full text-left">Explore K-Culture → Any level welcome</button><div id="level-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <button onclick="switchTab('kculture')" class="mb-3 bg-amber-100 border border-amber-300 rounded-xl px-4 py-3 font-bold text-amber-900 w-full text-left">Explore K-Culture → Any level welcome</button><button onclick="launchCourse()" class="w-full text-left rounded-xl bg-indigo-700 text-white p-4 mb-3">Start a guided Korean course →</button><div id="level-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
           <!-- Rendered dynamically -->
         </div>
       </div>
@@ -3050,7 +3050,7 @@ const ALL_QUESTIONS = [...STANDARD_QUESTIONS, ...LEVEL7_KCULTURE_ITEMS];
       if (!q || state.progress.solved[qId]) return;
 
       const isCorrect = optionIdx === q.answer;
-      adaptiveLog(quizSkill(q),"quiz-"+qId,isCorrect);
+      
       state.progress.solved[qId] = {
         selected: optionIdx,
         isCorrect,
@@ -3496,7 +3496,7 @@ const labInitials = [..."ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍ�
 const labVowels = [..."ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ"];
 const labFinals = ["없음",..."ㄱㄲㄳㄴㄵㄶㄷㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅄㅅㅆㅇㅈㅊㅋㅌㅍㅎ"];
 const labTargets=["가","나","문","밥","한","국","꽃","책","강","물","집","사"];
-let lab={mode:"adaptive",i:0,v:0,t:0,target:0,listen:0,choice:null,scene:0,step:0,reply:null};
+let lab={mode:"courses",i:0,v:0,t:0,target:0,listen:0,choice:null,scene:0,step:0,reply:null};
 const listening=[
 ["지하철역이 어디예요?", "Where is the subway station?", "When is the last train?", "How much is it?", "Where is the hotel?"],
 ["따뜻한 커피 한 잔 주세요.","One hot coffee, please.","Two iced coffees, please.","No coffee, please.","One glass of water, please."],
@@ -3512,7 +3512,7 @@ const scenarios=[
 {title:"🍲 Restaurant",steps:[["어떤 메뉴로 드릴까요?","What would you like?","비빔밥 하나 주세요.","사진을 찍었어요.","공연이 끝났어요.","하나 주세요 requests one item."],["맵게 해 드릴까요?","Would you like it spicy?","덜 맵게 해 주세요.","먼저 가세요.","책을 읽어요.","덜 means less; 덜 맵게 means less spicy."]]},
 {title:"🎤 K-pop concert",steps:[["응원봉 있으세요?","Do you have a light stick?","네, 여기 있어요.","두 잔 주세요.","비가 와요.","있어요 means have or exist."],["좌석이 어디예요?","Where is your seat?","표를 확인해 볼게요.","떡국을 먹어요.","잘 자요.","확인해 볼게요 means I'll check."]]},
 {title:"💄 Beauty shop",steps:[["어떤 제품을 찾으세요?","What product are you looking for?","건성 피부용 크림을 찾고 있어요.","기차를 타요.","반찬 더 주세요.","건성 피부 means dry skin."],["테스트해 보시겠어요?","Would you like to try it?","네, 손등에 발라 봐도 돼요?","내일 학교에 가요.","환승할게요.","-아/어 봐도 돼요? asks permission to try."]]}];
-function labMode(m){if(lab.mode==="speech"&&m!=="speech")speechStop();lab.mode=m;if(m==="adaptive")smart.topic="";renderLab()}
+function labMode(m){if(lab.mode==="speech"&&m!=="speech")speechStop();route.c=-1;route.done=false;lab.mode=m;renderLab()}
 function labPick(k,n){lab[k]=n;renderLab()}
 function labNext(){if(lab.mode==="hangul"){lab.target=(lab.target+1)%labTargets.length;lab.i=lab.v=lab.t=0;}else if(lab.mode==="listen"){lab.listen=(lab.listen+1)%listening.length;lab.choice=null;}else{if(lab.reply!==0)return;lab.step++;if(lab.step>=scenarios[lab.scene].steps.length){lab.step=0;lab.scene=(lab.scene+1)%scenarios.length;}lab.reply=null;}renderLab()}
 function labScene(n){lab.scene=n;lab.step=0;lab.reply=null;renderLab()}
@@ -3521,9 +3521,9 @@ function renderLab(){
  const btn="rounded-xl border px-3 py-2 font-bold text-sm ";
  const primary="bg-indigo-600 text-white border-indigo-600";
  const plain="bg-white text-slate-800 border-slate-200";
- const tabs=["adaptive","hangul","particle","tense","connect","pronunciation","number","social","listen","dictation","speech","roleplay","sentence","register","writing","mission","structure","transfer"].map((m,i)=>'<button class="'+btn+(lab.mode===m?primary:plain)+'" onclick="labMode(\''+m+'\')">'+["Personal review","Hangul builder","Particles","Verb tenses","Connect ideas","Pronunciation","Numbers & counters","Read the room","Listening","Dictation","Speaking practice","Role-play","Sentence builder","Speech styles","Handwriting","Culture missions","Sentence anatomy","Apply your skills"][i]+'</button>').join("");
+ const tabs=["courses","hangul","particle","tense","connect","pronunciation","number","social","listen","dictation","speech","roleplay","sentence","register","writing","mission","structure","transfer"].map((m,i)=>'<button class="'+btn+(lab.mode===m?primary:plain)+'" onclick="labMode(\''+m+'\')">'+["Guided courses","Hangul builder","Particles","Verb tenses","Connect ideas","Pronunciation","Numbers & counters","Read the room","Listening","Dictation","Speaking practice","Role-play","Sentence builder","Speech styles","Handwriting","Culture missions","Sentence anatomy","Apply your skills"][i]+'</button>').join("");
  let body="";
- if(["adaptive","dictation","speech"].includes(lab.mode)){body=smartBody();}
+ if(lab.mode==="courses"){body=courseBody();}else if(["adaptive","dictation","speech"].includes(lab.mode)){body=smartBody();}
  else if(["mission","structure","transfer"].includes(lab.mode)){body=advancedBody();}
  else if(["connect","pronunciation","number","social"].includes(lab.mode)){body=deepBody();}
  else if(["particle","tense"].includes(lab.mode)){body=conceptBody();}
@@ -3542,7 +3542,7 @@ function renderLab(){
  const sc=scenarios[lab.scene],q=sc.steps[lab.step],order=[0,1,2].map(n=>(n+lab.scene+lab.step)%3);
  body='<div class="flex flex-wrap gap-2">'+scenarios.map((x,n)=>'<button class="'+btn+(lab.scene===n?primary:plain)+'" onclick="labScene('+n+')">'+x.title+'</button>').join("")+'</div><h3 class="font-bold">'+sc.title+' · '+(lab.step+1)+' / '+sc.steps.length+'</h3><div class="bg-indigo-50 rounded-xl p-5"><p class="text-xl font-bold">'+q[0]+'</p><p class="text-sm">'+q[1]+'</p><button class="'+btn+plain+'" onclick="labSpeak()">🔊 Listen</button></div><div class="grid gap-2">'+order.map(n=>'<button class="text-left '+btn+(lab.reply===n?primary:plain)+'" onclick="labPick(\'reply\','+n+')">'+q[n+2]+'</button>').join("")+'</div>'+(lab.reply===null?"":'<p aria-live="polite" class="p-3 bg-slate-100 rounded-xl">'+(lab.reply===0?"Correct! "+q[5]:"Try again. Choose a reply that fits the situation.")+'</p><button '+(lab.reply!==0?"disabled":"")+' class="'+btn+primary+'" onclick="labNext()">Continue →</button>');
  }
- document.getElementById("lab-content").innerHTML='<div class="flex flex-wrap gap-2 mb-4">'+tabs+'</div><div class="bg-white border border-slate-200 rounded-2xl p-5 space-y-4">'+body+'</div>';
+ document.getElementById("lab-content").innerHTML='<div class="flex flex-wrap gap-2 mb-4">'+tabs+'</div>'+courseFrame()+'<div class="bg-white border border-slate-200 rounded-2xl p-5 space-y-4">'+body+'</div>';
  if(lab.mode==='writing')bindTrace();
 }
 
@@ -3778,6 +3778,35 @@ function smartBody(){
  if(lab.mode==="dictation"){let q=dictationData[smart.dict],ok=normalizedKorean(q[0])===normalizedKorean(smart.draft);return deepPanel("Listen and write","Listen to Korean and type what you hear. Use your device’s Korean keyboard. Spacing and punctuation are ignored for the character comparison, but the model answer shows standard spacing.")+'<p class="font-bold">Sentence '+(smart.dict+1)+' / '+dictationData.length+'</p>'+b("Play audio","dictHear(.93)",true)+b("Slow audio","dictHear(.65)")+'<label for="dict-input" class="block font-bold">Your Korean sentence</label><textarea id="dict-input" class="w-full border rounded-xl p-3 text-lg" rows="2" oninput="dictDraft(this.value)" autocomplete="off" spellcheck="false" lang="ko">'+safeLab(smart.draft)+'</textarea>'+b("Check","dictCheck()",true)+'<div id="dict-feedback">'+(smart.checked?'<div class="border rounded-xl p-4 space-y-2"><strong>'+(ok?"Correct characters!":"Compare the characters.")+'</strong><p class="text-xl font-bold">'+q[0]+'</p><p>'+q[1]+'</p>'+diffView(q[0],smart.draft)+'<p>'+q[2]+'</p><p>'+q[3]+'</p></div>'+b("Next sentence","dictNext()",true):"")+'</div>';}
  const q=dictationData[smart.speech];return deepPanel("Listen, repeat and compare","Practice speaking aloud. If your browser supports Korean speech recognition, compare its transcript to the target. This is not a pronunciation score; recognition errors can come from the microphone, noise or the recognition service.")+'<p class="text-3xl font-bold">'+q[0]+'</p><p>'+q[1]+'</p><p class="text-sm">'+q[2]+'</p>'+b("Hear example","speechHear()",true)+(smart.listening?b("Stop microphone","speechCancel()"):b("Start microphone","speechStart()"))+'<p class="text-xs">Microphone permission is required. Browser speech recognition may send audio to its provider; this site does not store audio.</p><p aria-live="polite">'+safeLab(smart.speechStatus)+'</p>'+(smart.transcript?'<div class="border rounded-xl p-4"><strong>Recognized text</strong><p class="text-xl">'+safeLab(smart.transcript)+'</p>'+diffView(q[0],smart.transcript)+'</div>':"")+b("Next phrase","speechNext()",true);
 }
+
+
+const courseData=[["First Korean sounds","Beginner",[["Build 가","hangul",0],["Trace ㄱ","writing",0],["Hear 한국어","pronunciation",0]],["Combine ㄱ and ㅏ.","가","고","나","ㅏ goes to the right of ㄱ."]],["Order at a Korean café","Beginner",[["Explore counters","number",0],["Build a request","sentence",3],["Write a request","dictation",5],["Café conversation","mission",0],["Apply counters","transfer",5]],["Order four cups of tea.","차 네 잔 주세요.","차 사 잔 주세요.","차 넷 잔 주세요.","넷 becomes 네 before 잔."]],["Travel by subway","Beginner",[["Compare 에 and 에서","particle",3],["Analyze destination","structure",3],["Listen to a question","listen",0],["Subway conversation","mission",1],["Apply location particles","transfer",7]],["Say you wait at the station.","역에서 기다려요.","역에 기다려요.","역을 기다려요.","에서 marks an activity location."]],["Yesterday and tomorrow","Beginner",[["Explore verb tenses","tense",2],["Analyze a past sentence","structure",0],["Write what you hear","dictation",3],["Say a future plan","speech",4],["Apply past tense","transfer",2]],["Say you ate rice yesterday.","어제 밥을 먹었어요.","어제 밥을 먹어요.","어제 밥을 먹을 거예요.","-었어요 marks past time."]],["Reasons and conditions","Intermediate",[["Compare endings","connect",0],["Analyze a reason","structure",5],["Write a condition","dictation",7],["Apply a condition","transfer",3]],["If you have time, call me.","시간이 있으면 전화해 주세요.","시간이 있지만 전화해 주세요.","시간이 없어서 전화해 주세요.","-(으)면 introduces a condition."]],["Speak politely","Beginner",[["Compare styles","register",2],["Read the room","social",2],["Repeat a request","speech",8],["Apply a polite request","transfer",4]],["Ask a stranger to speak again.","다시 말씀해 주세요.","다시 말해!","다시 말했어?","말씀 and 주세요 express respect."]],["Korean restaurant","Beginner",[["Count people","number",1],["Build a food sentence","sentence",0],["Listen to a preference","listen",5],["Restaurant mission","mission",2]],["Ask for less spicy food.","덜 맵게 해 주세요.","더 맵게 해 주세요.","맵게 먹었어요.","덜 means less."]],["K-drama conversations","Intermediate",[["Compare speech styles","register",4],["Choose a supportive reply","social",6],["Reunite with a friend","mission",6],["Resolve misunderstanding","mission",7]],["Reply to 보고 싶었어 with me too.","나도 보고 싶었어.","처음 뵙겠습니다.","잘 먹겠습니다.","나도 means me too."]],["K-pop concert","Intermediate",[["Read clock hours","number",3],["Listen to show time","listen",7],["Say show time","speech",10],["Concert mission","mission",3]],["Say the show starts at eight.","공연은 여덟 시에 시작해요.","공연은 팔 시에 시작해요.","공연은 여덟 분에 시작해요.","Hours use native Korean numbers."]],["K-beauty shopping","Intermediate",[["Practice polite requests","register",2],["Write a permission question","dictation",6],["Beauty store mission","mission",4]],["Ask to try applying a product.","발라 봐도 돼요?","발랐어요.","바르면 안 돼요.","-아/어 봐도 돼요? asks permission to try."]],["Palace visit","Intermediate",[["Explore counters","number",2],["Ask permission","speech",6],["Palace mission","mission",5]],["Ask for one ticket.","표 한 장 주세요.","표 일 명 주세요.","표 한 잔 주세요.","장 counts flat objects."]]];
+let route={c:-1,p:0,a:null,done:false};
+function courseMenu(){if(lab.mode==="speech")speechStop();route={c:-1,p:0,a:null,done:false};lab.mode="courses";renderLab()}
+function courseStart(i){route={c:i,p:0,a:null,done:false};courseEnter()}
+function courseEnter(){const item=courseData[route.c][2][route.p];if(lab.mode==="speech")speechStop();if(!item){lab.mode="courses";renderLab();return}const [label,m,n]=item;lab.mode=m;
+if(m==="hangul"){lab.target=n;lab.i=lab.v=lab.t=0}
+if(m==="writing")ex.writing=n;
+if(m==="pronunciation"){deep.pronunciation=n;deep.reveal=false}
+if(m==="number"){deep.number=n;deep.quantity=3;deep.answer=null}
+if(m==="sentence"){ex.sentence=n;ex.parts=[];ex.checked=false}
+if(m==="dictation"){smart.dict=n;smart.draft="";smart.checked=false}
+if(m==="mission"){missionStart(n);return}
+if(m==="transfer"){advanced.transfer=n;advanced.transferChoice=null;advanced.transferHint=false}
+if(m==="particle"){learn.particle=n;learn.word=0;learn.answer=null}
+if(m==="structure"){advanced.structure=n;advanced.part=0;advanced.roleChoice=null}
+if(m==="listen"){lab.listen=n;lab.choice=null}
+if(m==="tense"){learn.tense=n;learn.time=0}
+if(m==="speech"){smart.speech=n;smart.transcript="";smart.speechStatus=""}
+if(m==="connect"){deep.connect=n;deep.answer=null}
+if(m==="register"){ex.register=n;ex.style=0}
+if(m==="social"){deep.social=n;deep.answer=null}
+renderLab()}
+function courseMove(d){const c=courseData[route.c];if(!c||route.p+d<0)return;if(route.p+d>c[2].length){if(route.a!==0)return;route.done=true;lab.mode="courses";renderLab();return}route.p+=d;route.a=null;courseEnter()}
+function courseAnswer(i){route.a=i;renderLab()}
+function courseFrame(){if(route.c<0||route.done)return "";const c=courseData[route.c],n=c[2].length+1;return '<div class="rounded-xl border border-indigo-300 bg-indigo-50 p-4 mb-4 space-y-2"><strong>'+c[0]+'</strong><p>Step '+(route.p+1)+' / '+n+' · '+(c[2][route.p]?.[0]||"Final check")+'</p><div class="h-2 bg-slate-200 rounded"><div class="h-2 bg-indigo-600 rounded" style="width:'+((route.p+1)/n*100)+'%"></div></div>'+exButton("All courses","courseMenu()")+(route.p?exButton("Previous","courseMove(-1)"):"")+(route.p<n-1?exButton("Next learning step","courseMove(1)",true):"")+'<p class="text-xs">Explore this activity before continuing. The final check requires a correct answer.</p></div>'}
+function courseBody(){if(route.c<0)return deepPanel("Guided courses","Choose a public learning path. No account or profile is required.")+'<div class="grid sm:grid-cols-2 gap-3">'+courseData.map((c,i)=>'<div class="border rounded-xl p-4 space-y-2"><small>'+c[1]+' · '+(c[2].length+1)+' steps</small><h3 class="font-bold text-lg">'+c[0]+'</h3><p class="text-sm">'+c[2].map(x=>x[0]).join(" → ")+' → Final check</p>'+exButton("Start course","courseStart("+i+")",true)+'</div>').join("")+'</div>';const c=courseData[route.c],q=c[3];if(route.done)return deepPanel("Course complete!",c[0]+" — final check passed.")+exButton("Choose another course","courseMenu()",true);return deepPanel("Final check",q[0])+'<div class="grid gap-2">'+[0,1,2].map(i=>(i+route.c)%3).map(i=>exButton(q[i+1],"courseAnswer("+i+")",route.a===i)).join("")+'</div>'+(route.a===null?"":'<p>'+ (route.a===0?"Correct! ":"Try again. ")+q[4]+'</p>'+(route.a===0?exButton("Finish course","courseMove(1)",true):""))}
+function launchCourse(){switchTab("lab");courseMenu()}
 
 // Initialize App
     window.addEventListener("DOMContentLoaded", () => {

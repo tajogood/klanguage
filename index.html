@@ -1,0 +1,3498 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>국어천재 K-Language 1000제 — 외국인 한국어 & K-컬처 문제은행</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans KR"', '"Inter"', 'sans-serif'],
+            serif: ['"Noto Serif KR"', 'serif'],
+            inter: ['"Inter"', 'sans-serif'],
+          },
+          colors: {
+            paper: '#F8F7F4',
+            ink: '#1E293B',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #F8F7F4;
+      color: #1E293B;
+      font-family: 'Noto Sans KR', 'Inter', sans-serif;
+    }
+    .exam-box {
+      background: linear-gradient(to bottom, #FFFFFF, #FAF9F6);
+      border: 1.5px solid #CBD5E1;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+    .kculture-box {
+      background: linear-gradient(135deg, #FFFBEB 0%, #FDF2F8 50%, #EEF2FF 100%);
+      border: 1.5px solid #F59E0B;
+      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.12);
+    }
+    .exam-badge {
+      font-family: 'Noto Serif KR', serif;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F1F5F9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-slide {
+      animation: fadeSlide 0.22s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Top Navigation & Global Controls -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Upper Bar -->
+      <div class="py-3 flex flex-wrap items-center justify-between gap-3 border-b border-slate-100">
+        <!-- Brand Logo -->
+        <div class="flex items-center gap-3 cursor-pointer" onclick="switchTab('practice')">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 via-purple-600 to-amber-500 flex items-center justify-center text-white font-extrabold text-lg shadow-sm">
+            국
+          </div>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900">
+                국어천재
+              </h1>
+              <span class="px-2 py-0.5 text-xs font-inter font-bold bg-indigo-50 text-indigo-700 border border-indigo-200 rounded-full">
+                K-Language 1000제
+              </span>
+            </div>
+            <p class="text-xs text-slate-500 hidden sm:block">한국 교육과정 6단계 + K-드라마·영화·밈 실전 고급반</p>
+          </div>
+        </div>
+
+        <!-- Global Progress Indicator -->
+        <div class="flex items-center gap-3 sm:gap-5 bg-slate-50 px-3.5 py-2 rounded-xl border border-slate-200/80 text-xs sm:text-sm">
+          <div class="flex flex-col">
+            <span class="text-[11px] text-slate-500">풀이 완료</span>
+            <span class="font-bold text-slate-800 font-inter"><span id="stat-solved">0</span> / <span id="stat-total">54</span></span>
+          </div>
+          <div class="h-6 w-px bg-slate-200"></div>
+          <div class="flex flex-col">
+            <span class="text-[11px] text-slate-500">정답률</span>
+            <span class="font-bold text-teal-700 font-inter" id="stat-accuracy">0%</span>
+          </div>
+          <div class="h-6 w-px bg-slate-200 hidden sm:block"></div>
+          <div class="hidden sm:flex flex-col">
+            <span class="text-[11px] text-amber-700 font-semibold">🔥 K-컬처 LV.7</span>
+            <span class="font-bold text-rose-700 font-inter"><span id="stat-lv7">0</span> / 30</span>
+          </div>
+          <div class="h-6 w-px bg-slate-200 hidden md:block"></div>
+          <div class="hidden md:flex flex-col w-28">
+            <div class="flex justify-between text-[11px] text-slate-500 mb-1">
+              <span>전체 성취도</span>
+              <span id="stat-percent" class="font-semibold text-indigo-600">0%</span>
+            </div>
+            <div class="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden">
+              <div id="stat-bar" class="h-full bg-indigo-600 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Scaffolding Toggles & JSON Backup -->
+        <div class="flex items-center gap-2 flex-wrap">
+          <button id="toggle-english" onclick="toggleScaffolding('english')"
+            class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition flex items-center gap-1.5 bg-indigo-600 text-white border-indigo-600 shadow-xs"
+            title="영어 번역 및 해설 표시 전환">
+            <span>🇺🇸 English</span>
+            <span id="badge-english" class="px-1.5 py-0.2 bg-white/20 rounded text-[10px]">ON</span>
+          </button>
+
+          <button id="toggle-roman" onclick="toggleScaffolding('roman')"
+            class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition flex items-center gap-1.5 bg-white text-slate-700 border-slate-300 hover:bg-slate-50"
+            title="로마자 발음 표기 전환">
+            <span>🔤 발음(ABC)</span>
+            <span id="badge-roman" class="px-1.5 py-0.2 bg-slate-100 text-slate-600 rounded text-[10px]">OFF</span>
+          </button>
+
+          <button onclick="openBackupModal()"
+            class="p-2 rounded-lg text-slate-600 hover:text-indigo-600 hover:bg-slate-100 border border-slate-200 transition"
+            title="학습 데이터 백업 / 복원 (JSON)">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Lower Navigation Tabs -->
+      <nav class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto py-2" aria-label="Main Navigation">
+        <button onclick="switchTab('practice')" data-tab="practice"
+          class="nav-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold whitespace-nowrap transition flex items-center gap-1.5 bg-indigo-50 text-indigo-700">
+          <span>📝 레벨별 문제 풀이</span>
+        </button>
+        <button onclick="switchTab('kculture')" data-tab="kculture"
+          class="nav-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:bg-slate-100 whitespace-nowrap transition flex items-center gap-1.5">
+          <span>🎬 K-드라마·영화·밈 도감</span>
+          <span class="px-1.5 py-0.2 text-[10px] font-inter font-extrabold bg-gradient-to-r from-amber-500 to-rose-500 text-white rounded-full">30선</span>
+        </button>
+        <button onclick="switchTab('roadmap')" data-tab="roadmap"
+          class="nav-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:bg-slate-100 whitespace-nowrap transition flex items-center gap-1.5">
+          <span>🗺️ 커리큘럼 로드맵</span>
+        </button>
+        <button onclick="switchTab('review')" data-tab="review"
+          class="nav-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:bg-slate-100 whitespace-nowrap transition flex items-center gap-1.5">
+          <span>📌 오답 노트 & 북마크</span>
+          <span id="nav-wrong-count" class="ml-1 px-1.5 py-0.5 text-[11px] font-bold bg-rose-100 text-rose-700 rounded-full">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- ========================================================= -->
+    <!-- TAB 1: LEVEL PRACTICE (레벨별 문제 풀이: Level 1 ~ Level 7)  -->
+    <!-- ========================================================= -->
+    <section id="view-practice" class="space-y-6">
+      <!-- Level Selector Grid -->
+      <div>
+        <div class="flex flex-wrap items-end justify-between gap-2 mb-3">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-slate-900">단계별 레벨 선택 (Level 1 ~ Level 7 스페셜)</h2>
+            <p class="text-xs text-slate-500">기초 한글(Level 1)부터 한국 문학(Level 6), 그리고 실제 한국인이 쓰는 드라마·영화·밈(Level 7)까지 단계별로 마스터하세요.</p>
+          </div>
+          <span class="text-xs text-slate-400 hidden sm:inline">단축키: <kbd class="px-1.5 py-0.5 bg-white border rounded text-slate-600">1~4</kbd> 보기 선택 · <kbd class="px-1.5 py-0.5 bg-white border rounded text-slate-600">Enter</kbd> 다음 문제</span>
+        </div>
+
+        <div id="level-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+
+      <!-- Level Info & Sub-Filter Bar -->
+      <div id="level-banner" class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span id="current-level-badge" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-600 text-white">LEVEL 1</span>
+            <h3 id="current-level-title" class="font-bold text-slate-900 text-sm sm:text-base">입문 · 한글과 기초 어휘</h3>
+          </div>
+          <span id="current-level-kr-map" class="text-xs font-medium text-teal-700 bg-teal-50 px-2.5 py-1 rounded-full border border-teal-200">
+            한국 교육과정 연계: 초등 1학년 입문 / TOPIK 1급
+          </span>
+        </div>
+
+        <!-- Sub-category pills (for Level 7) or Unit description (for Levels 1-6) -->
+        <div id="subfilter-area" class="flex flex-wrap items-center gap-2">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+
+      <!-- Problem Workspace (Sidebar + Active Problem Card) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Left: Question List -->
+        <aside class="lg:col-span-4 bg-white rounded-2xl border border-slate-200 p-4 shadow-xs">
+          <div class="flex items-center justify-between mb-3 pb-2 border-b border-slate-100">
+            <h4 class="font-bold text-sm text-slate-800">문항 목록</h4>
+            <span id="filtered-count-label" class="text-xs text-slate-500">총 4문항</span>
+          </div>
+          <div id="question-list" class="space-y-2 max-h-[560px] overflow-y-auto pr-1">
+            <!-- Rendered dynamically -->
+          </div>
+        </aside>
+
+        <!-- Right: Active Question Card -->
+        <div class="lg:col-span-8">
+          <div id="problem-card-container">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 2: K-CULTURE GUIDE (K-드라마·영화·밈 도감)               -->
+    <!-- ========================================================= -->
+    <section id="view-kculture" class="hidden space-y-6">
+      <!-- Hero Banner -->
+      <div class="rounded-2xl bg-gradient-to-r from-slate-900 via-indigo-950 to-purple-950 text-white p-6 sm:p-8 shadow-md relative overflow-hidden">
+        <div class="relative z-10 max-w-3xl space-y-2">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/20 border border-amber-400/40 text-amber-300 text-xs font-inter font-bold">
+            <span>✨ LEVEL 7 SPECIAL ARCHIVE</span>
+          </div>
+          <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight">
+            K-드라마 · 영화 명대사 & 한국 인터넷 밈 실전 도감
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            교과서에는 없지만 한국인들이 매일 쓰는 유행어와 명대사! 각 표현의 <strong>직역 vs 실제 뉘앙스</strong>, <strong>정확한 사용 상황</strong>, <strong>말투 주의점(반말/존댓말)</strong>, 그리고 <strong>실전 대화 예문</strong>까지 한눈에 학습하세요.
+          </p>
+        </div>
+      </div>
+
+      <!-- Filter & Search Controls -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs space-y-3">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="setGuideCategory('ALL')" data-guide-cat="ALL"
+              class="guide-cat-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 text-amber-300 transition">
+              전체 (30)
+            </button>
+            <button onclick="setGuideCategory('드라마')" data-guide-cat="드라마"
+              class="guide-cat-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+              📺 K-드라마 (10)
+            </button>
+            <button onclick="setGuideCategory('영화')" data-guide-cat="영화"
+              class="guide-cat-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+              🎬 한국 영화 (9)
+            </button>
+            <button onclick="setGuideCategory('인터넷 밈')" data-guide-cat="인터넷 밈"
+              class="guide-cat-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+              🔥 인터넷 밈·유행어 (11)
+            </button>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <!-- Politeness Filter -->
+            <div class="flex items-center bg-slate-100 p-1 rounded-xl text-xs font-bold">
+              <button onclick="setGuidePoliteness('ALL')" data-guide-pol="ALL"
+                class="guide-pol-btn px-2.5 py-1.5 rounded-lg bg-white text-slate-900 shadow-2xs transition">
+                말투 전체
+              </button>
+              <button onclick="setGuidePoliteness('존댓말 가능')" data-guide-pol="존댓말 가능"
+                class="guide-pol-btn px-2.5 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition">
+                존댓말 가능
+              </button>
+              <button onclick="setGuidePoliteness('반말/친구 전용')" data-guide-pol="반말/친구 전용"
+                class="guide-pol-btn px-2.5 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition">
+                반말/친구 전용
+              </button>
+            </div>
+
+            <div class="relative w-full sm:w-64">
+              <input type="text" id="guide-search-input" oninput="renderKCultureGuide()"
+                placeholder="대사, 작품명, 상황 키워드 검색..."
+                class="w-full pl-9 pr-3.5 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cards Grid -->
+      <div id="kculture-guide-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- Rendered dynamically -->
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 3: CURRICULUM ROADMAP (7단계 커리큘럼 로드맵)            -->
+    <!-- ========================================================= -->
+    <section id="view-roadmap" class="hidden space-y-6">
+      <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-xs">
+        <div class="max-w-3xl mb-6">
+          <span class="px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200 text-xs font-bold">
+            7-Level K-Language Architecture
+          </span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-2">
+            한국 공교육 국어 교육과정 + K-컬처 7단계 학습 로드맵
+          </h2>
+          <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+            <strong>국어천재</strong>는 국내 학생용 학년제 대신 외국인 학습자의 실제 언어 습득 단계에 맞춰 <strong>Level 1~6(한국 초·중·고 국어 및 TOPIK 1~6급 연계)</strong>과 <strong>Level 7(K-드라마·영화·인터넷 밈 실전 고급반)</strong>으로 설계되었습니다.
+          </p>
+        </div>
+
+        <div id="roadmap-cards" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 4: REVIEW NOTEBOOK (오답 노트 & 북마크)                  -->
+    <!-- ========================================================= -->
+    <section id="view-review" class="hidden space-y-6">
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-xs flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">오답 노트 & 핵심 북마크</h2>
+          <p class="text-xs sm:text-sm text-slate-500 mt-0.5">틀린 문제와 저장해 둔 K-컬처 명대사·핵심 문법을 다시 복습해 보세요.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="setReviewFilter('wrong')" id="nb-filter-wrong"
+            class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-rose-600 text-white transition">
+            오답 문항 (<span id="nb-count-wrong">0</span>)
+          </button>
+          <button onclick="setReviewFilter('bookmark')" id="nb-filter-bookmark"
+            class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+            북마크 문항 (<span id="nb-count-bookmark">0</span>)
+          </button>
+        </div>
+      </div>
+
+      <div id="review-list" class="space-y-4">
+        <!-- Rendered dynamically -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 py-6 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+      <div class="flex items-center gap-2">
+        <span class="font-bold text-slate-700">국어천재 (K-Language 1000제)</span>
+        <span>·</span>
+        <span>GitHub Pages & Cloudflare Pages Static Web Edition</span>
+      </div>
+      <div>
+        모든 풀이 기록과 북마크는 브라우저 로컬 스토리지(localStorage)에 자동 저장됩니다.
+      </div>
+    </div>
+  </footer>
+
+  <!-- JSON Backup / Restore Modal -->
+  <div id="backup-modal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 max-w-md w-full p-6 shadow-xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-bold text-base text-slate-900">학습 데이터 백업 및 복원</h3>
+        <button onclick="closeBackupModal()" class="text-slate-400 hover:text-slate-700 text-lg font-bold">✕</button>
+      </div>
+      <p class="text-xs text-slate-600 leading-relaxed">
+        서버 없이 동작하는 정적 호스팅 환경에서도 학습 기록(풀이 이력, 오답 노트, 북마크)을 JSON 파일로 안전하게 내보내거나 복원할 수 있습니다.
+      </p>
+      <div class="grid grid-cols-2 gap-3 pt-2">
+        <button onclick="exportProgressJSON()" class="py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition">
+          📥 백업 파일 다운로드
+        </button>
+        <label class="py-2.5 px-4 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold text-center cursor-pointer transition">
+          📤 백업 파일 불러오기
+          <input type="file" accept=".json" onchange="importProgressJSON(event)" class="hidden" />
+        </label>
+      </div>
+      <div class="pt-3 border-t border-slate-100 flex justify-between items-center">
+        <span class="text-[11px] text-slate-400">기록을 처음부터 다시 시작할까요?</span>
+        <button onclick="resetAllProgress()" class="text-xs font-semibold text-rose-600 hover:underline">
+          전체 기록 초기화
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- DATA & APPLICATION LOGIC                                  -->
+  <!-- ========================================================= -->
+  <script>
+    /**
+     * 1. 7-LEVEL CURRICULUM METADATA
+     */
+    const CURRICULUM = [
+      {
+        level: 1,
+        code: "LEVEL 1",
+        title: "입문 · 한글과 기초 어휘",
+        enTitle: "Beginner · Hangul & Basic Vocabulary",
+        krSchoolMap: "초등 1학년 입문 / TOPIK 1급",
+        description: "한글 자음·모음의 결합 원리와 기본 인사말, 숫자·날짜 등 필수 생존 어휘를 익힙니다.",
+        isSpecial: false
+      },
+      {
+        level: 2,
+        code: "LEVEL 2",
+        title: "초급 · 조사와 기본 시제",
+        enTitle: "Elementary · Particles & Basic Tenses",
+        krSchoolMap: "초등 2~3학년 / TOPIK 2급",
+        description: "은/는, 이/가, 을/를 등 핵심 조사와 현재·과거·미래 시제 표현으로 자연스러운 문장을 만듭니다.",
+        isSpecial: false
+      },
+      {
+        level: 3,
+        code: "LEVEL 3",
+        title: "중급 I · 연결어미와 문단 읽기",
+        enTitle: "Intermediate I · Connectives & Paragraphs",
+        krSchoolMap: "초등 4~6학년 / TOPIK 3급",
+        description: "원인(-아서/어서), 조건(-(으)면), 대조(-지만) 등 연결어미를 활용해 일상 지문의 중심 생각을 파악합니다.",
+        isSpecial: false
+      },
+      {
+        level: 4,
+        code: "LEVEL 4",
+        title: "중급 II · 관용표현과 속담",
+        enTitle: "Intermediate II · Idioms & Proverbs",
+        krSchoolMap: "중학교 1~3학년 / TOPIK 4급",
+        description: "한국인이 일상에서 자주 쓰는 신체 관용어와 전통 속담의 비유적 의미를 맥락 속에서 이해합니다.",
+        isSpecial: false
+      },
+      {
+        level: 5,
+        code: "LEVEL 5",
+        title: "고급 I · 비문학과 논리 독해",
+        enTitle: "Advanced I · Non-fiction & Logical Reading",
+        krSchoolMap: "고등학교 1~2학년 / TOPIK 5급",
+        description: "설명문·논설문 지문을 읽고 필자의 주장, 근거, 문단 간 논리적 전개 방식을 정확히 분석합니다.",
+        isSpecial: false
+      },
+      {
+        level: 6,
+        code: "LEVEL 6",
+        title: "고급 II · 한국 문학과 문화",
+        enTitle: "Advanced II · Korean Literature & Culture",
+        krSchoolMap: "고등학교 3학년·수능 / TOPIK 6급",
+        description: "한국 현대시·소설 지문과 전통 문화 텍스트를 감상하며 화자의 정서와 함축적 의미를 해석합니다.",
+        isSpecial: false
+      },
+      {
+        level: 7,
+        code: "LEVEL 7",
+        title: "스페셜 고급 · K-드라마·영화·인터넷 밈",
+        enTitle: "Special Advanced · K-Drama, Movie & Internet Memes",
+        krSchoolMap: "실전 원어민 감각 · K-컬처 30선",
+        description: "교과서에는 없지만 한국인이 매일 쓰는 드라마·영화 명대사와 최신 인터넷 밈의 진짜 뉘앙스를 마스터합니다.",
+        isSpecial: true,
+        badgeText: "K-CULTURE SPECIAL"
+      }
+    ];
+
+    /**
+     * 2. STANDARD QUESTIONS BANK (Levels 1~6, 4 items each = 24 Total)
+     */
+    const STANDARD_QUESTIONS = [
+      // LEVEL 1
+      {
+        id: "Q101",
+        level: 1,
+        category: "한글 자모",
+        difficulty: "입문",
+        prompt: "다음 중 한글 자음 'ㄱ'과 모음 'ㅏ'가 결합하여 만들어지는 글자는 무엇입니까?",
+        enPrompt: "Which Hangul syllable is formed by combining the consonant 'ㄱ' and the vowel 'ㅏ'?",
+        roman: "Giyeok + A = Ga",
+        passageTitle: "한글 제자 원리",
+        passage: "한글은 초성(자음)과 중성(모음)이 결합하여 하나의 음절을 이룹니다.\n예: ㄴ + ㅏ = 나",
+        enPassage: "Hangul combines an initial consonant and a medial vowel to form a syllable block. (e.g., ㄴ + ㅏ = 나)",
+        options: ["가", "나", "다", "라"],
+        enOptions: ["가 (ga)", "나 (na)", "다 (da)", "라 (ra)"],
+        answer: 0,
+        audioText: "가",
+        explanation: "자음 'ㄱ(기역)' 오른쪽에 세로 모음 'ㅏ'를 붙이면 '가'가 됩니다.",
+        enExplanation: "Placing the vertical vowel 'ㅏ' to the right of 'ㄱ' forms '가'.",
+        grammarNote: "세로 모음(ㅏ, ㅓ, ㅣ)은 자음의 오른쪽에 씁니다."
+      },
+      {
+        id: "Q102",
+        level: 1,
+        category: "기초 인사",
+        difficulty: "입문",
+        prompt: "처음 만난 사람에게 정중하게 인사를 건넬 때 가장 알맞은 표현은 무엇입니까?",
+        enPrompt: "Which expression is most appropriate when politely greeting someone for the first time?",
+        roman: "Annyeonghaseyo.",
+        passageTitle: "상황 보기",
+        passage: "한국어 수업 첫날, 새로 만난 반 친구와 선생님에게 밝게 인사합니다.",
+        enPassage: "On the first day of Korean class, you greet your new classmates and teacher.",
+        options: ["안녕하세요?", "잘 자요.", "미안합니다.", "조심하세요."],
+        enOptions: ["안녕하세요? (Hello / How are you?)", "잘 자요. (Good night.)", "미안합니다. (I'm sorry.)", "조심하세요. (Be careful.)"],
+        answer: 0,
+        audioText: "안녕하세요?",
+        explanation: "'안녕하세요?'는 아침·점심·저녁 언제나 사용할 수 있는 가장 기본적인 한국어 인사말입니다.",
+        enExplanation: "'안녕하세요?' is the standard polite Korean greeting used at any time of day.",
+        grammarNote: "해요체 인사: 안녕하세요? / 감사합니다."
+      },
+      {
+        id: "Q103",
+        level: 1,
+        category: "숫자와 단위",
+        difficulty: "입문",
+        prompt: "카페에서 커피 두 잔을 주문할 때 빈칸에 들어갈 알맞은 고유어 수사는 무엇입니까?",
+        enPrompt: "Which native Korean number fits the blank when ordering two cups of coffee?",
+        roman: "Ame-rikano du jan juseyo.",
+        passageTitle: "카페 주문",
+        passage: "손님: \"아이스 아메리카노 (        ) 잔 주세요.\"",
+        enPassage: "Customer: \"Two cups of iced Americano, please.\"",
+        options: ["두", "이", "둘", "쌍"],
+        enOptions: ["두 (two - determiner)", "이 (two - Sino-Korean)", "둘 (two - standalone)", "쌍 (pair)"],
+        answer: 0,
+        audioText: "아이스 아메리카노 두 잔 주세요.",
+        explanation: "단위 명사('잔, 개, 명') 앞에서는 고유어 수사 '둘'이 '두'로 형태가 바뀝니다.",
+        enExplanation: "Before counters like '잔' (cups), '둘' shortens to '두' (한, 두, 세, 네).",
+        grammarNote: "수 관형사 변화: 하나→한, 둘→두, 셋→세, 넷→네"
+      },
+      {
+        id: "Q104",
+        level: 1,
+        category: "기초 어휘",
+        difficulty: "입문",
+        prompt: "다음 중 '도서관'에서 주로 하는 행동과 가장 관련이 깊은 것은 무엇입니까?",
+        enPrompt: "Which activity is most closely associated with a '도서관' (library)?",
+        roman: "Doseogwaneseo chaegeul ingneunda.",
+        passageTitle: "장소 어휘",
+        passage: "학교 근처에 있는 조용한 도서관에 갔습니다.",
+        enPassage: "I went to a quiet library near the school.",
+        options: ["책을 읽습니다.", "수영을 합니다.", "머리를 자릅니다.", "비행기를 탑니다."],
+        enOptions: ["책을 읽습니다. (Read books.)", "수영을 합니다. (Swim.)", "머리를 자릅니다. (Get a haircut.)", "비행기를 탑니다. (Board an airplane.)"],
+        answer: 0,
+        audioText: "도서관에서 책을 읽습니다.",
+        explanation: "'도서관'은 책을 빌리거나 조용히 공부하고 독서하는 공간입니다.",
+        enExplanation: "A '도서관' is a library where people read and borrow books.",
+        grammarNote: "장소 조사 '-에서': 동작이 일어나는 장소를 나타냅니다."
+      },
+      // LEVEL 2
+      {
+        id: "Q201",
+        level: 2,
+        category: "핵심 조사",
+        difficulty: "초급",
+        prompt: "다음 문장의 빈칸에 들어갈 주격 조사로 알맞은 것은 무엇입니까?",
+        enPrompt: "Which subject particle correctly completes the sentence?",
+        roman: "Nalssiga jeongmal jotneyo.",
+        passageTitle: "문장 완성",
+        passage: "오늘 날씨(        ) 정말 좋네요!",
+        enPassage: "The weather today is really nice!",
+        options: ["가", "이", "을", "를"],
+        enOptions: ["가 (subject particle after vowel)", "이 (subject particle after consonant)", "을 (object particle)", "를 (object particle)"],
+        answer: 0,
+        audioText: "오늘 날씨가 정말 좋네요!",
+        explanation: "'날씨'는 마지막 글자 '씨'에 받침이 없으므로 주격 조사 '가'를 결합합니다.",
+        enExplanation: "Since '날씨' ends in a vowel without a final consonant (받침), use '가'.",
+        grammarNote: "받침 없음 + 가 / 받침 있음 + 이"
+      },
+      {
+        id: "Q202",
+        level: 2,
+        category: "목적격 조사",
+        difficulty: "초급",
+        prompt: "다음 대화의 빈칸에 알맞은 조사를 고르십시오.",
+        enPrompt: "Choose the correct object particle for the blank.",
+        roman: "Jeonyeoge bibimbabeul meogeosseoyo.",
+        passageTitle: "일상 대화",
+        passage: "A: 어제 저녁에 무엇을 먹었어요?\nB: 비빔밥(        ) 먹었어요.",
+        enPassage: "A: What did you eat for dinner yesterday?\nB: I ate bibimbap.",
+        options: ["을", "를", "에", "에서"],
+        enOptions: ["을 (object particle after consonant)", "를 (object particle after vowel)", "에 (location/time)", "에서 (at/from)"],
+        answer: 0,
+        audioText: "비빔밥을 먹었어요.",
+        explanation: "'비빔밥'의 '밥'에는 받침 'ㅂ'이 있으므로 목적격 조사 '을'을 씁니다.",
+        enExplanation: "'비빔밥' ends with the consonant 'ㅂ', so the object particle '을' is required.",
+        grammarNote: "받침 있음 + 을 / 받침 없음 + 를"
+      },
+      {
+        id: "Q203",
+        level: 2,
+        category: "과거 시제",
+        difficulty: "초급",
+        prompt: "어제 한 일을 말할 때 빈칸에 들어갈 알맞은 과거형 표현은 무엇입니까?",
+        enPrompt: "Which past-tense verb form correctly describes an action done yesterday?",
+        roman: "Eoje chinguwa yeonghwareul bwasseoyo.",
+        passageTitle: "일기 보기",
+        passage: "어제 주말에 친구와 함께 극장에서 영화를 (          ).",
+        enPassage: "Yesterday on the weekend, I watched a movie at the theater with a friend.",
+        options: ["봤어요", "봐요", "볼 거예요", "보고 싶어요"],
+        enOptions: ["봤어요 (watched - past)", "봐요 (watch - present)", "볼 거예요 (will watch - future)", "보고 싶어요 (want to watch)"],
+        answer: 0,
+        audioText: "어제 친구와 영화를 봤어요.",
+        explanation: "'보다'의 어간 '보-'에 과거 시제 선어말어미 '-았-'이 결합해 '보았어요 → 봤어요'가 됩니다.",
+        enExplanation: "The stem '보-' combines with the past marker '-았-' to contract into '봤어요'.",
+        grammarNote: "과거 시제: 어간 + -았어요/-었어요/-했어요"
+      },
+      {
+        id: "Q204",
+        level: 2,
+        category: "미래 계획",
+        difficulty: "초급",
+        prompt: "다음 주 여행 계획을 설명할 때 빈칸에 가장 알맞은 표현은 무엇입니까?",
+        enPrompt: "Which future expression best completes the travel plan?",
+        roman: "Daeum jue Jejudo-e gal geoyeyo.",
+        passageTitle: "여행 계획",
+        passage: "다음 주 방학에 가족들과 제주도에 (          ).",
+        enPassage: "During next week's break, I am going to go to Jeju Island with my family.",
+        options: ["갈 거예요", "갔어요", "가고 있어요", "가지 마세요"],
+        enOptions: ["갈 거예요 (will go)", "갔어요 (went)", "가고 있어요 (am going)", "가지 마세요 (please don't go)"],
+        answer: 0,
+        audioText: "다음 주에 제주도에 갈 거예요.",
+        explanation: "'다음 주'는 미래 시점이므로 추측·계획을 나타내는 '-(으)ㄹ 거예요'를 사용합니다.",
+        enExplanation: "'다음 주' (next week) indicates future time, pairing with '-(으)ㄹ 거예요'.",
+        grammarNote: "미래 계획: 동사 어간 + -(으)ㄹ 거예요"
+      },
+      // LEVEL 3
+      {
+        id: "Q301",
+        level: 3,
+        category: "연결어미 · 원인",
+        difficulty: "중급",
+        prompt: "앞 절이 뒤 절의 이유나 원인이 될 때 빈칸에 알맞은 연결 표현을 고르십시오.",
+        enPrompt: "Choose the connective ending that expresses cause/reason.",
+        roman: "Biga manhi waseo jibe isseosseoyo.",
+        passageTitle: "문장 연결",
+        passage: "어제는 비가 너무 많이 (          ) 밖에 나가지 않고 집에서 쉬었어요.",
+        enPassage: "Because it rained so much yesterday, I didn't go out and rested at home.",
+        options: ["와서", "오면", "오지만", "오려고"],
+        enOptions: ["와서 (because it came/rained)", "오면 (if it rains)", "오지만 (although it rains)", "오려고 (in order to rain)"],
+        answer: 0,
+        audioText: "어제는 비가 너무 많이 와서 집에서 쉬었어요.",
+        explanation: "원인·이유를 나타내는 연결어미 '-아서/어서'를 사용하여 '오다 + -아서 → 와서'로 씁니다.",
+        enExplanation: "'-아서/어서' connects a cause to its result ('오다' + '-아서' = '와서').",
+        grammarNote: "원인 연결어미 '-아서/어서' 앞에는 과거형('-았/었-')을 쓰지 않습니다."
+      },
+      {
+        id: "Q302",
+        level: 3,
+        category: "연결어미 · 조건",
+        difficulty: "중급",
+        prompt: "가정이나 조건을 나타내는 문장으로 자연스럽게 이어지도록 빈칸을 채우십시오.",
+        enPrompt: "Complete the conditional sentence naturally.",
+        roman: "Sigani isseumyeon gachi jeonyeok meogeulkka?",
+        passageTitle: "약속 제안",
+        passage: "오늘 수업 끝나고 시간 (          ) 같이 저녁 먹을래요?",
+        enPassage: "If you have time after class today, would you like to have dinner together?",
+        options: ["있으면", "있어서", "있지만", "있는데도"],
+        enOptions: ["있으면 (if you have)", "있어서 (because you have)", "있지만 (although you have)", "있는데도 (even though you have)"],
+        answer: 0,
+        audioText: "오늘 수업 끝나고 시간 있으면 같이 저녁 먹을래요?",
+        explanation: "불확실한 상황의 조건을 가정할 때는 '-(으)면'을 사용합니다.",
+        enExplanation: "'-(으)면' expresses 'if/when' for a hypothetical or conditional situation.",
+        grammarNote: "조건 연결어미: 받침 있음 + -으면 / 받침 없음 + -면"
+      },
+      {
+        id: "Q303",
+        level: 3,
+        category: "연결어미 · 대조",
+        difficulty: "중급",
+        prompt: "두 사실이 서로 대조됨을 나타낼 때 빈칸에 들어갈 알맞은 표현은 무엇입니까?",
+        enPrompt: "Which ending expresses contrast between two clauses?",
+        roman: "Hangugoneun bareumi eoryeopjiman jaemisseoyo.",
+        passageTitle: "학습 소감",
+        passage: "한국어는 처음에 발음이 조금 (          ) 배울수록 정말 재미있어요.",
+        enPassage: "Korean pronunciation is a bit difficult at first, but the more you learn, the more fun it gets.",
+        options: ["어렵지만", "어려워서", "어려우면", "어려우니까"],
+        enOptions: ["어렵지만 (is difficult, but)", "어려워서 (because it's difficult)", "어려우면 (if it's difficult)", "어려우니까 (since it's difficult)"],
+        answer: 0,
+        audioText: "한국어는 처음에 발음이 조금 어렵지만 배울수록 정말 재미있어요.",
+        explanation: "앞 내용('어렵다')과 상반되는 뒤 내용('재미있다')을 연결할 때는 대조의 '-지만'을 씁니다.",
+        enExplanation: "'-지만' contrasts the first clause ('difficult') with the second ('fun').",
+        grammarNote: "대조 연결어미: 형용사/동사 어간 + -지만"
+      },
+      {
+        id: "Q304",
+        level: 3,
+        category: "문단 독해",
+        difficulty: "중급",
+        prompt: "다음 글의 중심 내용으로 가장 알맞은 것은 무엇입니까?",
+        enPrompt: "What is the main idea of the following short paragraph?",
+        roman: "Jajeongeo chultoegeunui jangjeom",
+        passageTitle: "지문 읽기",
+        passage: "요즘 출퇴근 시간에 자전거를 이용하는 직장인이 늘고 있습니다. 자전거를 타면 교통 체증을 피할 수 있을 뿐만 아니라 매일 규칙적으로 운동하는 효과도 얻을 수 있기 때문입니다.",
+        enPassage: "Lately, more office workers are commuting by bicycle because it avoids traffic jams and provides daily regular exercise.",
+        options: [
+          "자전거 출퇴근은 시간 절약과 건강 관리에 모두 도움이 된다.",
+          "요즘 지하철 요금이 크게 올라서 불만이 많다.",
+          "직장인들은 주말에만 운동하는 것을 선호한다.",
+          "자전거 도로가 부족해 사고가 자주 발생한다."
+        ],
+        enOptions: [
+          "Commuting by bike helps save time and maintain health.",
+          "Subway fares have risen sharply.",
+          "Workers prefer exercising only on weekends.",
+          "Lack of bike lanes causes frequent accidents."
+        ],
+        answer: 0,
+        audioText: "자전거를 타면 교통 체증을 피할 수 있을 뿐만 아니라 규칙적인 운동 효과도 얻을 수 있습니다.",
+        explanation: "지문에서 자전거 출퇴근의 두 가지 장점(교통 체증 회피 + 규칙적 운동 효과)을 핵심 근거로 제시하고 있습니다.",
+        enExplanation: "The passage highlights two benefits of bike commuting: avoiding traffic and getting regular exercise.",
+        grammarNote: "핵심 패턴: -(으)ㄹ 뿐만 아니라 (A뿐만 아니라 B도 역시)"
+      },
+      // LEVEL 4
+      {
+        id: "Q401",
+        level: 4,
+        category: "신체 관용어",
+        difficulty: "중급 II",
+        prompt: "다음 대화에서 밑줄 친 '발이 넓다'의 실제 의미로 알맞은 것은 무엇입니까?",
+        enPrompt: "What is the idiomatic meaning of '발이 넓다' (to have wide feet) in this dialogue?",
+        roman: "Bari neolda",
+        passageTitle: "관용어 대화",
+        passage: "A: 민수 씨는 모르는 사람이 없네요. 어느 동네에 가도 인사하는 사람이 있어요.\nB: 맞아요, 민수 씨는 정말 발이 넓어요.",
+        enPassage: "A: Minsu knows everyone. Wherever we go, people greet him.\nB: Right, Minsu really has 'wide feet'.",
+        options: [
+          "아는 사람이 많고 인간관계가 폭넓다.",
+          "신발 치수가 남들보다 훨씬 크다.",
+          "하루에 걷는 거리가 매우 길다.",
+          "해외여행을 자주 다녀서 지리에 밝다."
+        ],
+        enOptions: [
+          "Knows many people and has a wide social network.",
+          "Wears a much larger shoe size.",
+          "Walks a very long distance every day.",
+          "Travels abroad frequently."
+        ],
+        answer: 0,
+        audioText: "민수 씨는 아는 사람이 많아서 정말 발이 넓어요.",
+        explanation: "'발이 넓다'는 활동 범위가 넓어 아는 사람과 인맥이 매우 많다는 뜻의 대표적인 한국어 관용표현입니다.",
+        enExplanation: "'발이 넓다' literally means 'having wide feet' and idiomatically means having a wide social network.",
+        grammarNote: "관용어 비교: 발이 넓다(인맥이 넓다) ↔ 발을 끊다(관계를 단절하다)"
+      },
+      {
+        id: "Q402",
+        level: 4,
+        category: "한국 속담",
+        difficulty: "중급 II",
+        prompt: "빈칸에 들어갈 한국 속담으로 가장 알맞은 것은 무엇입니까?",
+        enPrompt: "Which Korean proverb best fits the situation?",
+        roman: "Tikkeul moa taesan",
+        passageTitle: "속담 활용",
+        passage: "매일 커피 한 잔 값인 4,000원씩 저축했더니 1년 뒤에 140만 원이 넘게 모였다. 역시 (                    )이라는 말이 맞다.",
+        enPassage: "Saving 4,000 won—the price of one coffee—every day added up to over 1.4 million won in a year. Indeed, (                    ).",
+        options: [
+          "티끌 모아 태산",
+          "그림의 떡",
+          "소 잃고 외양간 고친다",
+          "가는 말이 고와야 오는 말이 곱다"
+        ],
+        enOptions: [
+          "티끌 모아 태산 (Many a little makes a mickle)",
+          "그림의 떡 (Pie in the sky / unattainable)",
+          "소 잃고 외양간 고친다 (Locking the barn door after the horse is stolen)",
+          "가는 말이 고와야 오는 말이 곱다 (Speak kindly to hear kind words)"
+        ],
+        answer: 0,
+        audioText: "티끌 모아 태산이라는 말이 맞다.",
+        explanation: "'티끌 모아 태산'은 아무리 작은 것이라도 꾸준히 모으면 나중에 큰 덩어리가 된다는 뜻입니다.",
+        enExplanation: "'티끌 모아 태산' means tiny specks of dust gathered together form a great mountain.",
+        grammarNote: "핵심 어휘: 티끌(tiny dust), 태산(huge mountain)"
+      },
+      {
+        id: "Q403",
+        level: 4,
+        category: "신체 관용어",
+        difficulty: "중급 II",
+        prompt: "어떤 일을 시작하려 할 때 주저하지 않고 '마음을 굳게 먹다'를 뜻하는 관용표현은?",
+        enPrompt: "Which idiom means 'to make up one's mind firmly / pluck up courage'?",
+        roman: "Keunmameul meokda",
+        passageTitle: "상황 보기",
+        passage: "유학을 떠나기로 (          ) 부모님께 솔직하게 말씀드렸다.",
+        enPassage: "I plucked up the courage / made up my mind to study abroad and told my parents honestly.",
+        options: ["큰맘 먹고", "입이 무겁고", "눈이 높고", "귀가 얇고"],
+        enOptions: ["큰맘 먹고 (making a bold decision)", "입이 무겁고 (keeping secrets well)", "눈이 높고 (having high standards)", "귀가 얇고 (being easily swayed)"],
+        answer: 0,
+        audioText: "유학을 떠나기로 큰맘 먹고 부모님께 말씀드렸어요.",
+        explanation: "'큰맘(큰마음)을 먹다'는 망설이던 일을 과감하게 결심한다는 뜻입니다.",
+        enExplanation: "'큰맘을 먹다' means to summon bold resolve to do something significant.",
+        grammarNote: "관련 관용어: 마음을 먹다(결심하다) / 마음을 놓다(안심하다)"
+      },
+      {
+        id: "Q404",
+        level: 4,
+        category: "한국 속담",
+        difficulty: "중급 II",
+        prompt: "이미 일이 잘못된 뒤에야 뒤늦게 대책을 세우는 어리석음을 비유하는 속담은 무엇입니까?",
+        enPrompt: "Which proverb describes taking action only after it is already too late?",
+        roman: "So ilgo oeyanggan gochinda",
+        passageTitle: "속담 의미",
+        passage: "평소에 비밀번호 관리를 소홀히 하다가 계정을 해킹당한 뒤에야 보안 프로그램을 설치했다.",
+        enPassage: "After neglecting password security and getting hacked, they finally installed security software.",
+        options: [
+          "소 잃고 외양간 고친다",
+          "원숭이도 나무에서 떨어진다",
+          "금강산도 식후경",
+          "백지장도 맞들면 낫다"
+        ],
+        enOptions: [
+          "소 잃고 외양간 고친다 (Fixing the barn after losing the cow)",
+          "원숭이도 나무에서 떨어진다 (Even monkeys fall from trees)",
+          "금강산도 식후경 (Even Mt. Geumgang looks better on a full stomach)",
+          "백지장도 맞들면 낫다 (Two heads are better than one)"
+        ],
+        answer: 0,
+        audioText: "소 잃고 외양간 고친다.",
+        explanation: "'소 잃고 외양간 고친다'는 사전에 대비하지 않고 피해를 입은 뒤에야 수습하려 할 때 쓰는 속담입니다.",
+        enExplanation: "It criticizes fixing a problem only after suffering the loss.",
+        grammarNote: "핵심 어휘: 외양간(cow barn/stable)"
+      },
+      // LEVEL 5
+      {
+        id: "Q501",
+        level: 5,
+        category: "비문학 독해",
+        difficulty: "고급 I",
+        prompt: "다음 글의 빈칸에 들어갈 접속부사로 가장 적절한 것은 무엇입니까?",
+        enPrompt: "Which conjunctive adverb best fits the logical flow of the passage?",
+        roman: "Banmyeone / Geureomeuro",
+        passageTitle: "논설문 지문",
+        passage: "인공지능 번역 기술은 외국어 장벽을 낮추어 정보 접근성을 크게 향상시켰다. (          ) 문맥에 담긴 문화적 뉘앙스나 화자의 의도까지 완벽히 전달하는 데에는 여전히 한계가 존재한다.",
+        enPassage: "AI translation technology has greatly improved access to information by lowering language barriers. (          ), limitations still exist in fully conveying cultural nuances and speaker intent.",
+        options: ["그러나", "따라서", "예를 들어", "게다가"],
+        enOptions: ["그러나 (However)", "따라서 (Therefore)", "예를 들어 (For example)", "게다가 (Moreover)"],
+        answer: 0,
+        audioText: "그러나 문맥에 담긴 문화적 뉘앙스까지 전달하는 데에는 한계가 존재한다.",
+        explanation: "앞 문장에서는 AI 번역의 긍정적 효과를, 뒤 문장에서는 그 한계를 서술하고 있으므로 역접 접속부사 '그러나'가 적절합니다.",
+        enExplanation: "The second sentence introduces a limitation contrasting with the first sentence's benefit, requiring '그러나' (However).",
+        grammarNote: "논설문 전개 표지: 긍정적 의의 → 그러나(한계 지적)"
+      },
+      {
+        id: "Q502",
+        level: 5,
+        category: "고급 어휘",
+        difficulty: "고급 I",
+        prompt: "다음 설명에 해당하는 한자어 어휘로 가장 알맞은 것은 무엇입니까?",
+        enPrompt: "Which Sino-Korean term matches the definition below?",
+        roman: "Yangmyeonseong",
+        passageTitle: "어휘 정의",
+        passage: "어떤 사물이나 현상이 긍정적인 측면과 부정적인 측면을 동시에 지니고 있는 성질",
+        enPassage: "The quality of an object or phenomenon possessing both positive and negative aspects simultaneously.",
+        options: ["양면성", "일관성", "투명성", "보편성"],
+        enOptions: ["양면성 (two-sidedness / ambivalence)", "일관성 (consistency)", "투명성 (transparency)", "보편성 (universality)"],
+        answer: 0,
+        audioText: "기술 발전의 양면성을 균형 있게 살펴보아야 한다.",
+        explanation: "'양면성(兩面性)'은 서로 다른 두 가지 면(빛과 그림자, 장점과 단점)을 함께 지닌 성질을 뜻합니다.",
+        enExplanation: "'양면성' literally means 'having two sides' (pros and cons).",
+        grammarNote: "접미사 '-성(性)': 성질이나 특성을 나타내는 한자어 접미사"
+      },
+      {
+        id: "Q503",
+        level: 5,
+        category: "비문학 독해",
+        difficulty: "고급 I",
+        prompt: "윗글을 통해 필자가 궁극적으로 강조하고자 하는 주장으로 가장 알맞은 것은 무엇입니까?",
+        enPrompt: "What is the author's ultimate main argument in the passage?",
+        roman: "Bipanjeok sago",
+        passageTitle: "사설 읽기",
+        passage: "현대인은 알고리즘이 추천하는 콘텐츠를 통해 원하는 정보를 손쉽게 얻는다. 하지만 자신의 취향에 맞는 정보만 반복적으로 소비하면 확증 편향에 빠지기 쉽다. 그러므로 다양한 관점의 글을 의식적으로 접하며 비판적으로 사고하는 태도가 필요하다.",
+        enPassage: "Modern people easily get information via algorithms, but consuming only tailored content leads to confirmation bias. Therefore, we must consciously engage diverse perspectives and think critically.",
+        options: [
+          "알고리즘 시대일수록 다양한 시각을 접하며 비판적으로 사고해야 한다.",
+          "인공지능 추천 알고리즘의 사용을 법적으로 전면 금지해야 한다.",
+          "정보 검색 시간을 줄이기 위해 한 가지 매체만 이용하는 것이 좋다.",
+          "확증 편향은 개인의 노력만으로는 전혀 극복할 수 없다."
+        ],
+        enOptions: [
+          "In the algorithm era, we must expose ourselves to diverse views and think critically.",
+          "AI recommendation algorithms should be legally banned.",
+          "Using only one media source saves time.",
+          "Confirmation bias cannot be overcome through individual effort."
+        ],
+        answer: 0,
+        audioText: "다양한 관점의 글을 의식적으로 접하며 비판적으로 사고하는 태도가 필요하다.",
+        explanation: "'그러므로 ~ 태도가 필요하다'라는 결론 문장에 필자의 핵심 주장이 직접적으로 드러나 있습니다.",
+        enExplanation: "The concluding sentence starting with '그러므로' directly states the thesis.",
+        grammarNote: "주장 표지 표현: 그러므로 / 따라서 + -아/어야 한다, -는 태도가 필요하다"
+      },
+      {
+        id: "Q504",
+        level: 5,
+        category: "문법 · 피동/사동",
+        difficulty: "고급 I",
+        prompt: "다음 중 문맥상 어법이 가장 자연스러운 문장은 무엇입니까?",
+        enPrompt: "Which sentence uses the most natural Korean voice/expression in context?",
+        roman: "Sasil-i balkhyeojyeotda.",
+        passageTitle: "어법 판별",
+        passage: "오랜 조사 끝에 마침내 사건의 진실이 세상에 (          ).",
+        enPassage: "After a long investigation, the truth of the incident was finally revealed to the world.",
+        options: ["밝혀졌다", "밝혔다", "밝히어졌다", "밝혀지었다"],
+        enOptions: ["밝혀졌다 (was revealed - natural passive)", "밝혔다 (revealed - active)", "밝히어졌다 (uncontracted form)", "밝혀지었다 (unnatural double past)"],
+        answer: 0,
+        audioText: "오랜 조사 끝에 마침내 사건의 진실이 세상에 밝혀졌다.",
+        explanation: "주어가 '진실이'이므로 피동 표현 '밝히다 + -어지다 → 밝혀지다'의 과거형 '밝혀졌다'가 가장 자연스럽습니다.",
+        enExplanation: "With '진실이' as the subject, the contracted passive past form '밝혀졌다' is standard.",
+        grammarNote: "어간 '밝히-' + '-어지다' → '밝혀지다' (이중 피동 주의)"
+      },
+      // LEVEL 6
+      {
+        id: "Q601",
+        level: 6,
+        category: "한국 현대시",
+        difficulty: "고급 II",
+        prompt: "다음 시구에서 화자가 '별'을 노래하며 지향하는 삶의 태도로 가장 알맞은 것은 무엇입니까?",
+        enPrompt: "What attitude toward life does the speaker aspire to in this famous Korean poem excerpt?",
+        roman: "Jukneun nalkkaji haneureul uleoreo",
+        passageTitle: "윤동주, <서시(序詩)>",
+        passage: "죽는 날까지 하늘을 우러러\n한 점 부끄럼이 없기를,\n잎새에 이는 바람에도\n나는 괴로워했다.",
+        enPassage: "Until the day I die, looking up at the sky,\nMay I have not a speck of shame;\nEven at the wind stirring in the leaves,\nI suffered in my heart.",
+        options: [
+          "작은 잘못조차 허용하지 않으려는 철저한 자기 성찰과 순수한 양심",
+          "현실의 고통을 잊기 위해 자연 속으로 은둔하려는 체념적 태도",
+          "타인의 시선을 의식하여 겉모습만을 화려하게 꾸미려는 욕망",
+          "과거의 실수를 합리화하며 미래의 성공만을 낙관하는 태도"
+        ],
+        enOptions: [
+          "Strict self-reflection and pure conscience refusing even the slightest shame.",
+          "Resignation to hide in nature to forget reality.",
+          "Desire to decorate appearances for others' eyes.",
+          "Rationalizing past mistakes while optimistically chasing success."
+        ],
+        answer: 0,
+        audioText: "죽는 날까지 하늘을 우러러 한 점 부끄럼이 없기를.",
+        explanation: "윤동주 시인의 <서시>는 '잎새에 이는 바람'처럼 미세한 흔들림에도 부끄러움을 느끼는 순수한 양심과 자기 성찰의 정신을 노래한 한국 대표 현대시입니다.",
+        enExplanation: "Yun Dong-ju's 'Prologue' embodies pure conscience and relentless self-reflection.",
+        grammarNote: "문학 표현: '한 점 부끄럼이 없기를' (간절한 소망을 나타내는 명사형 종결)"
+      },
+      {
+        id: "Q602",
+        level: 6,
+        category: "한국 전통 문화",
+        difficulty: "고급 II",
+        prompt: "다음 글에서 설명하는 한국의 전통 문화 개념은 무엇입니까?",
+        enPrompt: "Which traditional Korean cultural concept is described in the passage?",
+        roman: "Jeong (情)",
+        passageTitle: "한국 문화 에세이",
+        passage: "이것은 단순히 일시적인 호감을 넘어, 오랜 시간 함께 생활하며 쌓인 깊은 유대감과 따뜻한 배려심을 뜻한다. 때로는 말없이 건네는 따뜻한 밥 한 끼나 덤으로 더 얹어 주는 시장 인심 속에서 자연스럽게 드러난다.",
+        enPassage: "Beyond mere fleeting affection, this refers to deep bonding and warm care built over time—often expressed silently through a warm meal or extra portions at a traditional market.",
+        options: ["정(情)", "한(恨)", "풍류(風流)", "예절(禮節)"],
+        enOptions: ["정 (Jeong - deep warm affection/bond)", "한 (Han - deep sorrow/resentment)", "풍류 (Pungnyu - poetic elegance)", "예절 (Yejeol - etiquette)"],
+        answer: 0,
+        audioText: "오랜 시간 함께하며 쌓인 깊은 유대감을 한국에서는 정이라고 부릅니다.",
+        explanation: "'정(情)'은 가족·이웃·친구 사이에 시간을 두고 스며드는 한국인 특유의 따뜻한 인간적 유대감을 상징하는 핵심 문화 어휘입니다.",
+        enExplanation: "'정 (Jeong)' is the quintessential Korean cultural concept of warm, enduring interpersonal attachment.",
+        grammarNote: "핵심 문화 어휘: 정이 들다(grow fond/attached), 정이 많다(warm-hearted)"
+      },
+      {
+        id: "Q603",
+        level: 6,
+        category: "한국 현대소설",
+        difficulty: "고급 II",
+        prompt: "다음 소설의 한 장면에서 인물들 사이에 흐르는 분위기로 가장 알맞은 것은 무엇입니까?",
+        enPrompt: "Which atmosphere best characterizes this scene from Hwang Sun-won's short story 'Shower'?",
+        roman: "Hwang Sun-won, Sonagi",
+        passageTitle: "황순원, <소나기>",
+        passage: "소년은 개울가에서 소녀를 보자 곧 윤 초시네 증손녀딸이라는 걸 알 수 있었다. 소녀는 개울에다 손을 잠그고 물장난을 하고 있는 것이다. 서울서는 이런 개울물을 보지 못하기나 한 듯이.",
+        enPassage: "Seeing the girl by the stream, the boy immediately knew she was Elder Yun's great-granddaughter. She was dipping her hands in the stream, playing with the water as if she had never seen such a stream in Seoul.",
+        options: [
+          "맑고 순수한 호기심이 피어나는 서정적이고 풋풋한 분위기",
+          "오랜 갈등이 폭발하기 직전의 긴장되고 날카로운 분위기",
+          "도시 생활에 지쳐 고향을 원망하는 비극적이고 어두운 분위기",
+          "사건의 범인을 추리하며 의심을 품는 냉소적인 분위기"
+        ],
+        enOptions: [
+          "Lyrical, fresh atmosphere filled with pure curiosity.",
+          "Tense atmosphere right before conflict erupts.",
+          "Tragic, dark atmosphere resenting one's hometown.",
+          "Cynical detective atmosphere."
+        ],
+        answer: 0,
+        audioText: "소년은 개울가에서 소녀를 보자 곧 윤 초시네 증손녀딸이라는 걸 알 수 있었다.",
+        explanation: "황순원의 <소나기>는 시골 소년과 서울 소녀의 순수한 교감을 섬세한 자연 묘사와 함께 그려낸 한국 순수문학의 대표작입니다.",
+        enExplanation: "'Sonagi' (Shower) captures innocent youthful connection against vivid rural imagery.",
+        grammarNote: "문체 특징: '-기나 한 듯이' (마치 그러한 것처럼 보이는 추측 비유)"
+      },
+      {
+        id: "Q604",
+        level: 6,
+        category: "고급 담화 표현",
+        difficulty: "고급 II",
+        prompt: "공식적인 토론이나 발표 자리에서 상대방의 의견을 존중하면서 자신의 반론을 제기할 때 가장 격식 있고 세련된 표현은?",
+        enPrompt: "Which expression most politely and formally introduces a counterargument in a debate or presentation?",
+        roman: "Malsseumhasin chwijineun chungbunhi gonggamhamnida-man",
+        passageTitle: "토론 담화",
+        passage: "발표자: \"(                                        ), 현실적인 예산 확보 방안에 대해서는 추가적인 검토가 필요하다고 봅니다.\"",
+        enPassage: "Speaker: \"(                                        ), I believe additional review is needed regarding realistic budget procurement.\"",
+        options: [
+          "말씀하신 취지에는 충분히 공감합니다만",
+          "그 생각은 앞뒤가 전혀 안 맞는데요",
+          "무슨 말씀을 하시는지 하나도 모르겠네요",
+          "제 말이 무조건 맞으니까 따라오세요"
+        ],
+        enOptions: [
+          "말씀하신 취지에는 충분히 공감합니다만 (I fully sympathize with the intent of your remarks, however)",
+          "그 생각은 앞뒤가 전혀 안 맞는데요 (That idea makes zero sense)",
+          "무슨 말씀을 하시는지 하나도 모르겠네요 (I have no idea what you're saying)",
+          "제 말이 무조건 맞으니까 따라오세요 (I'm right no matter what, follow me)"
+        ],
+        answer: 0,
+        audioText: "말씀하신 취지에는 충분히 공감합니다만, 예산 방안에 대해서는 추가 검토가 필요하다고 봅니다.",
+        explanation: "'말씀하신 취지에는 충분히 공감합니다만'은 상대의 핵심 의도(취지)를 먼저 인정한 뒤 '-만'으로 부드럽게 반론을 잇는 한국어 고급 토론 화법입니다.",
+        enExplanation: "Acknowledging the speaker's '취지' (intent) before '-만' is standard polite formal debate etiquette in Korean.",
+        grammarNote: "격식 반론 패턴: [상대 의견 인정] + -습니다만, [자신의 견해]"
+      }
+    ];
+
+    /**
+     * 3. LEVEL 7 SPECIAL BANK (30 Iconic K-Drama, K-Movie & Internet Meme Items)
+     * K-Drama (10) + K-Movie (9) + Internet Memes (11) = 30 Items
+     */
+    const LEVEL7_KCULTURE_ITEMS = [
+      // ==================== 📺 K-DRAMA (10 ITEMS) ====================
+      {
+        id: "Q701",
+        level: 7,
+        category: "드라마",
+        politenessLevel: "반말/친구 전용",
+        sourceWork: "드라마 <더 글로리 (The Glory, 2022)>",
+        quote: "멋지다, 연진아!",
+        roman: "Meotjida, Yeonjin-a!",
+        literalMeaning: "That's cool / awesome, Yeon-jin!",
+        realNuance: "겉으로는 손뼉을 치며 칭찬하는 듯하지만, 실제로는 상대방의 허세나 어이없는 행동을 비꼬거나 장난스럽게 과장해서 박수 쳐 줄 때 쓰는 반어적 유행어입니다.",
+        enRealNuance: "While literally praising with applause, it is used sarcastically or playfully among close friends to tease someone's dramatic moment, minor blunder, or shameless bragging.",
+        whenToUse: [
+          "친한 친구가 엉뚱한 실수를 하거나 허세를 부릴 때 장난스럽게 박수 치며 놀릴 때",
+          "SNS에 친구가 멋지게 꾸민 사진이나 웃긴 에피소드를 올렸을 때 댓글로 반응할 때"
+        ],
+        enWhenToUse: [
+          "Playfully teasing a close friend who makes a silly mistake or brags.",
+          "Commenting playfully under a friend's dramatic photo or funny story on social media."
+        ],
+        registerTip: "반말/친근한 사이 전용! '연진아' 자리에 친구 이름을 넣어('멋지다, 민수야!') 쓰면 한국인 친구들이 바로 빵 터집니다. 직장 상사나 초면에는 절대 금지!",
+        enRegisterTip: "Casual (반말) for close friends only! Swap 'Yeonjin-a' with your friend's name (e.g., '멋지다, 민수야!'). Never use with bosses or strangers.",
+        dialogueExample: "A: 나 오늘 다이어트 시작한다고 해놓고 치킨 두 마리 시켰어.\nB: (박수를 치며) 브라보~ 멋지다, 연진아!",
+        enDialogueExample: "A: I said I'm starting a diet today, and I just ordered two whole fried chickens.\nB: (Clapping) Bravo~ Awesome, Yeon-jin!",
+        difficulty: "실전 밈",
+        prompt: "친한 친구가 시험 전날 공부는 안 하고 밤새 게임만 했다고 자랑할 때, 드라마 <더 글로리>의 명대사를 패러디해 장난스럽게 비꼬며 해 줄 수 있는 말은?",
+        enPrompt: "When a close friend brags about playing games all night instead of studying before an exam, which <The Glory> quote playfully mocks/applauds them?",
+        passageTitle: "상황 보기",
+        passage: "친구: \"나 내일 전공 시험인데 방금까지 게임 10판 이겼어! 대단하지?\"\n나: (박수를 치며) \"브라보~ (                    )!\"",
+        enPassage: "Friend: \"I have my major exam tomorrow, and I just won 10 games in a row! Amazing, right?\"\nMe: (Clapping) \"Bravo~ (                    )!\"",
+        options: [
+          "멋지다, 연진아",
+          "진실의 방으로",
+          "아이고~ 김사장",
+          "이것은 갈비인가 통닭인가"
+        ],
+        enOptions: [
+          "멋지다, 연진아 (Awesome, Yeon-jin! - sarcastic applause)",
+          "진실의 방으로 (To the room of truth)",
+          "아이고~ 김사장 (Oh my~ President Kim!)",
+          "이것은 갈비인가 통닭인가 (Is this galbi or fried chicken?)"
+        ],
+        answer: 0,
+        audioText: "브라보! 멋지다, 연진아!",
+        explanation: "<더 글로리>에서 주인공 문동은이 박연진을 향해 비꼬듯 박수 치며 외친 '멋지다, 연진아!'는 일상에서 친구의 어이없는 행동이나 허세에 장난스럽게 반응할 때 가장 많이 패러디됩니다.",
+        enExplanation: "From 'The Glory', Moon Dong-eun's sarcastic applause '멋지다, 연진아!' is widely parodied among friends to playfully mock absurd behavior or bragging.",
+        grammarNote: "핵심 포인트: 반어법(Irony) 유행어 — 친한 친구 이름을 넣어 응용 가능!"
+      },
+      {
+        id: "Q702",
+        level: 7,
+        category: "드라마",
+        politenessLevel: "존댓말 가능",
+        sourceWork: "드라마 <도깨비 (Guardian, 2016)>",
+        quote: "날이 좋아서, 날이 좋지 않아서, 날이 적당해서 모든 날이 좋았다.",
+        roman: "Nari joaseo, nari jochi anaseo, nari jeokdanghaeseo modeun nari joatda.",
+        literalMeaning: "Because the weather was good, because it wasn't good, because it was just right, every day was good.",
+        realNuance: "원작에서는 연인을 향한 애절한 고백이지만, 일상에서는 '날씨와 상관없이(핑계 삼아) 오늘 맛있는 음식을 먹어야겠다'처럼 감성적이거나 유머러스하게 패러디됩니다.",
+        enRealNuance: "Originally a poetic confession, in everyday Korean it is humorously parodied to justify eating delicious food or going out regardless of the weather.",
+        whenToUse: [
+          "날씨가 맑든 비가 오든 맛있는 음식을 먹거나 놀러 갈 핑계를 댈 때",
+          "연인이나 친구에게 감성적이면서도 재치 있게 마음을 표현할 때"
+        ],
+        enWhenToUse: [
+          "Making a witty excuse to eat good food or go out regardless of whether it's sunny or rainy.",
+          "Expressing affection poetically yet playfully to a partner or friend."
+        ],
+        registerTip: "문법 패턴 '-아서/어서(이유)'가 3번 반복되는 리듬감이 핵심! 문장 끝을 '~좋았어요'로 바꾸면 존댓말로도 자연스럽습니다.",
+        enRegisterTip: "The rhythmic triple repetition of '-아서/어서' (because) is key! Change the ending to '~좋았어요' for polite speech.",
+        dialogueExample: "A: 오늘 비 오는데 왜 또 카페에 케이크 먹으러 가?\nB: 날이 좋아서, 날이 좋지 않아서, 날이 적당해서… 케이크가 먹고 싶었어.",
+        enDialogueExample: "A: It's raining today—why are you going to the cafe for cake again?\nB: Because the weather was good, not good, and just right… I wanted cake.",
+        difficulty: "실전 밈",
+        prompt: "드라마 <도깨비>의 명대사를 패러디하여 '어떤 날씨든 상관없이 오늘 맛있는 음식을 먹겠다'는 유머러스한 상황을 완성할 때 빈칸에 알맞은 것은?",
+        enPrompt: "Complete the humorous parody of the <Goblin> quote meaning 'regardless of the weather, I'm eating good food today.'",
+        passageTitle: "상황 보기",
+        passage: "날이 좋아서, 날이 좋지 않아서, (                    )… 오늘 점심은 삼겹살이다!",
+        enPassage: "Because the weather was good, because it wasn't good, (                    )… today's lunch is samgyeopsal!",
+        options: [
+          "날이 적당해서",
+          "너는 다 계획이 있구나",
+          "묻고 더블로 가",
+          "완전 럭키비키잖아"
+        ],
+        enOptions: [
+          "날이 적당해서 (because the weather was just right)",
+          "너는 다 계획이 있구나 (you have a plan for everything)",
+          "묻고 더블로 가 (call and double it)",
+          "완전 럭키비키잖아 (total Lucky Vicky)"
+        ],
+        answer: 0,
+        audioText: "날이 좋아서, 날이 좋지 않아서, 날이 적당해서, 모든 날이 좋았다.",
+        explanation: "<도깨비>의 명대사 '날이 좋아서, 날이 좋지 않아서, 날이 적당해서'는 한국인이 사계절 내내 날씨 이야기를 꺼낼 때 가장 사랑하는 패러디 문구입니다.",
+        enExplanation: "'날이 좋아서, 날이 좋지 않아서, 날이 적당해서' is Korea's most beloved weather-related parody line used year-round.",
+        grammarNote: "문법 포인트: 형용사 어간 + -아서/어서 (원인·이유 나열)"
+      },
+      {
+        id: "Q703",
+        level: 7,
+        category: "드라마",
+        politenessLevel: "존댓말 가능",
+        sourceWork: "드라마 <미생 (Misaeng, 2014)>",
+        quote: "이루고 싶은 게 있다면 체력을 먼저 길러라",
+        roman: "Irugo sipeun ge itdamyeon cheryeogeul meonjeo gilleora",
+        literalMeaning: "If there is something you want to achieve, build your physical stamina first.",
+        realNuance: "장기전인 수험 생활, 취업 준비, 직장 생활에서 지쳐가는 사람에게 '결국 끝까지 버티게 해 주는 힘은 정신력 이전에 체력이다'라는 현실적이고 따뜻한 조언을 건넬 때 씁니다.",
+        enRealNuance: "A realistic, heartfelt piece of advice given to students or coworkers facing long-term challenges, emphasizing that physical stamina sustains mental willpower.",
+        whenToUse: [
+          "시험 공부나 프로젝트 때문에 밤을 새우며 지쳐 있는 친구·후배를 격려할 때",
+          "새해 목표나 자기계발을 위해 운동을 시작하면서 다짐을 SNS에 올릴 때"
+        ],
+        enWhenToUse: [
+          "Encouraging a friend or junior exhausted from exam prep or heavy projects.",
+          "Posting on social media when starting workouts for long-term self-improvement."
+        ],
+        registerTip: "명언으로 인용할 때는 '~라는 말도 있잖아요'를 붙이면 윗사람이나 동료에게도 매우 자연스럽고 격려가 되는 존댓말 표현이 됩니다.",
+        enRegisterTip: "Quote it with '~라는 말도 있잖아요' (As the saying goes...) to make it polite and encouraging for coworkers or seniors.",
+        dialogueExample: "A: 요즘 한국어 능력시험 준비하느라 너무 피곤해서 집중이 안 돼.\nB: 미생 명대사 알지? 이루고 싶은 게 있다면 체력을 먼저 길러라! 오늘 삼계탕 먹으러 가자.",
+        enDialogueExample: "A: I'm so tired preparing for TOPIK lately that I can't focus.\nB: You know the quote from Misaeng? Build your stamina first! Let's go eat samgyetang today.",
+        difficulty: "고급 어휘",
+        prompt: "장기간의 시험 준비로 지쳐 있는 친구에게 드라마 <미생>의 명대사를 인용해 '목표를 달성하려면 먼저 몸의 힘을 키워야 한다'고 조언할 때 알맞은 표현은?",
+        enPrompt: "Which <Misaeng> quote advises a tired friend that building physical strength comes first when pursuing a goal?",
+        passageTitle: "상황 보기",
+        passage: "선배: \"공부도 결국 체력 싸움이야. (                              )라는 말도 있잖아.\"",
+        enPassage: "Senior: \"Studying is ultimately a battle of stamina. You know the saying, '(                              )'.\"",
+        options: [
+          "이루고 싶은 게 있다면 체력을 먼저 길러라",
+          "아이고~ 김사장! 반갑구만, 반가워요",
+          "진실의 방으로 따라와",
+          "폼 미쳤다"
+        ],
+        enOptions: [
+          "이루고 싶은 게 있다면 체력을 먼저 길러라 (Build stamina first if you want to achieve something)",
+          "아이고~ 김사장! 반갑구만, 반가워요 (Oh my~ President Kim!)",
+          "진실의 방으로 따라와 (Follow me to the room of truth)",
+          "폼 미쳤다 (Your form is insane)"
+        ],
+        answer: 0,
+        audioText: "이루고 싶은 게 있다면 체력을 먼저 길러라.",
+        explanation: "<미생>에서 바둑 사범이 주인공 장그래에게 해 준 이 대사는 한국 직장인과 수험생들 사이에서 '인생 명언'으로 꾸준히 인용됩니다.",
+        enExplanation: "Spoken by the Baduk master to Jang Geu-rae in 'Misaeng', this line remains an iconic life motto among Korean students and office workers.",
+        grammarNote: "핵심 어휘: 체력(physical stamina), 기르다(cultivate/build up)"
+      },
+      {
+        id: "Q704",
+        level: 7,
+        category: "드라마",
+        politenessLevel: "반말/친구 전용",
+        sourceWork: "드라마 <응답하라 1988 (Reply 1988, 2015)>",
+        quote: "아이고~ 김사장! 반갑구만, 반가워요!",
+        roman: "Aigo~ Gimsajang! Bangapguman, bangawoyo!",
+        literalMeaning: "Oh my~ President Kim! Nice to meet you, nice to meet you!",
+        realNuance: "오랜만에 만난 친구나 동료를 아주 반갑고 유쾌하게 맞이할 때 쓰는 코믹한 인사법입니다. 상대방이 진짜 사장이 아니어도 장난스럽게 높여 부르며 분위기를 띄울 때 씁니다.",
+        enRealNuance: "A cheerful, nostalgic comedic greeting used when running into an old friend or colleague, playfully calling them 'President Kim' to break the ice.",
+        whenToUse: [
+          "오랜만에 동창이나 친한 친구를 만났을 때 반가움을 과장해서 표현할 때",
+          "단톡방에 오랫동안 조용하던 친구가 오랜만에 나타났을 때"
+        ],
+        enWhenToUse: [
+          "Greeting an old classmate or close friend with exaggerated warmth.",
+          "Welcoming a quiet friend who suddenly reappears in a group chat."
+        ],
+        registerTip: "어미 '-구만'은 구수한 사투리 느낌을 주는 감탄 종결어미입니다. 친한 친구나 편한 동료에게 유머러스하게 사용하세요.",
+        enRegisterTip: "The ending '-구만' gives a warm, folksy dialect nuance. Best used humorously with friends or relaxed colleagues.",
+        dialogueExample: "A: (오랜만에 카페에 들어오며) 야, 너 먼저 와 있었네?\nB: (두 팔을 벌리며) 아이고~ 김사장! 반갑구만, 반가워요!",
+        enDialogueExample: "A: (Entering the cafe after a long time) Hey, you got here first?\nB: (Opening arms wide) Oh my~ President Kim! Nice to see you, nice to see you!",
+        difficulty: "실전 밈",
+        prompt: "오랜만에 만난 친한 친구를 반갑고 유쾌하게 맞이할 때 드라마 <응답하라 1988>의 유행어를 빌려 건넬 수 있는 인사는?",
+        enPrompt: "Which <Reply 1988> catchphrase is used to cheerfully and humorously welcome an old friend?",
+        passageTitle: "상황 보기",
+        passage: "오랜만에 동창회에서 만난 친구에게 두 팔을 벌리며:\n\"(                                        )\"",
+        enPassage: "Opening your arms wide to a friend at a reunion:\n\"(                                        )\"",
+        options: [
+          "아이고~ 김사장! 반갑구만, 반가워요!",
+          "중요한 건 꺾이지 않는 마음이야.",
+          "너는 다 계획이 있구나.",
+          "멋지다, 연진아!"
+        ],
+        enOptions: [
+          "아이고~ 김사장! 반갑구만, 반가워요! (Oh my~ President Kim! Glad to see you!)",
+          "중요한 건 꺾이지 않는 마음이야. (What matters is an unbreakable heart.)",
+          "너는 다 계획이 있구나. (You have a plan for everything.)",
+          "멋지다, 연진아! (Awesome, Yeon-jin!)"
+        ],
+        answer: 0,
+        audioText: "아이고, 김사장! 반갑구만, 반가워요!",
+        explanation: "<응답하라 1988>에서 김성균과 덕선이 주고받던 이 유행어는 한국인이 반가운 친구를 만났을 때 분위기를 한 번에 유쾌하게 만드는 국민 인사 밈입니다.",
+        enExplanation: "Famous from Kim Sung-kyun and Deok-sun in 'Reply 1988', this greeting instantly creates a warm, humorous atmosphere when meeting friends.",
+        grammarNote: "핵심 어미: -구만 (구어체 감탄 표현)"
+      },
+      {
+        id: "Q705",
+        level: 7,
+        category: "드라마",
+        politenessLevel: "존댓말 가능",
+        sourceWork: "드라마 <태양의 후예 (Descendants of the Sun, 2016)>",
+        quote: "사과할까요, 고백할까요?",
+        roman: "Sagwahalkkayo, gobaekhalkkayo?",
+        literalMeaning: "Shall I apologize, or shall I confess (my feelings)?",
+        realNuance: "원작에서는 로맨틱한 직진 고백 명대사지만, 일상에서는 '치킨 시킬까요, 피자 시킬까요?', '지금 출발할까요, 10분 뒤에 갈까요?'처럼 두 가지 선택지를 드라마틱하게 제안할 때 유머러스하게 패러디합니다.",
+        enRealNuance: "Originally a bold romantic line, in daily Korean it is humorously parodied when offering two dramatic choices (e.g., 'Should I order chicken or pizza?').",
+        whenToUse: [
+          "친구와 메뉴를 고르거나 약속을 정할 때 장난스럽게 두 가지 선택지를 제시할 때",
+          "호감 있는 상대에게 로맨틱하면서도 재치 있게 마음을 표현할 때"
+        ],
+        enWhenToUse: [
+          "Playfully offering two choices when deciding on food or plans with a friend.",
+          "Witty romantic flirting with someone you like."
+        ],
+        registerTip: "해요체 의문형 '-(으)ㄹ까요?'를 사용하여 존댓말로도 아주 부드럽고 재치 있게 쓸 수 있습니다.",
+        enRegisterTip: "Uses the polite suggestive ending '-(으)ㄹ까요?', making it naturally polite and witty.",
+        dialogueExample: "A: 너 아까 내 마지막 만두 먹었지! 사과해!\nB: (진지한 표정으로) 사과할까요, 고백할까요? …사실 하나 더 시켰어.",
+        enDialogueExample: "A: You ate my last dumpling earlier! Apologize!\nB: (With a serious face) Shall I apologize, or shall I confess? …Actually, I ordered one more plate.",
+        difficulty: "실전 밈",
+        prompt: "친구의 물건을 실수로 건드린 뒤 장난스럽게 분위기를 풀거나 두 가지 선택지를 극적으로 제안할 때 드라마 <태양의 후예>에서 유래한 명대사는?",
+        enPrompt: "Which <Descendants of the Sun> quote is used playfully to lighten the mood or offer two dramatic choices?",
+        passageTitle: "상황 보기",
+        passage: "친구 B가 장난스럽게 진지한 표정을 지으며:\n\"(                              )?\"",
+        enPassage: "Friend B puts on a playfully serious expression:\n\"(                              )?\"",
+        options: [
+          "사과할까요, 고백할까요",
+          "이러다 다 죽어",
+          "어이가 없네",
+          "출근하자마자 퇴근 마렵다"
+        ],
+        enOptions: [
+          "사과할까요, 고백할까요 (Shall I apologize, or shall I confess?)",
+          "이러다 다 죽어 (We're all gonna die at this rate)",
+          "어이가 없네 (That's absurd)",
+          "출근하자마자 퇴근 마렵다 (Want to go home as soon as I arrive)"
+        ],
+        answer: 0,
+        audioText: "사과할까요, 고백할까요?",
+        explanation: "<태양의 후예>에서 유시진(송중기)이 강모연(송혜교)에게 건넨 '사과할까요, 고백할까요?'는 한국 드라마 역사상 가장 유명한 로맨스 패러디 명대사 중 하나입니다.",
+        enExplanation: "Spoken by Yoo Si-jin in 'Descendants of the Sun', this line is one of the most iconic romantic parody quotes in K-drama history.",
+        grammarNote: "핵심 문법: -(으)ㄹ까요? (상대방의 의향을 묻는 의문형 어미)"
+      },
+      {
+        id: "Q706",
+        level: 7,
+        category: "드라마",
+        politenessLevel: "존댓말 가능",
+        sourceWork: "드라마 <선재 업고 튀어 (Lovely Runner, 2024)>",
+        quote: "오늘은 살아봐요. 날이 너무 좋으니까.",
+        roman: "Oneureun sarabwayo. Nari neomu joeunikka.",
+        literalMeaning: "Try living through today. Because the weather is so nice.",
+        realNuance: "삶이나 학업, 직장 생활이 너무 버거워 지친 사람에게 거창한 해결책 대신 '오늘 하루만이라도 날씨를 느끼며 힘내 보자'고 따뜻하게 위로할 때 쓰는 감성 명대사입니다.",
+        enRealNuance: "A deeply comforting line offered to someone exhausted by life, study, or work—gently encouraging them to take things one bright day at a time.",
+        whenToUse: [
+          "시험·취업·업무 스트레스로 지쳐 있는 친구나 지인에게 따뜻한 위로를 건넬 때",
+          "맑은 하늘 사진을 SNS에 올리며 긍정적인 하루를 다짐할 때"
+        ],
+        enWhenToUse: [
+          "Comforting a friend or acquaintance overwhelmed by exams, job hunting, or work.",
+          "Captioning a sunny sky photo on social media with a positive message."
+        ],
+        registerTip: "해요체('-아요/어요')로 되어 있어 친구는 물론 선후배, 지인에게도 따뜻하고 예의 바르게 건넬 수 있습니다.",
+        enRegisterTip: "Written in polite '해요체', making it warm and respectful for friends, seniors, and acquaintances alike.",
+        dialogueExample: "A: 요즘 하는 일마다 잘 안 풀려서 너무 지친다…\nB: 창밖 봐, 햇살 진짜 좋지? 오늘은 살아봐요. 날이 너무 좋으니까! 같이 산책하자.",
+        enDialogueExample: "A: Nothing seems to go right lately, I'm so exhausted…\nB: Look outside, the sunshine is amazing! Try living through today, because the weather is so nice. Let's take a walk.",
+        difficulty: "고급 어휘",
+        prompt: "학업과 취업 스트레스로 지친 친구에게 창밖의 맑은 날씨를 보여 주며 따뜻하게 위로할 때 드라마 <선재 업고 튀어>의 명대사로 알맞은 것은?",
+        enPrompt: "Which <Lovely Runner> quote offers warm comfort to a stressed friend by pointing out the nice weather?",
+        passageTitle: "상황 보기",
+        passage: "나: \"너무 걱정하지 마. (                                        ). 일단 밖으로 나가자!\"",
+        enPassage: "Me: \"Don't worry too much. (                                        ). Let's step outside first!\"",
+        options: [
+          "오늘은 살아봐요. 날이 너무 좋으니까",
+          "드루와, 드루와",
+          "사랑에 빠진 게 죄는 아니잖아",
+          "그돈씨"
+        ],
+        enOptions: [
+          "오늘은 살아봐요. 날이 너무 좋으니까 (Try living today, because the weather is so nice)",
+          "드루와, 드루와 (Come at me, come on)",
+          "사랑에 빠진 게 죄는 아니잖아 (Falling in love isn't a crime)",
+          "그돈씨 (With that money, I'd rather...)"
+        ],
+        answer: 0,
+        audioText: "오늘은 살아봐요. 날이 너무 좋으니까.",
+        explanation: "<선재 업고 튀어>에서 류선재(변우석)가 임솔(김혜윤)을 위로하며 건넨 이 대사는 한국인들에게 '위로의 명대사'로 큰 사랑을 받고 있습니다.",
+        enExplanation: "Spoken by Ryu Sun-jae to comfort Im Sol in 'Lovely Runner', this quote is widely cherished in Korea as a gentle, healing message.",
+        grammarNote: "핵심 문법: -아/어 보다 (시도·권유) + -(으)니까 (이유)"
+      },
+      {
+        id: "Q707",
+        level: 7,
+        category: "드라마",
+        politenessLevel: "반말/친구 전용",
+        sourceWork: "드라마 <오징어 게임 (Squid Game, 2021)>",
+        quote: "이러다 다 죽어~!",
+        roman: "Ireoda da jugeo~!",
+        literalMeaning: "At this rate, we're all going to die~!",
+        realNuance: "실제 생명의 위협이 아니라, 팀 프로젝트 마감이 코앞인데 준비가 안 되었거나, 시험 범위가 너무 많거나, 상황이 통제 불능으로 혼란스러울 때 과장되게 외치는 유머 밈입니다.",
+        enRealNuance: "Not literal danger—used humorously and dramatically when a group project deadline is hours away, exam material is overwhelming, or chaos spirals out of control.",
+        whenToUse: [
+          "조별 과제 제출 1시간 전인데 아무도 발표 자료를 안 만들었을 때",
+          "시험 전날 공부할 양이 산더미처럼 쌓여 있을 때 친구들과 하소연할 때"
+        ],
+        enWhenToUse: [
+          "One hour before a group project deadline when nobody has finished the slides.",
+          "Comically lamenting with classmates the night before a massive exam."
+        ],
+        registerTip: "할아버지(오일남)의 떨리는 목소리를 흉내 내며 외치는 것이 포인트! 친한 친구나 동기들 사이에서 긴장을 웃음으로 바꿀 때 씁니다.",
+        enRegisterTip: "Mimic the trembling voice of Player 001 (Oh Il-nam) for comedic effect! Best among close friends and classmates.",
+        dialogueExample: "A: 야, 우리 발표 시작까지 30분 남았는데 PPT 아직 절반밖에 못 만들었어!\nB: 어떡해!! 그만해, 이러다 다 죽어~!",
+        enDialogueExample: "A: Hey, we have 30 minutes until our presentation and the slides are only half done!\nB: What do we do!! Stop it, we're all gonna die at this rate~!",
+        difficulty: "실전 밈",
+        prompt: "조별 과제 마감 30분 전인데 자료 정리가 전혀 안 되어 팀원들 모두가 패닉에 빠졌을 때, 드라마 <오징어 게임>의 명대사를 패러디해 외칠 수 있는 말은?",
+        enPrompt: "Which <Squid Game> catchphrase is shouted dramatically when a group project is in total chaos right before the deadline?",
+        passageTitle: "상황 보기",
+        passage: "팀원: \"다들 진정하고 빨리 역할 분담부터 하자! (                              )!\"",
+        enPassage: "Teammate: \"Everyone calm down and divide the roles fast! (                              )!\"",
+        options: [
+          "이러다 다 죽어~",
+          "모히또 가서 몰디브나 한잔할까",
+          "나야, 들기름",
+          "반박 시 님 말이 맞음"
+        ],
+        enOptions: [
+          "이러다 다 죽어~ (At this rate, we're all gonna die~)",
+          "모히또 가서 몰디브나 한잔할까 (Shall we go to Mojito and drink a Maldives?)",
+          "나야, 들기름 (It's me, perilla oil)",
+          "반박 시 님 말이 맞음 (If you disagree, you're right)"
+        ],
+        answer: 0,
+        audioText: "그만해! 이러다 다 죽어!",
+        explanation: "<오징어 게임>에서 오일남 할아버지가 외친 '이러다 다 죽어~'는 한국 대학생과 직장인들이 마감 직전 위기 상황을 유머로 승화할 때 자주 쓰는 밈입니다.",
+        enExplanation: "Shouted by Oh Il-nam in 'Squid Game', this line is a go-to meme for Korean students and workers humorously panicking before a deadline.",
+        grammarNote: "핵심 표현: 이러다(이러다가 · 이렇게 하다가는)"
+      },
+      {
+        id: "Q708",
+        level: 7,
+        category: "드라마",
+        politenessLevel: "존댓말 가능",
+        sourceWork: "드라마 <이상한 변호사 우영우 (Extraordinary Attorney Woo, 2022)>",
+        quote: "똑바로 읽어도 거꾸로 읽어도 우영우입니다. 기러기, 토마토, 스위스, 인도인, 별똥별, 우영우!",
+        roman: "Ttokbaro ilgeodo geokkuro ilgeodo Uyeongu-imnida. Gireogi, tomato, seuwiseu, indoin, byeolttongbyeol, Uyeongu!",
+        literalMeaning: "Whether read forward or backward, it is Woo Young-woo. Wild goose, tomato, Switzerland, Indian, shooting star, Woo Young-woo!",
+        realNuance: "앞뒤가 똑같은 회문(Palindrome) 단어를 리듬감 있게 나열하는 자기소개법으로, 한국어 발표나 모임에서 자기 이름을 재치 있게 각인시킬 때 패러디합니다.",
+        enRealNuance: "A rhythmic palindrome self-introduction listing Korean words that read the same forward and backward—parodied to make a memorable introduction in class or gatherings.",
+        whenToUse: [
+          "한국어 수업이나 동아리 첫 모임에서 자기 이름을 재미있게 소개할 때",
+          "한국어의 회문(앞뒤가 똑같은 단어) 어휘를 자연스럽게 익혀 활용할 때"
+        ],
+        enWhenToUse: [
+          "Making a fun, memorable self-introduction in a Korean class or club meeting.",
+          "Practicing Korean palindrome vocabulary rhythmically."
+        ],
+        registerTip: "하십시오체('-입니다')로 되어 있어 학교 발표, 면접 아이스브레이킹, 공식 모임에서도 품격 있고 유쾌하게 사용할 수 있습니다.",
+        enRegisterTip: "Uses formal '하십시오체' ('-입니다'), making it appropriate and charming even in class presentations or formal icebreakers.",
+        dialogueExample: "A: 새로 오신 교환학생분, 자기소개 부탁드립니다!\nB: 안녕하세요! 똑바로 읽어도 거꾸로 읽어도 '안나'입니다. 기러기, 토마토, 스위스, 안나!",
+        enDialogueExample: "A: To our new exchange student, please introduce yourself!\nB: Hello! Whether read forward or backward, I'm 'Anna'. Wild goose, tomato, Switzerland, Anna!",
+        difficulty: "고급 어휘",
+        prompt: "드라마 <이상한 변호사 우영우>의 시그니처 자기소개에서 '기러기, 토마토, 스위스, 인도인, 별똥별'처럼 앞뒤가 똑같이 읽히는(회문) 한국어 단어로 바르게 묶인 것은?",
+        enPrompt: "In <Extraordinary Attorney Woo>'s iconic introduction, which set consists entirely of Korean palindromes (words reading the same forward and backward)?",
+        passageTitle: "대사 보기",
+        passage: "\"똑바로 읽어도 거꾸로 읽어도 우영우입니다. (                                        )!\"",
+        enPassage: "\"Whether read forward or backward, it is Woo Young-woo. (                                        )!\"",
+        options: [
+          "기러기, 토마토, 스위스, 인도인, 별똥별",
+          "사과, 바나나, 오렌지, 딸기, 수박",
+          "학교, 도서관, 병원, 은행, 우체국",
+          "봄, 여름, 가을, 겨울, 사계절"
+        ],
+        enOptions: [
+          "기러기, 토마토, 스위스, 인도인, 별똥별 (All read the same forward & backward)",
+          "사과, 바나나, 오렌지, 딸기, 수박 (Not palindromes)",
+          "학교, 도서관, 병원, 은행, 우체국 (Not palindromes)",
+          "봄, 여름, 가을, 겨울, 사계절 (Not palindromes)"
+        ],
+        answer: 0,
+        audioText: "똑바로 읽어도 거꾸로 읽어도 우영우입니다. 기러기, 토마토, 스위스, 인도인, 별똥별, 우영우!",
+        explanation: "'기러기, 토마토, 스위스, 인도인, 별똥별'은 모두 앞에서 읽으나 뒤에서 읽으나 글자 배열이 같은 한국어 대표 회문(回文) 단어들입니다.",
+        enExplanation: "'기러기, 토마토, 스위스, 인도인, 별똥별' are classic Korean palindromes that spell the exact same way forward and backward.",
+        grammarNote: "핵심 문법: -아도/어도 (양보 연결어미: '똑바로 읽어도 거꾸로 읽어도')"
+      },
+      {
+        id: "Q709",
+        level: 7,
+        category: "드라마",
+        politenessLevel: "반말/친구 전용",
+        sourceWork: "드라마 <부부의 세계 (The World of the Married, 2020)>",
+        quote: "사랑에 빠진 게 죄는 아니잖아!",
+        roman: "Sarange ppajin ge joeneun anijana!",
+        literalMeaning: "Falling in love isn't a crime, is it!",
+        realNuance: "원작에서는 뻔뻔한 변명이었지만, 일상에서는 다이어트 중 야식을 시키거나 충동구매를 한 뒤 '맛있는 음식과 사랑에 빠진 게 죄는 아니잖아!'라며 장난스럽게 자기합리화할 때 씁니다.",
+        enRealNuance: "Originally a shameless excuse in the drama, in daily humor it's used to jokingly defend a guilty pleasure like late-night fried chicken or impulse shopping.",
+        whenToUse: [
+          "다이어트를 선언해 놓고 밤 11시에 라면이나 치킨을 끓여 먹을 때",
+          "새로 나온 한정판 굿즈나 디저트에 푹 빠져 지갑을 열었을 때"
+        ],
+        enWhenToUse: [
+          "Eating ramyeon or fried chicken at 11 PM after swearing you're on a diet.",
+          "Justifying buying a limited-edition dessert or item you fell in love with."
+        ],
+        registerTip: "'-잖아'는 상대방에게 뻔뻔하게 동의를 구하는 친근한 반말입니다. 친구와 야식/쇼핑 이야기를 할 때 유머로만 사용하세요!",
+        enRegisterTip: "Casual '-잖아' playfully demands agreement. Use strictly for lighthearted jokes about food or shopping with friends!",
+        dialogueExample: "A: 너 아까 저녁 굶는다더니 왜 또 야식으로 떡볶이 시켰어?\nB: (뻔뻔하게) 떡볶이랑 사랑에 빠진 게 죄는 아니잖아!",
+        enDialogueExample: "A: You said you were skipping dinner earlier—why did you order tteokbokki for a late-night snack?\nB: (Shamelessly) Falling in love with tteokbokki isn't a crime!",
+        difficulty: "실전 밈",
+        prompt: "다이어트 중인데 밤늦게 치킨을 주문한 친구가 '맛있는 치킨을 좋아하게 된 게 잘못은 아니지 않냐'며 장난스럽게 자기합리화할 때 인용하는 <부부의 세계> 명대사는?",
+        enPrompt: "Which <The World of the Married> quote is used to jokingly justify a guilty pleasure like late-night fried chicken?",
+        passageTitle: "상황 보기",
+        passage: "친구: \"치킨 냄새가 너무 좋은 걸 어떡해! (                              )!\"",
+        enPassage: "Friend: \"What can I do when the chicken smells so good! (                              )!\"",
+        options: [
+          "사랑에 빠진 게 죄는 아니잖아",
+          "내가 왕이 될 상인가",
+          "이븐하게 익지 않았어요",
+          "어머니, 저를 전적으로 믿으셔야 합니다"
+        ],
+        enOptions: [
+          "사랑에 빠진 게 죄는 아니잖아 (Falling in love isn't a crime!)",
+          "내가 왕이 될 상인가 (Do I have the face of a king?)",
+          "이븐하게 익지 않았어요 (It's not cooked evenly)",
+          "어머니, 저를 전적으로 믿으셔야 합니다 (Mother, you must trust me completely)"
+        ],
+        answer: 0,
+        audioText: "사랑에 빠진 게 죄는 아니잖아!",
+        explanation: "<부부의 세계>에서 이태오(박해준)의 뻔뻔한 대사 '사랑에 빠진 게 죄는 아니잖아!'는 한국 인터넷에서 야식·덕질·쇼핑을 합리화하는 국민 개그 밈이 되었습니다.",
+        enExplanation: "Originally a notorious excuse in 'The World of the Married', this quote became an internet staple for humorously defending late-night snacks or fandom hobbies.",
+        grammarNote: "핵심 문법: -(으)ㄴ/는 게 (주어 명사화 축약: '빠진 것이' → '빠진 게')"
+      },
+      {
+        id: "Q710",
+        level: 7,
+        category: "드라마",
+        politenessLevel: "존댓말 가능",
+        sourceWork: "드라마 <스카이 캐슬 (SKY Castle, 2018)>",
+        quote: "어머니, 저를 전적으로 믿으셔야 합니다.",
+        roman: "Eomeoni, jeoreul jeonjeogeuro mideusyeoya hamnida.",
+        literalMeaning: "Mother, you must trust me completely.",
+        realNuance: "원작에서는 입시 코디네이터 김주영의 서늘한 대사였지만, 일상에서는 친구나 가족에게 요리·맛집 선택·여행 코스를 맡겨 달라며 진지한 척 장난스럽게 말할 때 씁니다.",
+        enRealNuance: "Originally spoken chillingly by elite tutor Kim Joo-young, in everyday life it is humorously mimicked when asking friends or family to trust your restaurant pick or cooking.",
+        whenToUse: [
+          "친구들을 데리고 숨은 맛집에 가면서 '나만 믿고 따라와!'라는 뜻으로 장난칠 때",
+          "집에서 처음 도전하는 요리를 가족에게 대접하기 전에 비장하게 말할 때"
+        ],
+        enWhenToUse: [
+          "Leading friends to a hidden gem restaurant while playfully telling them to trust you 100%.",
+          "Dramatically telling family members to trust you before serving a dish you cooked."
+        ],
+        registerTip: "극존칭 하십시오체('-으셔야 합니다')로 되어 있어 진지한 표정과 낮고 차분한 목소리로 흉내 내면 훨씬 웃깁니다.",
+        enRegisterTip: "Uses ultra-formal deferential speech ('-으셔야 합니다'); deliver it with a deadpan face and calm, low voice for maximum comedy.",
+        dialogueExample: "A: 야, 네가 고른 이 골목 식당 진짜 맛있는 거 맞아? 사람이 아무도 없는데?\nB: (진지한 표정으로) 어머니, 저를 전적으로 믿으셔야 합니다.",
+        enDialogueExample: "A: Hey, are you sure this alley restaurant you picked is actually good? Nobody's here.\nB: (Deadpan serious face) Mother, you must trust me completely.",
+        difficulty: "실전 밈",
+        prompt: "친구들을 자신이 찾은 생소한 맛집으로 안내하면서 '의심하지 말고 나를 100% 믿고 따라와라'는 뜻으로 드라마 <스카이 캐슬>의 명대사를 패러디한 문장은?",
+        enPrompt: "Which <SKY Castle> quote is playfully parodied when telling friends to trust your restaurant choice 100%?",
+        passageTitle: "상황 보기",
+        passage: "나: \"메뉴 주문은 전부 나한테 맡겨. (                                        ).\"",
+        enPassage: "Me: \"Leave all the ordering to me. (                                        ).\"",
+        options: [
+          "어머니, 저를 전적으로 믿으셔야 합니다",
+          "신에게는 아직 12척의 배가 남아 있사옵니다",
+          "킹받네",
+          "무대를 찢었다"
+        ],
+        enOptions: [
+          "어머니, 저를 전적으로 믿으셔야 합니다 (Mother, you must trust me completely)",
+          "신에게는 아직 12척의 배가 남아 있사옵니다 (I still have 12 ships remaining)",
+          "킹받네 (Super annoying / teasingly maddening)",
+          "무대를 찢었다 (Tore up the stage / crushed it)"
+        ],
+        answer: 0,
+        audioText: "어머니, 저를 전적으로 믿으셔야 합니다.",
+        explanation: "<스카이 캐슬>에서 김주영(김서형)의 명대사 '어머니, 저를 전적으로 믿으셔야 합니다'는 상대방이 친구든 동생이든 일부러 '어머니'라고 부르며 진지하게 흉내 내는 것이 유머 포인트입니다.",
+        enExplanation: "From 'SKY Castle', Kim Joo-young's line is parodied by calling anyone 'Mother' with a deadpan expression to demand total trust.",
+        grammarNote: "핵심 어휘: 전적으로(completely/wholly) + 믿으셔야 합니다(높임 당위 표현)"
+      },
+
+      // ==================== 🎬 K-MOVIE (9 ITEMS) ====================
+      {
+        id: "Q711",
+        level: 7,
+        category: "영화",
+        politenessLevel: "존댓말 가능",
+        sourceWork: "영화 <극한직업 (Extreme Job, 2019)>",
+        quote: "지금까지 이런 맛은 없었다. 이것은 갈비인가 통닭인가.",
+        roman: "Jigeumkkaji ireon maseun eopseotda. Igeoseun galbiinga tongdaginga.",
+        literalMeaning: "There has never been a taste like this until now. Is this galbi or fried chicken?",
+        realNuance: "두 가지 매력이 묘하게 합쳐져 예상 밖으로 훌륭한 결과물이 나왔을 때('이것은 ~인가 ~인가') 감탄하며 패러디하는 국민 유행어입니다.",
+        enRealNuance: "Used when praising a surprisingly awesome hybrid food, product, or situation by dramatically asking 'Is this X or Y?'",
+        whenToUse: [
+          "새로운 퓨전 음식을 먹고 맛이 너무 좋을 때 진지한 톤으로 리뷰할 때",
+          "일인지 놀이인지 헷갈릴 만큼 재미있는 워크숍이나 프로젝트를 표현할 때"
+        ],
+        enWhenToUse: [
+          "Dramatically reviewing a delicious fusion dish.",
+          "Describing a fun workshop or project ('Is this work or a vacation?')."
+        ],
+        registerTip: "'이것은 [A]인가 [B]인가' 구조만 살리면 어떤 단어든 넣을 수 있습니다. 예: '이것은 회사인가 카페인가!'",
+        enRegisterTip: "Keep the '이것은 [A]인가 [B]인가' frame and swap any nouns! E.g., '이것은 회사인가 카페인가!'",
+        dialogueExample: "A: 이 크로플 위에 떡이랑 인절미 가루 올라간 거 먹어 봐!\nB: 와… 지금까지 이런 맛은 없었다. 이것은 크로와상인가 인절미인가!",
+        enDialogueExample: "A: Try this croffle topped with rice cake and roasted soybean powder!\nB: Wow… There's never been a taste like this. Is this a croissant or injeolmi!",
+        difficulty: "실전 밈",
+        prompt: "치즈와 불닭 소스가 어우러진 퓨전 음식을 먹고 감탄하며 영화 <극한직업>의 명대사를 패러디한 문장으로 알맞은 것은?",
+        enPrompt: "Which <Extreme Job> parody fits when admiring a surprisingly delicious fusion dish?",
+        passageTitle: "상황 보기",
+        passage: "맛집 블로거: \"한 입 먹자마자 눈이 번쩍 뜨였습니다. (                                        )!\"",
+        enPassage: "Food blogger: \"My eyes opened wide at the first bite. (                                        )!\"",
+        options: [
+          "지금까지 이런 맛은 없었다. 이것은 갈비인가 통닭인가",
+          "이루고 싶은 게 있다면 체력을 먼저 길러라",
+          "아이고~ 김사장! 반갑구만, 반가워요",
+          "오히려 좋아"
+        ],
+        enOptions: [
+          "지금까지 이런 맛은 없었다. 이것은 갈비인가 통닭인가 (Never tasted anything like this. Is this galbi or fried chicken?)",
+          "이루고 싶은 게 있다면 체력을 먼저 길러라 (Build stamina first)",
+          "아이고~ 김사장! 반갑구만, 반가워요 (Oh my~ President Kim!)",
+          "오히려 좋아 (Actually, that's even better)"
+        ],
+        answer: 0,
+        audioText: "지금까지 이런 맛은 없었다. 이것은 갈비인가 통닭인가.",
+        explanation: "천만 관객 영화 <극한직업>에서 '수원 왕갈비통닭'을 홍보하던 이 대사는 한국 음식 리뷰와 광고 카피의 교과서처럼 쓰이는 명대사입니다.",
+        enExplanation: "From the blockbuster 'Extreme Job', this iconic line promoting 'Suwon Wang-galbi Tongdak' is endlessly parodied in Korean food reviews.",
+        grammarNote: "핵심 패턴: 이것은 [명사1]인가 [명사2]인가 (문어체 의문형 어미 '-인가')"
+      },
+      {
+        id: "Q712",
+        level: 7,
+        category: "영화",
+        politenessLevel: "반말/친구 전용",
+        sourceWork: "영화 <기생충 (Parasite, 2019)>",
+        quote: "너는 다 계획이 있구나.",
+        roman: "Neoneun da gyehoegi itguna.",
+        literalMeaning: "You have a plan for everything, don't you.",
+        realNuance: "1) 상대방이 정말 치밀하게 다음 단계까지 준비해 두었을 때 감탄하며 쓰는 말이자, 2) 반대로 아무 계획 없어 보이는데 뻔뻔하게 행동할 때 장난스럽게 놀리는 말로도 쓰입니다.",
+        enRealNuance: "Used both genuinely when admiring someone's thorough preparation, and playfully/ironically when teasing a friend who acts confident with zero preparation.",
+        whenToUse: [
+          "여행 일정이나 맛집 리스트를 완벽하게 짜 온 친구를 칭찬할 때",
+          "시험 공부를 하나도 안 하고 여유롭게 자고 있는 친구를 놀릴 때"
+        ],
+        enWhenToUse: [
+          "Praising a friend who prepared a flawless travel itinerary.",
+          "Playfully teasing a friend sleeping peacefully before an exam without studying."
+        ],
+        registerTip: "종결어미 '-구나'는 새롭게 알게 된 사실에 대한 감탄을 나타냅니다. 존댓말로 바꿀 때는 '다 계획이 있으시군요!'라고 합니다.",
+        enRegisterTip: "The ending '-구나' expresses sudden realization/admiration. For polite speech, say '다 계획이 있으시군요!'",
+        dialogueExample: "A: 비 올까 봐 우산 두 개랑 여분 양말까지 챙겨 왔어.\nB: 와, 역시 너는 다 계획이 있구나!",
+        enDialogueExample: "A: I brought two umbrellas and extra socks just in case it rains.\nB: Wow, as expected, you have a plan for everything!",
+        difficulty: "실전 밈",
+        prompt: "여행 일정을 시간 단위로 완벽하게 준비해 온 친구에게 감탄하며 영화 <기생충>의 명대사를 인용해 건넬 수 있는 말은?",
+        enPrompt: "Which <Parasite> quote best expresses admiration for a friend who planned an entire trip down to the minute?",
+        passageTitle: "상황 보기",
+        passage: "나: \"맛집 웨이팅 시간까지 다 계산해서 예약했다고? 역시 (                              )!\"",
+        enPassage: "Me: \"You even calculated restaurant wait times and booked ahead? As expected, (                              )!\"",
+        options: [
+          "너는 다 계획이 있구나",
+          "묻고 더블로 가",
+          "진실의 방으로",
+          "멋지다, 연진아"
+        ],
+        enOptions: [
+          "너는 다 계획이 있구나 (You have a plan for everything)",
+          "묻고 더블로 가 (Call and double it)",
+          "진실의 방으로 (To the room of truth)",
+          "멋지다, 연진아 (Awesome, Yeon-jin)"
+        ],
+        answer: 0,
+        audioText: "아들아, 너는 다 계획이 있구나.",
+        explanation: "봉준호 감독의 영화 <기생충>에서 기택(송강호)이 아들 기우(최우식)에게 한 이 대사는 한국 일상 회화에서 가장 빈번하게 인용되는 영화 대사 중 하나입니다.",
+        enExplanation: "Spoken by Ki-taek (Song Kang-ho) in Bong Joon-ho's 'Parasite', this line is one of the most frequently quoted movie lines in everyday Korean.",
+        grammarNote: "핵심 어미: -구나 (감탄형 종결어미)"
+      },
+      {
+        id: "Q713",
+        level: 7,
+        category: "영화",
+        politenessLevel: "반말/친구 전용",
+        sourceWork: "영화 <범죄도시 (The Outlaws, 2017)>",
+        quote: "진실의 방으로.",
+        roman: "Jinsirui bangeuro.",
+        literalMeaning: "To the room of truth.",
+        realNuance: "원작에서는 형사 마석도(마동석)가 범인을 취조실로 데려갈 때 쓰던 카리스마 넘치는 대사지만, 일상에서는 친구나 가족이 뭔가 숨기거나 거짓말할 때 '솔직히 다 말해!'라는 뜻으로 유쾌하게 씁니다.",
+        enRealNuance: "Originally said by Detective Ma Seok-do taking a suspect to interrogation, in daily life it's used humorously when a friend or sibling is hiding something ('Confess everything!').",
+        whenToUse: [
+          "친구가 연애 비밀이나 몰래 산 물건을 숨기려고 할 때 장난스럽게 추궁할 때",
+          "누가 냉장고 속 간식을 몰래 먹었는지 가족끼리 범인을 찾을 때"
+        ],
+        enWhenToUse: [
+          "Playfully interrogating a friend hiding a crush or secret purchase.",
+          "Finding out who ate the snacks in the fridge among family members."
+        ],
+        registerTip: "명사 + '(으)로'는 방향을 나타내는 조사로, 뒤에 '따라와'가 생략되어 짧고 강렬한 여운을 줍니다.",
+        enRegisterTip: "The directional particle '-(으)로' leaves out 'follow me' ('따라와'), giving it a punchy, dramatic effect.",
+        dialogueExample: "A: 어제 누구랑 밤늦게까지 통화했어? 표정이 수상한데?\nB: 아, 아무것도 아니라니까!\nA: 안 되겠다. 너 이리 와, 진실의 방으로!",
+        enDialogueExample: "A: Who were you talking to on the phone late last night? You look suspicious.\nB: Oh, it was nothing!\nA: Nope. Come here, to the room of truth!",
+        difficulty: "실전 밈",
+        prompt: "친구가 비밀 연애를 숨기며 자꾸 말을 돌릴 때, 영화 <범죄도시>의 명대사를 인용해 장난스럽게 '솔직히 털어놓아라'라는 뜻으로 하는 말은?",
+        enPrompt: "Which <The Outlaws> quote is used playfully to demand that a secretive friend tell the truth?",
+        passageTitle: "상황 보기",
+        passage: "친구 A: \"어제 소개팅 어땠는지 자꾸 말 돌리지 말고… (                              )!\"",
+        enPassage: "Friend A: \"Stop changing the subject about yesterday's blind date and… (                              )!\"",
+        options: [
+          "진실의 방으로",
+          "날이 적당해서",
+          "완전 럭키비키잖아",
+          "티끌 모아 태산"
+        ],
+        enOptions: [
+          "진실의 방으로 (To the room of truth)",
+          "날이 적당해서 (Because the weather was just right)",
+          "완전 럭키비키잖아 (Total Lucky Vicky)",
+          "티끌 모아 태산 (Many a little makes a mickle)"
+        ],
+        answer: 0,
+        audioText: "너 이리 와. 진실의 방으로.",
+        explanation: "<범죄도시> 시리즈의 대표 유행어 '진실의 방으로'는 무거운 분위기 대신 친한 사이에서 거짓말을 유쾌하게 추궁할 때 쓰입니다.",
+        enExplanation: "A signature catchphrase from 'The Outlaws', '진실의 방으로' is widely used to playfully press friends for the truth.",
+        grammarNote: "핵심 조사: -(으)로 (방향/이동의 목적지)"
+      },
+      {
+        id: "Q714",
+        level: 7,
+        category: "영화",
+        politenessLevel: "반말/친구 전용",
+        sourceWork: "영화 <타짜 (Tazza: The High Rollers, 2006)>",
+        quote: "묻고 더블로 가!",
+        roman: "Mutgo deobeullo ga!",
+        literalMeaning: "Call (match the bet) and double it!",
+        realNuance: "원래는 카드 게임 베팅 용어지만, 일상에서는 '이왕 하는 거 두 배로 크게 가자!', '하나만 시키지 말고 두 개 다 시키자!'처럼 과감하게 밀어붙일 때 쓰는 쾌활한 유행어입니다.",
+        enRealNuance: "Originally a card-betting term, in everyday Korean it means 'Let's go all in / double down!'—such as ordering two dishes instead of one or taking a bold chance.",
+        whenToUse: [
+          "식당에서 메뉴 하나만 고르기 아쉬울 때 두 가지 다 주문하자고 외칠 때",
+          "친구와 내기를 하거나 프로젝트 규모를 과감하게 키울 때"
+        ],
+        enWhenToUse: [
+          "Deciding to order two dishes instead of just one at a restaurant.",
+          "Raising the stakes in a friendly bet or boldly expanding a plan."
+        ],
+        registerTip: "매우 에너지 넘치고 단호한 반말 어조입니다. 친구들과 밥을 먹거나 게임을 할 때 분위기를 띄우는 데 최고입니다.",
+        enRegisterTip: "Energetic and decisive casual speech (반말). Great for hyping up friends when ordering food or playing games.",
+        dialogueExample: "A: 야, 우리 오늘 치킨 한 마리만 시킬까?\nB: 무슨 소리야, 4명인데! 묻고 더블로 가! 두 마리 시켜!",
+        enDialogueExample: "A: Hey, should we just order one fried chicken today?\nB: What are you talking about, there are four of us! Call and double it! Order two!",
+        difficulty: "실전 밈",
+        prompt: "친구들과 식당에서 메뉴를 고르다가 '하나만 시키지 말고 두 개 다 주문하자!'라며 과감하게 외칠 때 영화 <타짜>에서 유래한 유행어는?",
+        enPrompt: "Which <Tazza> catchphrase is shouted when boldly deciding to double an order or go all in?",
+        passageTitle: "상황 보기",
+        passage: "친구: \"떡볶이에 순대만 시킬까, 아니면 튀김까지 다 시킬까?\"\n나: \"고민하지 마! (                              )!\"",
+        enPassage: "Friend: \"Should we just order tteokbokki and sundae, or add fried snacks too?\"\nMe: \"Don't hesitate! (                              )!\"",
+        options: [
+          "묻고 더블로 가",
+          "멋지다, 연진아",
+          "이루고 싶은 게 있다면 체력을 먼저 길러라",
+          "중요한 건 꺾이지 않는 마음"
+        ],
+        enOptions: [
+          "묻고 더블로 가 (Call and double it!)",
+          "멋지다, 연진아 (Awesome, Yeon-jin!)",
+          "이루고 싶은 게 있다면 체력을 먼저 길러라 (Build stamina first)",
+          "중요한 건 꺾이지 않는 마음 (Unbreakable heart)"
+        ],
+        answer: 0,
+        audioText: "묻고 더블로 가!",
+        explanation: "영화 <타짜>의 캐릭터 곽철용(김응수)의 대사 '묻고 더블로 가!'는 한국 MZ세대와 직장인 모두가 즐겨 쓰는 대표적인 '과감한 선택' 유행어입니다.",
+        enExplanation: "Spoken by Kwak Cheol-yong in 'Tazza', '묻고 더블로 가!' is an iconic catchphrase for making bold, doubled-down choices.",
+        grammarNote: "핵심 문법: -고 (나열/순차 연결어미) + -(으)로 가다"
+      },
+      {
+        id: "Q715",
+        level: 7,
+        category: "영화",
+        politenessLevel: "반말/친구 전용",
+        sourceWork: "영화 <신세계 (New World, 2013)>",
+        quote: "드루와, 드루와!",
+        roman: "Deuruwa, deuruwa!",
+        literalMeaning: "Come in, come in! (Dialect/slang pronunciation of '들어와')",
+        realNuance: "원작에서는 거친 액션 장면의 대사였지만, 일상에서는 시험 기간에 과목이 몰리거나 업무가 쏟아질 때 '어디 한 번 다 덤벼 봐, 내가 다 해치워 주겠다!'라며 비장하면서도 유머러스하게 각오를 다질 때 씁니다.",
+        enRealNuance: "Originally from an intense action scene, in daily life it is used humorously to pump oneself up when facing heavy workloads or exam schedules ('Bring it on!').",
+        whenToUse: [
+          "전공 시험 5과목이 연달아 있을 때 책상에 앉아 비장하게 각오를 다질 때",
+          "친구와 보드게임이나 온라인 게임 대결을 시작하기 전 도발할 때"
+        ],
+        enWhenToUse: [
+          "Sitting down at your desk ready to tackle five consecutive exams ('Bring it on!').",
+          "Playfully challenging a friend right before starting a game match."
+        ],
+        registerTip: "'들어와'를 일부러 거칠게 발음한 구어체('드루와')입니다. 친구 사이나 혼잣말 파이팅 외침으로만 사용하세요.",
+        enRegisterTip: "An intentionally rough phonetic spelling of '들어와'. Use only among friends or as a playful self-cheer.",
+        dialogueExample: "A: 내일 한국어 시험에 과제 제출까지 겹쳐서 큰일 났어.\nB: 피할 수 없으면 즐겨야지! 시험이고 과제고 다 드루와, 드루와!",
+        enDialogueExample: "A: Tomorrow we have a Korean exam AND a paper due—we're in trouble.\nB: If you can't avoid it, enjoy it! Exams, papers, bring it all on (드루와, 드루와)!",
+        difficulty: "실전 밈",
+        prompt: "시험과 과제가 한꺼번에 몰려온 상황에서 주눅 들지 않고 '어디 한 번 다 덤벼 봐!'라며 유쾌하게 각오를 다질 때 쓰는 영화 <신세계>의 명대사는?",
+        enPrompt: "Which <New World> catchphrase is used playfully to say 'Bring it on!' when facing a pile of exams and assignments?",
+        passageTitle: "상황 보기",
+        passage: "나: \"이번 주에 발표 3개에 시험까지 있다고? 좋아, 다 (                              )!\"",
+        enPassage: "Me: \"Three presentations AND an exam this week? Fine, (                              )!\"",
+        options: [
+          "드루와, 드루와",
+          "어이가 없네",
+          "오히려 좋아",
+          "사과할까요, 고백할까요"
+        ],
+        enOptions: [
+          "드루와, 드루와 (Bring it on, come at me!)",
+          "어이가 없네 (That's absurd)",
+          "오히려 좋아 (Actually, even better)",
+          "사과할까요, 고백할까요 (Shall I apologize or confess?)"
+        ],
+        answer: 0,
+        audioText: "드루와, 드루와!",
+        explanation: "<신세계>에서 정청(황정민)의 대사 '드루와, 드루와!'는 한국에서 어려운 도전이나 경쟁을 앞두고 겁먹지 않고 맞서겠다는 유쾌한 파이팅 밈으로 널리 쓰입니다.",
+        enExplanation: "Spoken by Jung Chung (Hwang Jung-min) in 'New World', '드루와, 드루와!' is a popular Korean meme for fearlessly saying 'Bring it on!'",
+        grammarNote: "발음 표기: 들어와 → 드루와 (구어적 모음 변이 표기)"
+      },
+      {
+        id: "Q716",
+        level: 7,
+        category: "영화",
+        politenessLevel: "반말/친구 전용",
+        sourceWork: "영화 <베테랑 (Veteran, 2015)>",
+        quote: "어이가 없네?",
+        roman: "Eoiga eomne?",
+        literalMeaning: "The millstone handle is missing? (Idiomatic: That's completely absurd / unbelievable!)",
+        realNuance: "'어이'는 원래 맷돌을 돌리는 손잡이를 뜻하는 순우리말로, 손잡이가 없으면 맷돌을 돌릴 수 없듯 '일이 너무 황당하고 기가 막혀서 말문이 막힌다'는 뜻입니다.",
+        enRealNuance: "'어이' originally referred to the wooden handle of a stone mill—without it, grinding is impossible. Thus '어이가 없네?' means 'I am speechless at how absurd/unfair this is!'",
+        whenToUse: [
+          "버스 정류장에 도착하자마자 눈앞에서 버스가 문을 닫고 출발해 버렸을 때",
+          "친구가 뻔뻔하게 거짓말을 하거나 황당한 변명을 늘어놓을 때"
+        ],
+        enWhenToUse: [
+          "When the bus closes its doors and drives off the exact second you reach the stop.",
+          "When a friend makes a blatantly absurd or shameless excuse."
+        ],
+        registerTip: "혼잣말이나 친한 친구에게 쓸 때는 '어이가 없네?', 윗사람이나 공식 자리에서는 '정말 황당하네요' 또는 '어이가 없네요'로 순화해 말합니다.",
+        enRegisterTip: "Use '어이가 없네?' to yourself or close friends; soften to '어이가 없네요' or '정말 황당하네요' in polite speech.",
+        dialogueExample: "A: 야, 1시간 기다려서 맛집 차례 됐는데 방금 재료 소진으로 마감했대!\nB: 뭐라고?! 내 바로 앞에서? 와, 진짜 어이가 없네?",
+        enDialogueExample: "A: Hey, we waited an hour for our turn at the restaurant and they just closed because ingredients ran out!\nB: What?! Right in front of us? Wow, that's seriously absurd (어이가 없네)?",
+        difficulty: "고급 어휘",
+        prompt: "오랫동안 줄을 서서 기다렸는데 내 바로 앞사람까지만 입장하고 마감되었다는 소식을 들었을 때, 황당함을 표현하는 영화 <베테랑>의 명대사는?",
+        enPrompt: "Which <Veteran> catchphrase expresses utter disbelief when a line closes right in front of you after waiting for hours?",
+        passageTitle: "상황 보기",
+        passage: "나: \"2시간이나 줄 서서 기다렸는데 내 앞에서 딱 끊겼다고? 하… 진짜 (                              )?\"",
+        enPassage: "Me: \"I waited in line for 2 hours and it cut off right in front of me? Ha… seriously (                              )?\"",
+        options: [
+          "어이가 없네",
+          "폼 미쳤다",
+          "날이 적당해서",
+          "오늘은 살아봐요"
+        ],
+        enOptions: [
+          "어이가 없네 (That's completely absurd!)",
+          "폼 미쳤다 (Your form is insane!)",
+          "날이 적당해서 (Because the weather was just right)",
+          "오늘은 살아봐요 (Try living today)"
+        ],
+        answer: 0,
+        audioText: "지금 내 기분이 그래. 어이가 없네?",
+        explanation: "<베테랑>에서 조태오(유아인)의 대사로 유명해진 '어이가 없네?'는 순우리말 관용어 '어이가 없다(너무 황당하여 기가 막히다)'를 대중화시킨 대표 명대사입니다.",
+        enExplanation: "Made famous by Jo Tae-oh in 'Veteran', '어이가 없네?' popularized the native Korean idiom '어이가 없다' (to be dumbfounded by absurdity).",
+        grammarNote: "핵심 관용어: 어이가 없다 (순우리말 '어이' + 없다)"
+      },
+      {
+        id: "Q717",
+        level: 7,
+        category: "영화",
+        politenessLevel: "반말/친구 전용",
+        sourceWork: "영화 <내부자들 (Inside Men, 2015)>",
+        quote: "모히또 가서 몰디브나 한잔할까?",
+        roman: "Mohitto gaseo moldibeuna hanjanhalkka?",
+        literalMeaning: "Shall we go to Mojito and have a glass of Maldives?",
+        realNuance: "원래는 '몰디브(휴양지)에 가서 모히또(칵테일) 한잔할까?'라고 말해야 하는데, 두 단어의 위치를 일부러 반대로 바꾸어 말하는 말장난(Spoonerism) 밈입니다. 바쁜 일상에서 휴가를 떠나고 싶을 때 씁니다.",
+        enRealNuance: "An intentional word-swap joke (spoonerism) reversing 'Go to Maldives and drink a Mojito.' Used humorously when craving a vacation from stressful daily life.",
+        whenToUse: [
+          "야근이나 시험 공부에 지쳐 어디론가 휴양지로 떠나고 싶다고 농담할 때",
+          "친구와 카페나 바에서 시원한 음료를 마시며 휴가 기분을 낼 때"
+        ],
+        enWhenToUse: [
+          "Joking about wanting a tropical getaway after exhausting work or exams.",
+          "Enjoying a refreshing drink with a friend while pretending you're on vacation."
+        ],
+        registerTip: "'몰디브'와 '모히또'를 바꿔 말하는 것이 핵심 포인트! 일부러 틀리게 말해야 한국인들이 '아, 내부자들 패러디구나!' 하고 웃습니다.",
+        enRegisterTip: "The intentional swap of 'Maldives' and 'Mojito' is the whole joke—saying it backwards signals the 'Inside Men' reference!",
+        dialogueExample: "A: 이번 프로젝트만 끝나면 우리 연차 쓰고 휴가 좀 가자!\nB: 좋지! 우리 다 같이 모히또 가서 몰디브나 한잔할까?",
+        enDialogueExample: "A: Once this project wraps up, let's take some days off and go on vacation!\nB: Sounds great! Shall we all go to Mojito and drink a Maldives?",
+        difficulty: "실전 밈",
+        prompt: "시험이나 업무가 끝난 뒤 친구와 휴양지로 떠나고 싶다는 마음을 영화 <내부자들> 속 단어 순서가 바뀐 말장난 대사로 유쾌하게 표현한 것은?",
+        enPrompt: "Which <Inside Men> quote uses a deliberate word-swap joke to express wanting a relaxing vacation?",
+        passageTitle: "상황 보기",
+        passage: "친구: \"종강하면 비행기 표부터 끊자! 가서 (                                        )?\"",
+        enPassage: "Friend: \"Once finals end, let's book flight tickets right away! Go there and (                                        )?\"",
+        options: [
+          "모히또 가서 몰디브나 한잔할까",
+          "이러다 다 죽어",
+          "출근하자마자 퇴근 마렵다",
+          "반박 시 님 말이 맞음"
+        ],
+        enOptions: [
+          "모히또 가서 몰디브나 한잔할까 (Go to Mojito and drink a Maldives?)",
+          "이러다 다 죽어 (We're all gonna die at this rate)",
+          "출근하자마자 퇴근 마렵다 (Want to go home as soon as I arrive)",
+          "반박 시 님 말이 맞음 (If you disagree, you're right)"
+        ],
+        answer: 0,
+        audioText: "모히또 가서 몰디브나 한잔할까?",
+        explanation: "<내부자들>에서 안상구(이병헌)가 '몰디브'와 '모히또'를 헷갈려 반대로 말한 이 대사는 한국에서 '휴가 가고 싶다'의 대명사가 된 코믹 명대사입니다.",
+        enExplanation: "Spoken by An Sang-goo (Lee Byung-hun) in 'Inside Men', mixing up 'Maldives' and 'Mojito' became Korea's favorite comedic way to say 'I need a vacation.'",
+        grammarNote: "핵심 문법: -(으)나 한잔할까? (가벼운 선택·제안 보조사 '-(으)나')"
+      },
+      {
+        id: "Q718",
+        level: 7,
+        category: "영화",
+        politenessLevel: "반말/친구 전용",
+        sourceWork: "영화 <관상 (The Face Reader, 2013)>",
+        quote: "내가 왕이 될 상인가?",
+        roman: "Naega wangi doel sanginga?",
+        literalMeaning: "Do I have the facial features (physiognomy) to become a king?",
+        realNuance: "사극 톤으로 거울을 보거나 중요한 시험·면접·경기를 앞두고 '내가 오늘 주인공(1등)이 될 관상인가?'라고 장난스럽게 허세를 부릴 때 쓰는 유머 밈입니다.",
+        enRealNuance: "Spoken in dramatic historical-drama tone when looking in the mirror or before a big test/interview, jokingly asking 'Do I look destined to be the #1 winner today?'",
+        whenToUse: [
+          "중요한 면접이나 발표 날 정장을 멋지게 차려입고 거울 앞에서 장난칠 때",
+          "친구들과 게임이나 내기를 하기 전 내가 이길 것 같다고 너스레를 떨 때"
+        ],
+        enWhenToUse: [
+          "Looking in the mirror dressed up before an important interview or presentation.",
+          "Playfully boasting before a game or friendly bet with friends."
+        ],
+        registerTip: "사극 말투('-인가?')를 살려 진지하고 위엄 있는 목소리로 말해야 재미가 살아납니다.",
+        enRegisterTip: "Deliver it in a deep, dignified historical-drama tone ('-인가?') to maximize the comedic contrast.",
+        dialogueExample: "A: (면접용 정장을 입고 거울을 보며) 어때, 오늘 내 모습? 내가 합격할 상인가?\nB: 하하, 완전 왕이 될 상인데? 오늘 면접 무조건 붙겠다!",
+        enDialogueExample: "A: (Looking in the mirror in an interview suit) How do I look today? Do I have the face of someone who'll pass?\nB: Haha, totally the face of a king! You're definitely passing today!",
+        difficulty: "고급 어휘",
+        prompt: "중요한 발표나 면접을 앞두고 멋지게 차려입은 뒤, '내가 오늘 주인공이 될 운명인가?'라며 사극 톤으로 유머러스하게 물을 때 인용하는 영화 <관상>의 명대사는?",
+        enPrompt: "Which <The Face Reader> quote is used in a dramatic historical-drama tone when dressed up before a big event?",
+        passageTitle: "상황 보기",
+        passage: "친구: \"오늘 정장 차림이 아주 근엄한데? 거울 보면서 한 마디 해 봐!\"\n나: \"(                                        )?\"",
+        enPassage: "Friend: \"Your suit looks super dignified today! Look in the mirror and say the line!\"\nMe: \"(                                        )?\"",
+        options: [
+          "내가 왕이 될 상인가",
+          "나야, 들기름",
+          "완전 럭키비키잖아",
+          "그돈씨"
+        ],
+        enOptions: [
+          "내가 왕이 될 상인가 (Do I have the face of a king?)",
+          "나야, 들기름 (It's me, perilla oil)",
+          "완전 럭키비키잖아 (Total Lucky Vicky)",
+          "그돈씨 (With that money, I'd rather...)"
+        ],
+        answer: 0,
+        audioText: "어찌, 내가 왕이 될 상인가?",
+        explanation: "<관상>에서 수양대군(이정재)의 등장 장면 대사인 '내가 왕이 될 상인가?'는 한국인이 큰 일을 앞두고 자신감을 유쾌하게 표현할 때 자주 패러디합니다.",
+        enExplanation: "From Grand Prince Suyang's entrance in 'The Face Reader', this quote is widely parodied to humorously project confidence before big events.",
+        grammarNote: "핵심 어휘: 상(相 · 관상/얼굴생김새) + -인가 (문어체·사극 의문형 어미)"
+      },
+      {
+        id: "Q719",
+        level: 7,
+        category: "영화",
+        politenessLevel: "존댓말 가능",
+        sourceWork: "영화 <명량 (The Admiral: Roaring Currents, 2014)>",
+        quote: "신에게는 아직 12척의 배가 남아 있사옵니다.",
+        roman: "Sinegeneun ajik yeolducheogui baega nama issaomnida.",
+        literalMeaning: "Your humble servant still has twelve ships remaining.",
+        realNuance: "이순신 장군의 실제 명언에서 유래했으며, 일상에서는 스마트폰 배터리가 12% 남았거나, 마감까지 12분 남았거나, 용돈이 12,000원 남았을 때 '아직 포기하기엔 이르다!'라며 비장하게 외치는 밈입니다.",
+        enRealNuance: "From Admiral Yi Sun-sin's historic quote, parodied in daily life when you have 12% battery, 12 minutes before a deadline, or 12,000 won left ('It's not over yet!').",
+        whenToUse: [
+          "시험 종료 10분 전이나 과제 마감 12분 전에 끝까지 포기하지 않고 집중할 때",
+          "스마트폰 배터리가 한 자릿수 직전(12%) 남았을 때 아직 쓸 수 있다고 농담할 때"
+        ],
+        enWhenToUse: [
+          "Refusing to give up with just 12 minutes left before an exam or deadline.",
+          "Joking when your phone battery is at 12% that you still have plenty of power left."
+        ],
+        registerTip: "사극 극존칭('-있사옵니다')을 그대로 살려 쓰면 어떤 자리에서든 유머와 비장함을 동시에 전달할 수 있습니다.",
+        enRegisterTip: "Keeping the classical royal honorific ('-있사옵니다') delivers both humor and dramatic determination.",
+        dialogueExample: "A: 야, 너 보조배터리도 없는데 지금 폰 배터리 12%밖에 안 남았어!\nB: 걱정 마라. 신에게는 아직 12퍼센트의 배터리가 남아 있사옵니다!",
+        enDialogueExample: "A: Hey, you don't even have a power bank and your phone is at 12% battery!\nB: Fear not. Your humble servant still has 12 percent battery remaining!",
+        difficulty: "고급 어휘",
+        prompt: "과제 제출 마감까지 단 12분밖에 남지 않았지만 끝까지 포기하지 않고 타이핑을 이어갈 때, 영화 <명량>의 명대사를 패러디해 비장하게 외칠 수 있는 말은?",
+        enPrompt: "Which <The Admiral> quote is parodied with dramatic determination when only 12 minutes remain before a deadline?",
+        passageTitle: "상황 보기",
+        passage: "나: \"포기하기엔 아직 일러! (                                        )!\"",
+        enPassage: "Me: \"It's too early to give up! (                                        )!\"",
+        options: [
+          "신에게는 아직 12척의 배가 남아 있사옵니다",
+          "이븐하게 익지 않았어요",
+          "출근하자마자 퇴근 마렵다",
+          "반박 시 님 말이 맞음"
+        ],
+        enOptions: [
+          "신에게는 아직 12척의 배가 남아 있사옵니다 (I still have 12 ships remaining)",
+          "이븐하게 익지 않았어요 (It is not cooked evenly)",
+          "출근하자마자 퇴근 마렵다 (Want to go home as soon as I arrive)",
+          "반박 시 님 말이 맞음 (If you disagree, you're right)"
+        ],
+        answer: 0,
+        audioText: "신에게는 아직 열두 척의 배가 남아 있사옵니다.",
+        explanation: "<명량>의 이순신 장군 대사는 한국인이 숫자와 관련된 촉박한 상황(남은 시간, 남은 돈, 남은 배터리)에서 불굴의 의지를 유머러스하게 표현할 때 가장 먼저 떠올리는 명대사입니다.",
+        enExplanation: "Admiral Yi Sun-sin's line in 'The Admiral' is Korea's favorite dramatic parody whenever facing low remaining time, money, or battery.",
+        grammarNote: "핵심 단위 명사: 척(배를 세는 단위) + -사옵니다 (고전 극존칭 어미)"
+      },
+
+      // ==================== 🔥 INTERNET MEMES (11 ITEMS) ====================
+      {
+        id: "Q720",
+        level: 7,
+        category: "인터넷 밈",
+        politenessLevel: "반말/친구 전용",
+        sourceWork: "인터넷 밈 · 아이브(IVE) 장원영 유행어",
+        quote: "완전 럭키비키잖아~🍀",
+        roman: "Wanjeon reokkibikijana~",
+        literalMeaning: "That's totally Lucky Vicky, isn't it!",
+        realNuance: "아이돌 장원영(영어 이름 Vicky)의 초긍정 사고방식('원영적 사고')에서 유래한 밈으로, 사소한 불운이나 불편한 상황조차 '오히려 나에게 행운이다!'라고 유쾌하게 재해석할 때 씁니다.",
+        enRealNuance: "Originated from IVE's Jang Wonyoung ('Vicky'), used to reframe minor inconveniences or bad luck as a blessing in disguise ('Wonyoung-style hyper-positivity').",
+        whenToUse: [
+          "빵집에서 내 바로 앞사람이 마지막 빵을 사 갔지만, 덕분에 방금 구운 따뜻한 새 빵을 받게 되었을 때",
+          "버스를 놓쳤지만 덕분에 예쁜 하늘을 보며 산책할 수 있게 되었을 때"
+        ],
+        enWhenToUse: [
+          "Someone bought the last pastry ahead of you, meaning you get a freshly baked warm one instead.",
+          "Missing a bus, which gives you a chance to enjoy a pleasant walk under a clear sky."
+        ],
+        registerTip: "어미 '-잖아'는 '그렇지 않니?'라며 상대방의 동의를 구하는 친근한 반말입니다. 존댓말로는 '완전 럭키비키잖아요!'라고 합니다.",
+        enRegisterTip: "The ending '-잖아' seeks friendly agreement ('right?'). In polite speech, say '완전 럭키비키잖아요!'",
+        dialogueExample: "A: 헐, 너 카페 왔는데 마지막 조각 케이크 방금 팔렸대!\nB: 어? 그럼 5분 뒤에 나오는 방금 만든 새 케이크 먹을 수 있겠네? 완전 럭키비키잖아!",
+        enDialogueExample: "A: Oh no, the last slice of cake just sold out right before you!\nB: Oh? Then I get to eat a brand-new cake coming out in 5 minutes! Total Lucky Vicky!",
+        difficulty: "실전 밈",
+        prompt: "빵집에서 내 바로 앞사람이 마지막 빵을 사 갔지만 '덕분에 갓 구운 따뜻한 빵을 먹게 되었다'며 초긍정적으로 반응할 때 쓰는 한국 인터넷 밈은?",
+        enPrompt: "Which viral Korean meme expresses hyper-positive reframing when the person ahead buys the last bread, meaning you get a freshly baked loaf?",
+        passageTitle: "상황 보기",
+        passage: "나: \"내 앞에서 마지막 소금빵이 품절됐네? 어, 그럼 3분 뒤에 나오는 갓 구운 빵을 받을 수 있잖아! (                              )!\"",
+        enPassage: "Me: \"The last salt bread sold out right in front of me? Oh, that means I get the fresh batch coming out in 3 minutes! (                              )!\"",
+        options: [
+          "완전 럭키비키잖아",
+          "진실의 방으로",
+          "아이고~ 김사장",
+          "동문서답이네"
+        ],
+        enOptions: [
+          "완전 럭키비키잖아 (Total Lucky Vicky!)",
+          "진실의 방으로 (To the room of truth)",
+          "아이고~ 김사장 (Oh my~ President Kim)",
+          "동문서답이네 (That's an irrelevant answer)"
+        ],
+        answer: 0,
+        audioText: "방금 구운 따뜻한 빵을 먹게 되다니, 완전 럭키비키잖아!",
+        explanation: "'완전 럭키비키잖아'는 한국의 대표 초긍정 밈으로, 어떤 시련이나 불편함도 행운으로 바꾸어 생각하는 유쾌한 표현입니다.",
+        enExplanation: "'완전 럭키비키잖아' is Korea's signature hyper-positive meme, turning minor setbacks into lucky breaks.",
+        grammarNote: "핵심 어미: -잖아 (상대방에게 동의나 공감을 구하는 종결어미)"
+      },
+      {
+        id: "Q721",
+        level: 7,
+        category: "인터넷 밈",
+        politenessLevel: "존댓말 가능",
+        sourceWork: "인터넷 밈 · 카타르 월드컵 & 프로게이머 데프트(Deft)",
+        quote: "중요한 건 꺾이지 않는 마음 (중꺾마)",
+        roman: "Jungyohan geon kkeokkiji anneun ma-eum (Jungkkeokma)",
+        literalMeaning: "What matters is an unbreakable heart.",
+        realNuance: "실패하거나 불리한 상황에 놓여도 포기하지 않고 끝까지 도전하는 의지를 응원할 때 쓰는 국민 슬로건입니다. 줄임말로 '중꺾마'라고도 부릅니다.",
+        enRealNuance: "A national motivational catchphrase meaning 'Never give up despite setbacks,' often abbreviated to '중꺾마' for exams, sports, and career challenges.",
+        whenToUse: [
+          "모의고사 성적이 기대만큼 안 나왔지만 끝까지 포기하지 않는 친구를 응원할 때",
+          "스포츠 경기에서 지고 있다가 역전승을 거두었을 때"
+        ],
+        enWhenToUse: [
+          "Encouraging a friend who didn't get their target score on a mock exam to keep pushing.",
+          "Celebrating a comeback victory in sports or gaming."
+        ],
+        registerTip: "문장 끝에 '~야'를 붙이면 다정한 반말 응원, '~입니다'를 붙이면 발표나 뉴스에서도 쓸 수 있는 품격 있는 존댓말 표현이 됩니다.",
+        enRegisterTip: "Add '-이야' for warm casual encouragement, or '-입니다' for formal speeches and presentations.",
+        dialogueExample: "A: 이번에 면접 또 떨어졌어… 너무 속상하다.\nB: 괜찮아, 아직 기회 많아! 중요한 건 꺾이지 않는 마음이야. 힘내!",
+        enDialogueExample: "A: I failed the job interview again… I'm so upset.\nB: It's okay, there are still plenty of chances! What matters is an unbreakable heart. Cheer up!",
+        difficulty: "실전 밈",
+        prompt: "시험에서 한 번 실패했지만 포기하지 않고 다시 도전하는 친구를 응원할 때 쓰는 인터넷 밈(줄임말: 중꺾마)은 무엇입니까?",
+        enPrompt: "Which Korean motivational meme (abbreviated '중꺾마') encourages a friend not to give up after failing an exam?",
+        passageTitle: "상황 보기",
+        passage: "친구: \"이번에 자격증 시험에서 아깝게 떨어졌어. 다음 달에 다시 볼 거야.\"\n나: \"멋지다! 역시 (                                        )이지!\"",
+        enPassage: "Friend: \"I narrowly failed the certification exam this time. I'll retake it next month.\"\nMe: \"Awesome! As expected, (                                        )!\"",
+        options: [
+          "중요한 건 꺾이지 않는 마음",
+          "이것은 갈비인가 통닭인가",
+          "진실의 방으로",
+          "작심삼일"
+        ],
+        enOptions: [
+          "중요한 건 꺾이지 않는 마음 (What matters is an unbreakable heart)",
+          "이것은 갈비인가 통닭인가 (Is this galbi or fried chicken?)",
+          "진실의 방으로 (To the room of truth)",
+          "작심삼일 (Three-day resolution)"
+        ],
+        answer: 0,
+        audioText: "중요한 건 꺾이지 않는 마음입니다.",
+        explanation: "프로게이머 데프트(Deft)의 인터뷰에서 시작해 월드컵 한국 대표팀의 기적과 함께 국민 응원 문구가 된 '중요한 건 꺾이지 않는 마음(중꺾마)'은 한국 사회 전반에서 널리 쓰입니다.",
+        enExplanation: "Originated from pro-gamer Deft's interview and popularized during Korea's World Cup run, '중꺾마' is universally used for encouragement.",
+        grammarNote: "핵심 어휘: 꺾이다(be broken/bent — '꺾다'의 피동사)"
+      },
+      {
+        id: "Q722",
+        level: 7,
+        category: "인터넷 밈",
+        politenessLevel: "존댓말 가능",
+        sourceWork: "인터넷 밈 · 스트리머 침착맨 유행어",
+        quote: "오히려 좋아",
+        roman: "Ohiryeo joa",
+        literalMeaning: "On the contrary, it's good / Actually, that's even better",
+        realNuance: "예상했던 계획이 틀어지거나 손해를 본 것 같은 상황에서 '생각해 보니 이게 더 나은데?'라며 쿨하게 긍정적으로 받아들일 때 쓰는 초간단 만능 밈입니다.",
+        enRealNuance: "A concise, laid-back catchphrase used when plans fall through or something unexpected happens, calmly reframing it as 'Actually, this works out even better!'",
+        whenToUse: [
+          "약속이 갑자기 취소되었지만 덕분에 집에서 푹 쉴 수 있게 되었을 때",
+          "가려던 식당이 문을 닫아서 옆집에 들어갔는데 훨씬 맛있었을 때"
+        ],
+        enWhenToUse: [
+          "When plans get canceled, giving you a chance to rest comfortably at home.",
+          "When your target restaurant is closed, so you try the place next door and love it."
+        ],
+        registerTip: "반말은 '오히려 좋아!', 존댓말은 '오히려 좋아요!'라고 하면 됩니다. 짧아서 한국인과의 일상 대화에서 가장 쓰기 쉬운 밈 1순위입니다.",
+        enRegisterTip: "Say '오히려 좋아!' casually or '오히려 좋아요!' politely. Its short length makes it one of the easiest memes to use in daily conversation.",
+        dialogueExample: "A: 미안해, 오늘 비가 너무 많이 와서 야외 피크닉은 취소해야 할 것 같아.\nB: 오히려 좋아! 집에서 맛있는 거 시켜 먹고 영화 보자!",
+        enDialogueExample: "A: Sorry, it's raining too hard today so we have to cancel the outdoor picnic.\nB: Actually, even better! Let's order good food at home and watch a movie!",
+        difficulty: "실전 밈",
+        prompt: "주말 야외 약속이 비 때문에 취소되었지만 '덕분에 집에서 푹 쉴 수 있어서 더 좋다'며 쿨하게 받아들일 때 쓰는 한국 인터넷 밈은?",
+        enPrompt: "Which short Korean internet meme means 'Actually, that's even better!' when an outdoor plan is canceled due to rain?",
+        passageTitle: "상황 보기",
+        passage: "친구: \"오늘 가려던 카페가 휴무일이래. 어떡하지?\"\n나: \"(                    )! 바로 옆에 새로 생긴 디저트 가게 가 보자!\"",
+        enPassage: "Friend: \"The cafe we planned to visit is closed today. What should we do?\"\nMe: \"(                    )! Let's try the brand-new dessert shop right next door!\"",
+        options: [
+          "오히려 좋아",
+          "진실의 방으로",
+          "아이고~ 김사장",
+          "발이 넓다"
+        ],
+        enOptions: [
+          "오히려 좋아 (Actually, that's even better!)",
+          "진실의 방으로 (To the room of truth)",
+          "아이고~ 김사장 (Oh my~ President Kim)",
+          "발이 넓다 (Has wide feet / wide network)"
+        ],
+        answer: 0,
+        audioText: "약속이 취소됐어? 오히려 좋아! 집에서 푹 쉴 수 있잖아.",
+        explanation: "'오히려 좋아'는 원래 예상과 반대의 결과가 나왔을 때 '오히려(on the contrary) 더 좋다'고 해석하는 현대 한국인의 유쾌한 회복탄력성을 보여 주는 대표 밈입니다.",
+        enExplanation: "'오히려 좋아' uses the adverb '오히려' (on the contrary) to cheerfully embrace unexpected changes as positive outcomes.",
+        grammarNote: "핵심 부사: 오히려 (예상이나 일반적인 생각과 반대로)"
+      },
+      {
+        id: "Q723",
+        level: 7,
+        category: "인터넷 밈",
+        politenessLevel: "반말/친구 전용",
+        sourceWork: "인터넷 밈 · 스포츠·유튜브 유행어",
+        quote: "폼 미쳤다",
+        roman: "Pom michyeotda",
+        literalMeaning: "Your form (condition/performance) is crazy!",
+        realNuance: "영어 'Form'에서 온 말로, 누군가의 실력, 경기력, 스타일, 발표 능력, 외모 등이 최고조에 달해 압도적으로 멋질 때 감탄하며 쓰는 극찬 표현입니다.",
+        enRealNuance: "Derived from 'form' (peak condition), used as high praise when someone's skills, performance, outfit, or presentation is at an extraordinary, jaw-dropping level.",
+        whenToUse: [
+          "친구가 한국어 발표를 원어민처럼 유창하게 해냈을 때",
+          "운동 경기에서 선수가 믿기 힘든 슈퍼 플레이를 보여 주었을 때"
+        ],
+        enWhenToUse: [
+          "When a friend delivers a Korean presentation as fluently as a native speaker.",
+          "When an athlete pulls off an unbelievable play in a match."
+        ],
+        registerTip: "'미쳤다'는 젊은 세대 사이에서는 '폼 미쳤다', '분위기 미쳤다'처럼 '엄청나다, 최고다'라는 극찬으로 쓰입니다. 단, 공식 보고서나 어른께는 '실력이 정말 대단하시네요'로 순화하세요.",
+        enRegisterTip: "Among younger Koreans, '미쳤다' acts as high praise ('insanely good'). Avoid it with elders or formal settings—use '정말 대단하시네요' instead.",
+        dialogueExample: "A: (한국어 말하기 대회에서 1등 상장을 들고 나오며) 나 대상 받았어!\nB: 와, 대박! 너 오늘 한국어 실력 진짜 폼 미쳤다!",
+        enDialogueExample: "A: (Coming out with the 1st-place trophy at a Korean speech contest) I won the grand prize!\nB: Wow, amazing! Your Korean skills today were seriously insane (폼 미쳤다)!",
+        difficulty: "실전 밈",
+        prompt: "친구가 한국어 말하기 대회에서 원어민처럼 유창하게 발표해 대상을 받았을 때, 실력이 최고조에 달했음을 극찬하는 최신 밈 표현은?",
+        enPrompt: "Which modern Korean slang praises a friend's peak performance after winning 1st place in a Korean speech contest?",
+        passageTitle: "상황 보기",
+        passage: "친구: \"너 아까 한국어로 10분 동안 대본도 안 보고 발표한 거 진짜 최고였어. 오늘 (                    )!\"",
+        enPassage: "Friend: \"Your 10-minute Korean presentation without a script was incredible. Today, (                    )!\"",
+        options: [
+          "폼 미쳤다",
+          "작심삼일이다",
+          "소 잃고 외양간 고친다",
+          "그림의 떡이다"
+        ],
+        enOptions: [
+          "폼 미쳤다 (Your form is insane / peak performance!)",
+          "작심삼일이다 (It's a three-day resolution)",
+          "소 잃고 외양간 고친다 (Fixing the barn after losing the cow)",
+          "그림의 떡이다 (It's a pie in the sky)"
+        ],
+        answer: 0,
+        audioText: "와, 너 오늘 한국어 실력 진짜 폼 미쳤다!",
+        explanation: "'폼 미쳤다'는 스포츠 선수의 경기력('폼이 올라왔다')에서 출발해, 현재는 공부·발표·패션·요리 등 모든 분야에서 '최고의 실력을 보여 주었다'는 뜻으로 쓰이는 대표 칭찬 밈입니다.",
+        enExplanation: "Originally describing an athlete's peak condition, '폼 미쳤다' is now used across studying, fashion, and presentations to praise top-tier performance.",
+        grammarNote: "핵심 어휘: 폼(Form · 컨디션/기량) + 미쳤다(최고조에 달했다)"
+      },
+      {
+        id: "Q724",
+        level: 7,
+        category: "인터넷 밈",
+        politenessLevel: "존댓말 가능",
+        sourceWork: "예능 밈 · <흑백요리사> 안성재 셰프 유행어",
+        quote: "이븐(Even)하게 익지 않았어요",
+        roman: "Ibeunhage ikji anasseoyo",
+        literalMeaning: "It is not cooked evenly.",
+        realNuance: "넷플릭스 <흑백요리사>에서 안성재 심사위원이 고기나 채소의 익힘 정도를 깐깐하게 평가할 때 쓴 말로, 일상에서는 음식을 먹을 때나 어떤 일의 완성도·밸런스가 살짝 아쉬울 때 심사위원 흉내를 내며 유머러스하게 씁니다.",
+        enRealNuance: "Spoken by Chef Anh Sung-jae in Netflix's 'Culinary Class Wars', parodied in daily life to playfully critique food or any task whose balance/finish feels slightly uneven.",
+        whenToUse: [
+          "친구와 고기를 굽거나 라면을 끓인 뒤 요리 심사위원처럼 진지하게 평가할 때",
+          "프레젠테이션 슬라이드 디자인이나 팀 작업의 균형이 맞지 않을 때 장난스럽게 지적할 때"
+        ],
+        enWhenToUse: [
+          "Playfully acting like a Michelin judge when grilling meat or cooking ramyeon with friends.",
+          "Lightheartedly pointing out uneven balance in slides or a group project."
+        ],
+        registerTip: "해요체('-았어요')로 되어 있어 진지하고 차분한 안성재 셰프의 말투를 흉내 내면 존댓말로도 아주 재치 있는 유머가 됩니다.",
+        enRegisterTip: "Written in polite '해요체'; deliver it in Chef Anh's calm, analytical tone for instant comedic effect.",
+        dialogueExample: "A: 내가 처음 구운 스테이크인데 어때? 맛있지?\nB: (진지한 심사위원 표정으로) 음… 고기가 이븐하게 익지 않았어요. 보류하겠습니다.",
+        enDialogueExample: "A: It's my first time grilling steak—how is it? Good, right?\nB: (Serious judge expression) Hmm… The meat is not cooked evenly. I'll put you on hold.",
+        difficulty: "실전 밈",
+        prompt: "친구와 고기를 구워 먹으면서 요리 경연 프로그램 심사위원처럼 '고기가 전체적으로 고르게 익지 않았다'고 유머러스하게 평가할 때 쓰는 유행어는?",
+        enPrompt: "Which viral <Culinary Class Wars> catchphrase humorously critiques food as 'not cooked evenly'?",
+        passageTitle: "상황 보기",
+        passage: "친구: \"내가 구운 삼겹살 한 점 먹어 보고 솔직하게 평가해 줘!\"\n나: (심사위원 흉내를 내며) \"음… (                                        ).\"",
+        enPassage: "Friend: \"Try a piece of the pork belly I grilled and give me an honest review!\"\nMe: (Imitating a judge) \"Hmm… (                                        ).\"",
+        options: [
+          "이븐하게 익지 않았어요",
+          "나야, 들기름",
+          "출근하자마자 퇴근 마렵다",
+          "드루와, 드루와"
+        ],
+        enOptions: [
+          "이븐하게 익지 않았어요 (It is not cooked evenly)",
+          "나야, 들기름 (It's me, perilla oil)",
+          "출근하자마자 퇴근 마렵다 (Want to go home as soon as I arrive)",
+          "드루와, 드루와 (Bring it on, come at me)"
+        ],
+        answer: 0,
+        audioText: "음, 고기가 이븐하게 익지 않았어요.",
+        explanation: "<흑백요리사>에서 안성재 셰프의 '이븐(Even)하게 익지 않았어요'는 한국에서 외래어 '이븐하다(고르다, 균일하다)'를 유행시킨 대표적인 미식·일상 밈입니다.",
+        enExplanation: "Chef Anh Sung-jae's '이븐하게 익지 않았어요' from 'Culinary Class Wars' made '이븐하다' (even/uniform) a household comedic phrase in Korea.",
+        grammarNote: "핵심 표현: 이븐하다(Even · 고르다/균일하다) + -게 익다"
+      },
+      {
+        id: "Q725",
+        level: 7,
+        category: "인터넷 밈",
+        politenessLevel: "반말/친구 전용",
+        sourceWork: "예능 밈 · <흑백요리사> 최강록 셰프 유행어",
+        quote: "나야, 들기름",
+        roman: "Naya, deulgireum",
+        literalMeaning: "It's me, perilla oil.",
+        realNuance: "요리의 핵심 비결을 소개할 때 '나야, 들기름'이라고 독백하듯 말한 장면에서 유래했으며, 일상에서는 모임이나 팀 프로젝트에서 '이번 성공의 숨은 주인공은 바로 나야!'라고 위트 있게 자기 존재감을 드러낼 때 씁니다.",
+        enRealNuance: "Originated from Chef Choi Kang-rok introducing perilla oil as his secret weapon ('It's me, perilla oil'), parodied when claiming credit as the secret MVP of a group or dish.",
+        whenToUse: [
+          "조별 과제나 행사 준비에서 결정적인 아이디어를 낸 사람이 장난스럽게 생색낼 때",
+          "맛있는 한식 요리를 완성한 뒤 비법 재료를 공개할 때"
+        ],
+        enWhenToUse: [
+          "Playfully taking credit after contributing the key idea to a team project.",
+          "Revealing the secret ingredient after finishing a delicious Korean dish."
+        ],
+        registerTip: "매우 담백하고 수줍은 듯 진지한 톤으로 '나야, [핵심 단어]' 형태로 응용합니다. 예: '이번 발표의 핵심? 나야, 자료조사.'",
+        enRegisterTip: "Deliver it in a deadpan, slightly bashful tone using '나야, [Key Noun]' (e.g., '나야, 팀장').",
+        dialogueExample: "A: 와, 오늘 회식 장소 진짜 분위기 좋고 음식도 맛있다! 누가 예약했어?\nB: (진지하게) 나야, 들기름. …아니, 나야, 막내!",
+        enDialogueExample: "A: Wow, tonight's dinner spot has a great vibe and amazing food! Who booked it?\nB: (Deadpan) It's me, perilla oil. …I mean, it's me, the youngest team member!",
+        difficulty: "실전 밈",
+        prompt: "팀 프로젝트가 성공적으로 끝난 뒤 '이번 프로젝트의 숨은 핵심 비결은 바로 나였다'며 예능 <흑백요리사> 최강록 셰프의 유행어를 패러디해 재치 있게 표현한 것은?",
+        enPrompt: "Which <Culinary Class Wars> meme by Chef Choi Kang-rok is parodied to playfully claim credit as the 'secret key ingredient'?",
+        passageTitle: "상황 보기",
+        passage: "팀장: \"이번 발표 PPT 디자인 누가 이렇게 깔끔하게 만들었어?\"\n팀원: (진지한 목소리로) \"(                              ).\"",
+        enPassage: "Team Leader: \"Who designed the slides for this presentation so cleanly?\"\nTeam Member: (In a deadpan voice) \"(                              ).\"",
+        options: [
+          "나야, 들기름",
+          "어이가 없네",
+          "킹받네",
+          "그돈씨"
+        ],
+        enOptions: [
+          "나야, 들기름 (It's me, perilla oil)",
+          "어이가 없네 (That's absurd)",
+          "킹받네 (Super teasingly annoying)",
+          "그돈씨 (With that money, I'd rather...)"
+        ],
+        answer: 0,
+        audioText: "나야, 들기름.",
+        explanation: "<흑백요리사>에서 최강록 셰프가 들기름을 의인화해 말한 '나야, 들기름'은 한국 인터넷에서 '숨은 공신·핵심 인물'을 유쾌하게 지칭하는 밈으로 폭발적인 인기를 얻었습니다.",
+        enExplanation: "Chef Choi Kang-rok's personification of perilla oil ('나야, 들기름') became an instant internet favorite for playfully identifying the secret MVP.",
+        grammarNote: "핵심 문법: 나야 (서술격 조사 '이다'의 반말 종결형)"
+      },
+      {
+        id: "Q726",
+        level: 7,
+        category: "인터넷 밈",
+        politenessLevel: "반말/친구 전용",
+        sourceWork: "인터넷 밈 · 소비·절약 커뮤니티 신조어",
+        quote: "그돈씨 (그 돈이면 차라리 씨…)",
+        roman: "Geudonssi (Geu donimyeon charari ssi…)",
+        literalMeaning: "With that money, I'd rather (buy something else)…!",
+        realNuance: "가격에 비해 품질이나 만족도가 떨어지는 물건을 볼 때 '그 돈이면 차라리 국밥을 10그릇 사 먹겠다!'처럼 합리적 소비를 외치며 충동구매를 막아 주는 한국 MZ세대의 필수 신조어입니다.",
+        enRealNuance: "A Korean Gen-Z/Millennial acronym standing for 'With that money, I'd rather buy something way better!'—used to talk friends out of overpriced impulse purchases.",
+        whenToUse: [
+          "양은 적은데 가격만 터무니없이 비싼 카페 디저트나 옷을 보았을 때",
+          "친구가 가성비 떨어지는 물건을 사려고 할 때 옆에서 말려 줄 때"
+        ],
+        enWhenToUse: [
+          "Seeing an overpriced tiny dessert or outfit that isn't worth the cost.",
+          "Talking a friend out of buying something with poor value for money."
+        ],
+        registerTip: "인터넷·친구 사이에서 쓰는 줄임말(신조어)입니다. 어른이나 비즈니스 자리에서는 '그 가격이면 다른 대안이 더 낫겠어요'라고 풀어서 말하세요.",
+        enRegisterTip: "An internet slang acronym for friends. In formal or polite settings, say '그 가격이면 다른 게 더 낫겠어요.'",
+        dialogueExample: "A: 야, 이 작은 티셔츠 하나에 15만 원이래. 살까 말까?\nB: 야, 완전 그돈씨야! 그 돈이면 차라리 맛있는 한우를 먹겠다!",
+        enDialogueExample: "A: Hey, this plain t-shirt costs 150,000 won. Should I buy it?\nB: Dude, total '그돈씨'! With that money, I'd rather eat delicious Korean beef!",
+        difficulty: "실전 밈",
+        prompt: "가격에 비해 양이 너무 적은 비싼 음식을 보고 '그 돈이면 차라리 훨씬 맛있는 다른 음식을 사 먹겠다'는 뜻으로 쓰는 한국 인터넷 줄임말은?",
+        enPrompt: "Which Korean internet acronym means 'With that money, I'd rather buy something way better' when seeing an overpriced item?",
+        passageTitle: "상황 보기",
+        passage: "친구: \"이 빙수 한 그릇에 4만 원이나 한다고? 와, 이건 진짜 (                    ) 각이다!\"",
+        enPassage: "Friend: \"40,000 won for a single bowl of shaved ice? Wow, this is totally a (                    ) moment!\"",
+        options: [
+          "그돈씨",
+          "중꺾마",
+          "럭키비키",
+          "폼 미쳤다"
+        ],
+        enOptions: [
+          "그돈씨 (With that money, I'd rather buy something else!)",
+          "중꺾마 (Unbreakable heart)",
+          "럭키비키 (Lucky Vicky)",
+          "폼 미쳤다 (Peak form / insane skill)"
+        ],
+        answer: 0,
+        audioText: "그 돈이면 차라리 다른 걸 사겠어! 완전 그돈씨야.",
+        explanation: "'그돈씨'는 '그 돈이면 차라리 ~하겠다'의 앞글자를 딴 신조어로, 한국인이 가성비(가격 대비 성능)를 따질 때 가장 자주 쓰는 표현입니다.",
+        enExplanation: "'그돈씨' abbreviates '그 돈이면 차라리…' (With that money, I'd rather…), reflecting Koreans' strong focus on cost-effectiveness (가성비).",
+        grammarNote: "핵심 부사: 차라리 (비교적 나은 쪽을 선택할 때 쓰는 부사)"
+      },
+      {
+        id: "Q727",
+        level: 7,
+        category: "인터넷 밈",
+        politenessLevel: "반말/친구 전용",
+        sourceWork: "인터넷 밈 · 직장인·대학생 공감 유행어",
+        quote: "출근하자마자 퇴근 마렵다",
+        roman: "Chulgeunhajamaja toegeun maryeopda",
+        literalMeaning: "As soon as I clock in to work, I urgently want to clock out and go home.",
+        realNuance: "원래 '마렵다'는 생리적 욕구를 뜻하는 단어지만, 인터넷 밈에서는 '퇴근 마렵다', '치킨 마렵다', '여행 마렵다'처럼 '참을 수 없을 만큼 간절히 하고 싶다'는 유머러스한 강조 표현으로 쓰입니다.",
+        enRealNuance: "'마렵다' (usually meaning a physical urge) is used in internet slang to mean 'craving/desperately wanting something'—such as wanting to go home the second you arrive at work.",
+        whenToUse: [
+          "월요일 아침 회사나 학교에 도착하자마자 집에 가고 싶은 마음을 동기에게 털어놓을 때",
+          "시험 기간에 도서관에 앉자마자 '집에 가고 싶다'고 하소연할 때"
+        ],
+        enWhenToUse: [
+          "Confiding in a coworker or classmate on Monday morning that you already want to go home.",
+          "Sitting down at the library during finals and immediately craving your bed."
+        ],
+        registerTip: "'~마렵다'는 친한 친구나 동료 사이에서 쓰는 비격식 유행어입니다. 상사나 교수님 앞에서는 '벌써 집에 가고 싶네요'로 순화해 쓰세요.",
+        enRegisterTip: "'~마렵다' is casual slang among peers. Never use it with bosses or professors—say '벌써 집에 가고 싶네요' instead.",
+        dialogueExample: "A: (월요일 오전 9시 5분) 너 왜 벌써 영혼이 나간 표정이야?\nB: 아… 오늘 일 많아서 출근하자마자 퇴근 마렵다.",
+        enDialogueExample: "A: (Monday 9:05 AM) Why do you look like your soul already left your body?\nB: Sigh… There's so much work today, I want to go home the second I arrived.",
+        difficulty: "실전 밈",
+        prompt: "월요일 아침 회사나 학교에 도착한 직후부터 '벌써 집에 돌아가고 싶을 만큼 간절하다'는 마음을 유머러스하게 표현한 한국 인터넷 밈은?",
+        enPrompt: "Which relatable Korean meme humorously expresses desperately wanting to go home the moment you arrive at work or school?",
+        passageTitle: "상황 보기",
+        passage: "동기: \"월요일 1교시 수업 시작하자마자 교수님이 과제 3개를 내주셨어. 진짜 (                                        ).\"",
+        enPassage: "Classmate: \"The second Monday's 1st-period class started, the professor assigned 3 papers. Seriously, (                                        ).\"",
+        options: [
+          "출근하자마자 퇴근 마렵다",
+          "날이 적당해서",
+          "사과할까요, 고백할까요",
+          "멋지다, 연진아"
+        ],
+        enOptions: [
+          "출근하자마자 퇴근 마렵다 (Want to go home as soon as I arrive at work)",
+          "날이 적당해서 (Because the weather was just right)",
+          "사과할까요, 고백할까요 (Shall I apologize or confess?)",
+          "멋지다, 연진아 (Awesome, Yeon-jin!)"
+        ],
+        answer: 0,
+        audioText: "월요일 아침부터 출근하자마자 퇴근 마렵다.",
+        explanation: "'출근하자마자 퇴근 마렵다'는 한국 직장인과 대학생의 월요병을 가장 직관적이고 유머러스하게 표현한 국민 공감 밈입니다.",
+        enExplanation: "'출근하자마자 퇴근 마렵다' captures Monday blues for Korean office workers and students in a punchy, relatable meme.",
+        grammarNote: "핵심 문법: -자마자 (어떤 행동이 끝나자마자 곧바로 다음 상태가 이어짐)"
+      },
+      {
+        id: "Q728",
+        level: 7,
+        category: "인터넷 밈",
+        politenessLevel: "반말/친구 전용",
+        sourceWork: "인터넷 밈 · K-POP 공연·일상 칭찬 유행어",
+        quote: "무대를 찢었다 / 시험을 찢었다",
+        roman: "Mudaereul jjijeotda / Siheomeul jjijeotda",
+        literalMeaning: "Tore up the stage / Tore up the exam!",
+        realNuance: "영어의 'killed it / crushed it'과 같은 뜻으로, 무대 공연, 프레젠테이션, 시험, 면접 등에서 압도적인 실력을 발휘해 완벽하게 해냈을 때 쓰는 극찬 표현입니다.",
+        enRealNuance: "Equivalent to English 'killed it / crushed it'—used as enthusiastic praise when someone dominates a stage performance, presentation, exam, or interview.",
+        whenToUse: [
+          "친구가 노래방이나 축제 무대에서 엄청난 실력을 보여 주었을 때",
+          "중요한 시험이나 면접을 완벽하게 잘 보고 나온 친구를 칭찬할 때"
+        ],
+        enWhenToUse: [
+          "When a friend delivers an amazing performance at karaoke or a campus festival.",
+          "Praising a friend who completely aced an exam or job interview."
+        ],
+        registerTip: "존댓말로 칭찬할 때는 '오늘 발표 진짜 찢으셨어요!'라고 쓸 수 있습니다. K-POP 팬덤에서 시작해 한국인 모두가 쓰는 칭찬어입니다.",
+        enRegisterTip: "To praise politely, say '오늘 발표 진짜 찢으셨어요!' Originated in K-pop fandoms and is now universally used.",
+        dialogueExample: "A: 나 방금 한국어 말하기 발표 끝났어! 떨렸는데 실수 하나도 안 했어!\nB: 와, 진짜 대박! 너 오늘 발표 완전 찢었다!",
+        enDialogueExample: "A: I just finished my Korean speech! I was nervous, but I didn't make a single mistake!\nB: Wow, amazing! You totally crushed your presentation today!",
+        difficulty: "실전 밈",
+        prompt: "친구가 중요한 발표나 시험을 실수 없이 완벽하게 해냈을 때 '압도적으로 잘했다(crushed it)'라는 뜻으로 건넬 수 있는 한국 유행어는?",
+        enPrompt: "Which Korean slang expression means 'crushed it / killed it' when a friend aces a presentation or exam?",
+        passageTitle: "상황 보기",
+        passage: "친구: \"너 아까 영어랑 한국어로 번갈아 가면서 프레젠테이션 한 거 진짜 멋졌어! 오늘 (                              )!\"",
+        enPassage: "Friend: \"Your bilingual presentation in English and Korean was so cool! Today, you (                              )!\"",
+        options: [
+          "무대를 찢었다",
+          "진실의 방으로",
+          "어이가 없네",
+          "출근하자마자 퇴근 마렵다"
+        ],
+        enOptions: [
+          "무대를 찢었다 (Tore up the stage / crushed it!)",
+          "진실의 방으로 (To the room of truth)",
+          "어이가 없네 (That's absurd)",
+          "출근하자마자 퇴근 마렵다 (Want to go home as soon as I arrive)"
+        ],
+        answer: 0,
+        audioText: "와, 너 오늘 발표 진짜 찢었다!",
+        explanation: "'찢었다'는 원래 'tear/rip'이라는 뜻이지만, K-POP과 힙합 문화에서 '무대를 압도했다'는 뜻으로 쓰이면서 시험·발표·면접 등 모든 성취를 극찬하는 말이 되었습니다.",
+        enExplanation: "Derived from K-pop and hip-hop slang for dominating a stage, '찢었다' now praises any standout performance in exams, speeches, or interviews.",
+        grammarNote: "어휘 확장: 무대를 찢다 / 시험을 찢다 / 발표를 찢다 (= 완벽하게 해내다)"
+      },
+      {
+        id: "Q729",
+        level: 7,
+        category: "인터넷 밈",
+        politenessLevel: "반말/친구 전용",
+        sourceWork: "인터넷 밈 · 유튜브·스트리밍 유행어",
+        quote: "킹받네",
+        roman: "Kingbanne",
+        literalMeaning: "King + receiving anger (Super teasingly annoying!)",
+        realNuance: "진짜 화가 나서 싸우려는 분노가 아니라, 친구가 얄밉게 약 올리거나 어이없는 말장난을 칠 때 '아, 웃긴데 은근히 열받네!'라며 유쾌하게 반응하는 MZ세대 대표 감정 표현입니다.",
+        enRealNuance: "Not genuine anger—describes that playful, comedic annoyance when a friend teases you cleverly or pulls a cheeky prank ('Ugh, that's so teasingly annoying!').",
+        whenToUse: [
+          "친구가 내 마지막 감자튀김을 쏙 집어 먹으면서 얄밉게 웃을 때",
+          "예상치 못한 아재 개그(썰렁한 농담)를 들었는데 은근히 웃길 때"
+        ],
+        enWhenToUse: [
+          "When a friend steals your last french fry with a cheeky grin.",
+          "Hearing a cheesy dad joke that is secretly funny."
+        ],
+        registerTip: "'킹(King)'을 접두사로 붙여 '엄청나게 열받는다'를 귀엽고 가볍게 순화한 표현입니다. 친구·형제자매 사이에서만 쓰세요!",
+        enRegisterTip: "Adding 'King-' softens '열받네' (annoying) into a cute, playful expression. Use strictly with friends and siblings!",
+        dialogueExample: "A: 야, 내가 아껴 둔 마지막 초콜릿 네가 먹었지? 표정 보니까 딱 알겠네!\nB: (얄밉게 웃으며) 응, 맛있더라~\nA: 아, 저 얄미운 표정 진짜 킹받네!",
+        enDialogueExample: "A: Hey, you ate the last chocolate I was saving, didn't you? I can tell by your face!\nB: (Grinning cheekily) Yep, it was delicious~\nA: Ugh, that cheeky face is so teasingly annoying (킹받네)!",
+        difficulty: "실전 밈",
+        prompt: "친구가 내 간식을 몰래 먹어 놓고 얄밉게 웃으며 약 올릴 때, 진짜 분노가 아니라 '웃기면서도 은근히 열받는다'는 뜻으로 쓰는 한국 유행어는?",
+        enPrompt: "Which Korean slang expresses playful, comedic annoyance (not genuine anger) when a friend cheekily teases you?",
+        passageTitle: "상황 보기",
+        passage: "나: \"너 일부러 나 약 올리려고 그런 말 하는 거지? 아, 진짜 (                    )!\"",
+        enPassage: "Me: \"You're saying that on purpose just to tease me, right? Ugh, seriously (                    )!\"",
+        options: [
+          "킹받네",
+          "오히려 좋아",
+          "중요한 건 꺾이지 않는 마음",
+          "이루고 싶은 게 있다면 체력을 먼저 길러라"
+        ],
+        enOptions: [
+          "킹받네 (Super teasingly annoying!)",
+          "오히려 좋아 (Actually, even better)",
+          "중요한 건 꺾이지 않는 마음 (Unbreakable heart)",
+          "이루고 싶은 게 있다면 체력을 먼저 길러라 (Build stamina first)"
+        ],
+        answer: 0,
+        audioText: "아, 자꾸 약 올리니까 진짜 킹받네!",
+        explanation: "'킹받네'는 '열받네(화가 나네)' 앞에 강조 접두사 '킹(King)'을 붙여 무거운 분노를 가벼운 웃음으로 바꾸어 표현하는 한국 젊은 세대의 대표 밈입니다.",
+        enExplanation: "'킹받네' attaches 'King' to '열받네' (annoyed) to turn irritation into lighthearted comedic banter.",
+        grammarNote: "신조어 조어법: King(강조 접두사) + 열받네 → 킹받네"
+      },
+      {
+        id: "Q730",
+        level: 7,
+        category: "인터넷 밈",
+        politenessLevel: "반말/친구 전용",
+        sourceWork: "인터넷 밈 · SNS·커뮤니티 토론 종결 유행어",
+        quote: "반박 시 님 말이 맞음",
+        roman: "Banbak si nim mari majeum",
+        literalMeaning: "If you refute this, your words are right.",
+        realNuance: "자신의 취향이나 주장을 밝힌 뒤 '혹시 내 의견에 반대하더라도 굳이 싸우지 않겠다, 네 말도 다 맞다'며 유머러스하고 쿨하게 대화를 마무리할 때 쓰는 인터넷 밈입니다.",
+        enRealNuance: "A lighthearted internet catchphrase placed at the end of an opinion meaning 'If you disagree, you're totally right (I'm not arguing!)'—used to peacefully end playful debates.",
+        whenToUse: [
+          "탕수육 '부먹 vs 찍먹'이나 민트초코 호불호 같은 가벼운 취향 논쟁을 끝낼 때",
+          "SNS에 내 최애 맛집이나 영화 순위를 올리면서 댓글 싸움을 예방할 때"
+        ],
+        enWhenToUse: [
+          "Ending playful food debates like 'pouring vs. dipping sweet-and-sour pork sauce' or mint chocolate.",
+          "Posting your personal top restaurant or movie ranking on social media peacefully."
+        ],
+        registerTip: "'~시(時, ~할 때)'와 명사형 종결('~맞음')을 사용한 간결한 온라인 문체입니다. 친구나 SNS에서 유쾌하게 양보할 때 쓰세요.",
+        enRegisterTip: "Uses concise online phrasing ('-시' for 'when' + noun ending '맞음'). Great for lighthearted debates with friends or on social media.",
+        dialogueExample: "A: 나는 무조건 탕수육은 소스를 부어 먹는 '부먹'이 최고라고 생각해! 반박 시 님 말이 맞음.\nB: 하하, 그렇게 말하면 내가 반박을 못 하잖아!",
+        enDialogueExample: "A: I firmly believe pouring sauce over tangsuyuk ('부먹') is the best! If you disagree, you're right.\nB: Haha, if you say it like that, I can't even argue!",
+        difficulty: "실전 밈",
+        prompt: "친구와 음식 취향(예: 민트초코, 탕수육 부먹 vs 찍먹)을 이야기하다가 '네 생각과 다르더라도 굳이 논쟁하지 않고 인정하겠다'며 유머러스하게 대화를 마무리할 때 쓰는 밈은?",
+        enPrompt: "Which Korean internet catchphrase humorously ends a playful debate by saying 'If you disagree, you're right'?",
+        passageTitle: "상황 보기",
+        passage: "나: \"내 기준에서 서울 최고의 떡볶이 맛집은 바로 여기야. (                                        ).\"",
+        enPassage: "Me: \"In my book, this is the best tteokbokki spot in Seoul. (                                        ).\"",
+        options: [
+          "반박 시 님 말이 맞음",
+          "진실의 방으로",
+          "묻고 더블로 가",
+          "이러다 다 죽어"
+        ],
+        enOptions: [
+          "반박 시 님 말이 맞음 (If you refute this, you're right)",
+          "진실의 방으로 (To the room of truth)",
+          "묻고 더블로 가 (Call and double it)",
+          "이러다 다 죽어 (We're all gonna die at this rate)"
+        ],
+        answer: 0,
+        audioText: "내 기준엔 이게 최고야. 반박 시 님 말이 맞음!",
+        explanation: "'반박 시 님 말이 맞음'은 불필요한 갈등을 피하고 서로의 취향을 유쾌하게 존중하는 한국 온라인 커뮤니티와 MZ세대의 센스 있는 대화 마무리 밈입니다.",
+        enExplanation: "'반박 시 님 말이 맞음' is a witty online catchphrase used to avoid unnecessary arguments and respectfully close out playful debates.",
+        grammarNote: "핵심 어휘: 반박(refutation/counterargument) + 시(時 · ~할 경우)"
+      }
+    ];
+
+    // Unified Master Question List (24 Standard + 30 Level 7 = 54 Total)
+    const ALL_QUESTIONS = [...STANDARD_QUESTIONS, ...LEVEL7_KCULTURE_ITEMS];
+
+    /**
+     * 4. APPLICATION STATE & LOCALSTORAGE
+     */
+    const STORAGE_KEY = "klanguage_korean1000je_v3_lv7_30";
+
+    let state = {
+      activeTab: "practice",      // "practice" | "kculture" | "roadmap" | "review"
+      selectedLevel: 1,           // 1 ~ 7
+      selectedLv7Category: "ALL", // "ALL" | "드라마" | "영화" | "인터넷 밈"
+      guideCategory: "ALL",       // "ALL" | "드라마" | "영화" | "인터넷 밈"
+      guidePoliteness: "ALL",     // "ALL" | "존댓말 가능" | "반말/친구 전용"
+      activeQuestionId: "Q101",
+      showEnglish: true,
+      showRoman: false,
+      reviewFilter: "wrong",      // "wrong" | "bookmark"
+      progress: {
+        solved: {},     // { Q101: { selected: 0, isCorrect: true, timestamp: ... } }
+        wrongIds: [],   // ["Q102", ...]
+        bookmarks: []   // ["Q701", ...]
+      }
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed.progress) state.progress = parsed.progress;
+          if (typeof parsed.showEnglish === "boolean") state.showEnglish = parsed.showEnglish;
+          if (typeof parsed.showRoman === "boolean") state.showRoman = parsed.showRoman;
+        }
+      } catch (e) {
+        console.warn("State load failed:", e);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          progress: state.progress,
+          showEnglish: state.showEnglish,
+          showRoman: state.showRoman
+        }));
+      } catch (e) {
+        console.warn("State save failed:", e);
+      }
+    }
+
+    /**
+     * 5. UTILITIES (Toast & Web Speech API TTS)
+     */
+    function showToast(message, type = "info") {
+      const container = document.getElementById("toast-container");
+      const toast = document.createElement("div");
+      const colors = {
+        info: "bg-slate-900 text-white",
+        success: "bg-teal-700 text-white",
+        error: "bg-rose-600 text-white",
+        special: "bg-gradient-to-r from-amber-600 to-rose-600 text-white"
+      };
+      toast.className = `${colors[type] || colors.info} px-4 py-2.5 rounded-xl shadow-lg text-xs sm:text-sm font-semibold animate-fade-slide pointer-events-auto`;
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = "0";
+        toast.style.transition = "opacity 0.2s";
+        setTimeout(() => toast.remove(), 220);
+      }, 2400);
+    }
+
+    function speakKorean(text) {
+      if (!("speechSynthesis" in window)) {
+        showToast("이 브라우저는 음성 합성을 지원하지 않습니다.", "error");
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = "ko-KR";
+      utterance.rate = 0.93;
+      window.speechSynthesis.speak(utterance);
+      showToast("🔊 한국어 음성 재생 중...", "info");
+    }
+
+    /**
+     * 6. HEADER & TAB NAVIGATION
+     */
+    function updateHeaderUI() {
+      const total = ALL_QUESTIONS.length;
+      const solvedEntries = Object.values(state.progress.solved);
+      const solvedCount = solvedEntries.length;
+      const correctCount = solvedEntries.filter(s => s.isCorrect).length;
+      const accuracy = solvedCount > 0 ? Math.round((correctCount / solvedCount) * 100) : 0;
+      const masteryPct = Math.round((correctCount / total) * 100);
+      const lv7Solved = LEVEL7_KCULTURE_ITEMS.filter(q => state.progress.solved[q.id]?.isCorrect).length;
+
+      document.getElementById("stat-solved").textContent = solvedCount;
+      document.getElementById("stat-total").textContent = total;
+      document.getElementById("stat-accuracy").textContent = `${accuracy}%`;
+      document.getElementById("stat-lv7").textContent = lv7Solved;
+      document.getElementById("stat-percent").textContent = `${masteryPct}%`;
+      document.getElementById("stat-bar").style.width = `${masteryPct}%`;
+      document.getElementById("nav-wrong-count").textContent = state.progress.wrongIds.length;
+
+      // Update English Toggle
+      const btnEn = document.getElementById("toggle-english");
+      const badgeEn = document.getElementById("badge-english");
+      if (state.showEnglish) {
+        btnEn.className = "px-3 py-1.5 rounded-lg text-xs font-semibold border transition flex items-center gap-1.5 bg-indigo-600 text-white border-indigo-600 shadow-xs";
+        badgeEn.className = "px-1.5 py-0.2 bg-white/20 rounded text-[10px]";
+        badgeEn.textContent = "ON";
+      } else {
+        btnEn.className = "px-3 py-1.5 rounded-lg text-xs font-semibold border transition flex items-center gap-1.5 bg-white text-slate-700 border-slate-300 hover:bg-slate-50";
+        badgeEn.className = "px-1.5 py-0.2 bg-slate-100 text-slate-600 rounded text-[10px]";
+        badgeEn.textContent = "OFF";
+      }
+
+      // Update Romanization Toggle
+      const btnRo = document.getElementById("toggle-roman");
+      const badgeRo = document.getElementById("badge-roman");
+      if (state.showRoman) {
+        btnRo.className = "px-3 py-1.5 rounded-lg text-xs font-semibold border transition flex items-center gap-1.5 bg-teal-600 text-white border-teal-600 shadow-xs";
+        badgeRo.className = "px-1.5 py-0.2 bg-white/20 rounded text-[10px]";
+        badgeRo.textContent = "ON";
+      } else {
+        btnRo.className = "px-3 py-1.5 rounded-lg text-xs font-semibold border transition flex items-center gap-1.5 bg-white text-slate-700 border-slate-300 hover:bg-slate-50";
+        badgeRo.className = "px-1.5 py-0.2 bg-slate-100 text-slate-600 rounded text-[10px]";
+        badgeRo.textContent = "OFF";
+      }
+    }
+
+    function toggleScaffolding(type) {
+      if (type === "english") state.showEnglish = !state.showEnglish;
+      if (type === "roman") state.showRoman = !state.showRoman;
+      saveState();
+      updateHeaderUI();
+      renderAll();
+    }
+
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      ["practice", "kculture", "roadmap", "review"].forEach(t => {
+        const el = document.getElementById(`view-${t}`);
+        if (t === tabName) el.classList.remove("hidden");
+        else el.classList.add("hidden");
+      });
+
+      document.querySelectorAll(".nav-tab").forEach(btn => {
+        if (btn.dataset.tab === tabName) {
+          btn.className = "nav-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold whitespace-nowrap transition flex items-center gap-1.5 bg-indigo-50 text-indigo-700";
+        } else {
+          btn.className = "nav-tab px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium text-slate-600 hover:bg-slate-100 whitespace-nowrap transition flex items-center gap-1.5";
+        }
+      });
+
+      renderAll();
+    }
+
+    /**
+     * 7. LEVEL PRACTICE (Levels 1-6 + Level 7 K-Culture Special)
+     */
+    function selectLevel(levelNum) {
+      state.selectedLevel = levelNum;
+      state.selectedLv7Category = "ALL";
+      const firstQ = ALL_QUESTIONS.find(q => q.level === levelNum);
+      if (firstQ) state.activeQuestionId = firstQ.id;
+      renderPractice();
+    }
+
+    function setLv7Category(cat) {
+      state.selectedLv7Category = cat;
+      const filtered = getFilteredQuestions();
+      if (filtered.length > 0 && !filtered.some(q => q.id === state.activeQuestionId)) {
+        state.activeQuestionId = filtered[0].id;
+      }
+      renderPractice();
+    }
+
+    function selectQuestion(qId) {
+      state.activeQuestionId = qId;
+      renderPractice();
+    }
+
+    function getFilteredQuestions() {
+      return ALL_QUESTIONS.filter(q => {
+        if (q.level !== state.selectedLevel) return false;
+        if (state.selectedLevel === 7 && state.selectedLv7Category !== "ALL") {
+          return q.category === state.selectedLv7Category;
+        }
+        return true;
+      });
+    }
+
+    function renderLevelGrid() {
+      const grid = document.getElementById("level-grid");
+      grid.innerHTML = CURRICULUM.map(lvl => {
+        const lvlQuestions = ALL_QUESTIONS.filter(q => q.level === lvl.level);
+        const solvedCorrect = lvlQuestions.filter(q => state.progress.solved[q.id]?.isCorrect).length;
+        const pct = Math.round((solvedCorrect / lvlQuestions.length) * 100);
+        const isSelected = state.selectedLevel === lvl.level;
+
+        if (lvl.isSpecial) {
+          // Special Level 7 Card Styling
+          return `
+            <button onclick="selectLevel(7)"
+              class="sm:col-span-2 text-left p-4 rounded-2xl border-2 transition-all relative overflow-hidden ${
+                isSelected
+                  ? "bg-gradient-to-br from-amber-50 via-rose-50 to-indigo-50 border-amber-500 ring-2 ring-amber-400/30 shadow-md"
+                  : "bg-gradient-to-br from-white via-amber-50/40 to-rose-50/40 hover:from-amber-50/70 border-amber-300/80 hover:border-amber-500"
+              }">
+              <div class="flex items-center justify-between gap-2 mb-1.5 flex-wrap">
+                <div class="flex items-center gap-1.5">
+                  <span class="px-2.5 py-0.5 rounded-md text-[11px] font-inter font-extrabold bg-gradient-to-r from-amber-500 to-rose-600 text-white shadow-2xs">
+                    ${lvl.code}
+                  </span>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-inter font-extrabold bg-slate-900 text-amber-300 tracking-wide">
+                    ★ ${lvl.badgeText}
+                  </span>
+                </div>
+                <span class="text-[11px] font-bold text-rose-700">${lvl.krSchoolMap}</span>
+              </div>
+              <div class="font-extrabold text-sm sm:text-base text-slate-900">${lvl.title}</div>
+              ${state.showEnglish ? `<div class="text-xs text-slate-600 font-inter mt-0.5">${lvl.enTitle}</div>` : ""}
+              <div class="mt-3">
+                <div class="flex justify-between text-[11px] text-slate-600 mb-1">
+                  <span>실전 문항 마스터</span>
+                  <span class="font-bold text-rose-700">${solvedCorrect}/${lvlQuestions.length} (${pct}%)</span>
+                </div>
+                <div class="w-full h-1.5 bg-amber-200/60 rounded-full overflow-hidden">
+                  <div class="h-full bg-gradient-to-r from-amber-500 to-rose-600 rounded-full transition-all" style="width: ${pct}%"></div>
+                </div>
+              </div>
+            </button>
+          `;
+        }
+
+        // Standard Levels 1-6 Card Styling
+        return `
+          <button onclick="selectLevel(${lvl.level})"
+            class="text-left p-4 rounded-2xl border transition-all ${
+              isSelected
+                ? "bg-white border-indigo-600 ring-2 ring-indigo-600/15 shadow-sm"
+                : "bg-white/85 hover:bg-white border-slate-200 hover:border-indigo-300"
+            }">
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <span class="px-2 py-0.5 rounded-md text-[11px] font-inter font-bold ${
+                isSelected ? "bg-indigo-600 text-white" : "bg-slate-100 text-slate-700"
+              }">${lvl.code}</span>
+              <span class="text-[11px] font-medium text-slate-500">${lvl.krSchoolMap}</span>
+            </div>
+            <div class="font-bold text-sm text-slate-900">${lvl.title}</div>
+            ${state.showEnglish ? `<div class="text-xs text-slate-500 font-inter mt-0.5">${lvl.enTitle}</div>` : ""}
+            <div class="mt-3">
+              <div class="flex justify-between text-[11px] text-slate-500 mb-1">
+                <span>단원 성취율</span>
+                <span class="font-bold ${pct === 100 ? "text-teal-600" : "text-slate-700"}">${solvedCorrect}/${lvlQuestions.length} (${pct}%)</span>
+              </div>
+              <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                <div class="h-full ${pct === 100 ? "bg-teal-500" : "bg-indigo-600"} rounded-full transition-all" style="width: ${pct}%"></div>
+              </div>
+            </div>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function renderLevelBanner() {
+      const lvlObj = CURRICULUM.find(c => c.level === state.selectedLevel);
+      const banner = document.getElementById("level-banner");
+      const badge = document.getElementById("current-level-badge");
+      const title = document.getElementById("current-level-title");
+      const krMap = document.getElementById("current-level-kr-map");
+      const subArea = document.getElementById("subfilter-area");
+
+      if (lvlObj.isSpecial) {
+        banner.className = "rounded-2xl border-2 border-amber-300 bg-gradient-to-r from-amber-50/80 via-rose-50/60 to-indigo-50/70 p-4 shadow-xs";
+        badge.className = "px-2.5 py-1 rounded-lg text-xs font-extrabold bg-gradient-to-r from-amber-500 to-rose-600 text-white";
+        badge.textContent = "LEVEL 7 · K-CULTURE SPECIAL";
+        title.textContent = lvlObj.title;
+        krMap.className = "text-xs font-bold text-rose-700 bg-white/90 px-3 py-1 rounded-full border border-rose-200";
+        krMap.textContent = "드라마 (10) · 영화 (9) · 인터넷 밈 (11) = 총 30제";
+
+        const cats = [
+          { key: "ALL", label: "전체 (30)" },
+          { key: "드라마", label: "📺 K-드라마 (10)" },
+          { key: "영화", label: "🎬 한국 영화 (9)" },
+          { key: "인터넷 밈", label: "🔥 인터넷 밈·유행어 (11)" }
+        ];
+
+        subArea.innerHTML = cats.map(c => {
+          const active = state.selectedLv7Category === c.key;
+          return `
+            <button onclick="setLv7Category('${c.key}')"
+              class="px-3.5 py-1.5 rounded-xl text-xs font-bold border transition ${
+                active
+                  ? "bg-slate-900 text-amber-300 border-slate-900 shadow-xs"
+                  : "bg-white/90 text-slate-700 border-slate-200 hover:border-amber-400"
+              }">
+              ${c.label}
+            </button>
+          `;
+        }).join("") + `
+          <button onclick="switchTab('kculture')" class="ml-auto px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-500 hover:bg-amber-600 text-white transition">
+            📖 명대사·밈 30선 도감 보기 →
+          </button>
+        `;
+      } else {
+        banner.className = "bg-white rounded-2xl border border-slate-200 p-4 shadow-xs";
+        badge.className = "px-2.5 py-1 rounded-lg text-xs font-bold bg-indigo-600 text-white";
+        badge.textContent = lvlObj.code;
+        title.textContent = lvlObj.title;
+        krMap.className = "text-xs font-medium text-teal-700 bg-teal-50 px-2.5 py-1 rounded-full border border-teal-200";
+        krMap.textContent = `한국 교육과정 연계: ${lvlObj.krSchoolMap}`;
+        subArea.innerHTML = `<p class="text-xs sm:text-sm text-slate-600">${lvlObj.description}</p>`;
+      }
+    }
+
+    function renderQuestionList(filtered) {
+      document.getElementById("filtered-count-label").textContent = `총 ${filtered.length}문항`;
+      const listEl = document.getElementById("question-list");
+
+      // If Level 7 has many items, render a compact quick-jump number grid on top
+      const quickGridHTML = state.selectedLevel === 7 ? `
+        <div class="mb-3 pb-3 border-b border-slate-100">
+          <div class="text-[11px] font-bold text-slate-500 mb-2">빠른 문항 번호 이동 (1~${filtered.length})</div>
+          <div class="grid grid-cols-6 sm:grid-cols-8 lg:grid-cols-6 gap-1.5">
+            ${filtered.map((q, idx) => {
+              const isActive = q.id === state.activeQuestionId;
+              const rec = state.progress.solved[q.id];
+              let pillClass = "bg-slate-100 text-slate-700 hover:bg-amber-100 border-transparent";
+              if (rec) {
+                pillClass = rec.isCorrect
+                  ? "bg-teal-100 text-teal-800 border-teal-300"
+                  : "bg-rose-100 text-rose-800 border-rose-300";
+              }
+              if (isActive) {
+                pillClass = "bg-slate-900 text-amber-300 border-slate-900 ring-2 ring-amber-400/50";
+              }
+              return `
+                <button onclick="selectQuestion('${q.id}')"
+                  class="h-7 rounded-lg border text-xs font-inter font-bold transition ${pillClass}">
+                  ${idx + 1}
+                </button>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      ` : "";
+
+      listEl.innerHTML = quickGridHTML + filtered.map((q, idx) => {
+        const isActive = q.id === state.activeQuestionId;
+        const record = state.progress.solved[q.id];
+        let statusBadge = `<span class="w-5 h-5 rounded-full bg-slate-100 text-slate-500 text-[11px] font-bold flex items-center justify-center">${idx + 1}</span>`;
+        if (record) {
+          statusBadge = record.isCorrect
+            ? `<span class="w-5 h-5 rounded-full bg-teal-100 text-teal-700 text-xs font-bold flex items-center justify-center">✓</span>`
+            : `<span class="w-5 h-5 rounded-full bg-rose-100 text-rose-700 text-xs font-bold flex items-center justify-center">✕</span>`;
+        }
+
+        const isBookmarked = state.progress.bookmarks.includes(q.id);
+        const catColor = q.level === 7 ? "text-rose-700" : "text-indigo-700";
+
+        return `
+          <button onclick="selectQuestion('${q.id}')"
+            class="w-full text-left p-3 rounded-xl border transition flex items-start gap-2.5 ${
+              isActive
+                ? (q.level === 7 ? "bg-amber-50/80 border-amber-500 shadow-2xs" : "bg-indigo-50/70 border-indigo-500 shadow-2xs")
+                : "bg-white hover:bg-slate-50 border-slate-200/80"
+            }">
+            <div class="mt-0.5 shrink-0">${statusBadge}</div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-1 text-[11px] text-slate-500 mb-0.5">
+                <span class="font-bold ${catColor}">${q.category}</span>
+                <div class="flex items-center gap-1">
+                  ${isBookmarked ? `<span title="북마크됨">🔖</span>` : ""}
+                  <span class="px-1.5 py-0.2 rounded bg-slate-100 text-slate-600">${q.difficulty}</span>
+                </div>
+              </div>
+              <p class="text-xs font-semibold text-slate-800 line-clamp-2">
+                ${q.level === 7 ? `"${q.quote}" — ${q.prompt}` : q.prompt}
+              </p>
+            </div>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function renderActiveProblemCard(filtered) {
+      const container = document.getElementById("problem-card-container");
+      const q = ALL_QUESTIONS.find(item => item.id === state.activeQuestionId) || filtered[0];
+      if (!q) return;
+
+      const record = state.progress.solved[q.id];
+      const isBookmarked = state.progress.bookmarks.includes(q.id);
+      const currentIdx = filtered.findIndex(item => item.id === q.id);
+      const prevQ = currentIdx > 0 ? filtered[currentIdx - 1] : null;
+      const nextQ = currentIdx < filtered.length - 1 ? filtered[currentIdx + 1] : null;
+      const circleNums = ["①", "②", "③", "④"];
+      const isLv7 = q.level === 7;
+
+      container.innerHTML = `
+        <article class="bg-white rounded-2xl border ${isLv7 ? "border-amber-300" : "border-slate-200"} shadow-xs overflow-hidden animate-fade-slide">
+          <!-- Top Meta Bar -->
+          <div class="px-5 py-3.5 ${isLv7 ? "bg-gradient-to-r from-amber-50 to-rose-50 border-b border-amber-200/80" : "bg-slate-50/80 border-b border-slate-200/80"} flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2 flex-wrap">
+              ${isLv7
+                ? `<span class="px-2.5 py-0.5 rounded-md bg-gradient-to-r from-amber-500 to-rose-600 text-white text-xs font-inter font-extrabold">LEVEL 7 · K-CULTURE</span>`
+                : `<span class="px-2.5 py-0.5 rounded-md bg-indigo-600 text-white text-xs font-inter font-bold">LEVEL ${q.level}</span>`
+              }
+              <span class="text-xs font-bold text-slate-700">${q.category}</span>
+              <span class="text-slate-300">|</span>
+              <span class="text-xs font-inter text-slate-500">${q.id}</span>
+              <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-white text-amber-800 border border-amber-200">${q.difficulty}</span>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button onclick="speakKorean(\`${q.audioText.replace(/"/g, "'")}\`)"
+                class="px-3 py-1.5 rounded-lg bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 text-xs font-bold transition flex items-center gap-1">
+                <span>🔊 듣기</span>
+              </button>
+              <button onclick="toggleBookmark('${q.id}')"
+                class="px-3 py-1.5 rounded-lg border text-xs font-bold transition flex items-center gap-1 ${
+                  isBookmarked
+                    ? "bg-amber-100 border-amber-400 text-amber-900"
+                    : "bg-white hover:bg-slate-50 border-slate-200 text-slate-600"
+                }">
+                <span>${isBookmarked ? "🔖 저장됨" : "📑 북마크"}</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Question Body -->
+          <div class="p-5 sm:p-7 space-y-5">
+            <!-- Prompt -->
+            <div>
+              <h3 class="text-base sm:text-lg font-bold text-slate-900 leading-relaxed">
+                <span class="font-serif ${isLv7 ? "text-rose-700" : "text-indigo-700"} mr-1.5">문항.</span>${q.prompt}
+              </h3>
+              ${state.showRoman ? `<p class="text-xs text-teal-700 font-inter mt-1.5 bg-teal-50/70 px-2.5 py-1 rounded-lg inline-block">🗣️ ${q.roman}</p>` : ""}
+              ${state.showEnglish ? `<p class="text-xs sm:text-sm text-slate-500 font-inter mt-1.5">${q.enPrompt}</p>` : ""}
+            </div>
+
+            <!-- [지문 / 상황 보기] Box -->
+            ${q.passage ? `
+              <div class="exam-box rounded-xl p-4 sm:p-5 relative">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="exam-badge px-2.5 py-0.5 bg-slate-800 text-white text-xs font-bold rounded">
+                    &lt;${q.passageTitle || "보기"}&gt;
+                  </span>
+                </div>
+                <div class="text-sm sm:text-base text-slate-800 leading-relaxed whitespace-pre-line font-medium">${q.passage}</div>
+                ${state.showEnglish && q.enPassage ? `
+                  <div class="mt-3 pt-2.5 border-t border-dashed border-slate-200 text-xs text-slate-500 font-inter leading-relaxed">
+                    ${q.enPassage}
+                  </div>
+                ` : ""}
+              </div>
+            ` : ""}
+
+            <!-- 4 Multiple Choice Options -->
+            <div class="space-y-2.5 pt-1">
+              ${q.options.map((opt, idx) => {
+                let btnStyle = "bg-white hover:bg-indigo-50/50 border-slate-200 hover:border-indigo-400 text-slate-800";
+                let statusIcon = "";
+
+                if (record) {
+                  if (idx === q.answer) {
+                    btnStyle = "bg-teal-50 border-teal-500 text-teal-950 ring-1 ring-teal-500";
+                    statusIcon = `<span class="text-xs font-bold text-teal-700 bg-teal-100 px-2 py-0.5 rounded-full">정답</span>`;
+                  } else if (idx === record.selected && !record.isCorrect) {
+                    btnStyle = "bg-rose-50 border-rose-500 text-rose-950 ring-1 ring-rose-500";
+                    statusIcon = `<span class="text-xs font-bold text-rose-700 bg-rose-100 px-2 py-0.5 rounded-full">내 선택</span>`;
+                  } else {
+                    btnStyle = "bg-slate-50/60 border-slate-200 text-slate-400";
+                  }
+                }
+
+                return `
+                  <button onclick="submitAnswer('${q.id}', ${idx})"
+                    class="w-full text-left p-3.5 sm:p-4 rounded-xl border transition flex items-center justify-between gap-3 ${btnStyle}">
+                    <div class="flex items-start gap-3">
+                      <span class="font-bold text-sm sm:text-base ${isLv7 ? "text-rose-700" : "text-indigo-700"} shrink-0">${circleNums[idx]}</span>
+                      <div>
+                        <div class="text-sm sm:text-base font-semibold">${opt}</div>
+                        ${state.showEnglish && q.enOptions?.[idx] ? `<div class="text-xs text-slate-500 font-inter mt-0.5">${q.enOptions[idx]}</div>` : ""}
+                      </div>
+                    </div>
+                    <div class="shrink-0">${statusIcon}</div>
+                  </button>
+                `;
+              }).join("")}
+            </div>
+
+            <!-- Instant Explanation Panel (Shown after answering) -->
+            ${record ? `
+              <div class="mt-6 space-y-4 animate-fade-slide">
+                <!-- Basic Grading Banner -->
+                <div class="rounded-2xl border ${record.isCorrect ? "bg-teal-50/60 border-teal-200" : "bg-rose-50/60 border-rose-200"} p-4 sm:p-5 space-y-3">
+                  <div class="flex items-center justify-between flex-wrap gap-2">
+                    <div class="flex items-center gap-2">
+                      <span class="text-lg">${record.isCorrect ? "🎉" : "💡"}</span>
+                      <h4 class="font-extrabold text-sm sm:text-base ${record.isCorrect ? "text-teal-800" : "text-rose-800"}">
+                        ${record.isCorrect ? "정답입니다! 훌륭해요." : `아쉽네요! 정답은 ${circleNums[q.answer]}번입니다.`}
+                      </h4>
+                    </div>
+                    <button onclick="retryQuestion('${q.id}')" class="text-xs font-bold px-3 py-1 rounded-lg bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 transition">
+                      ↺ 다시 풀기
+                    </button>
+                  </div>
+
+                  <div class="text-xs sm:text-sm text-slate-800 leading-relaxed bg-white/90 p-3.5 rounded-xl border border-slate-200/70">
+                    <div class="font-bold text-slate-900 mb-1">📖 문제 해설</div>
+                    <p>${q.explanation}</p>
+                    ${state.showEnglish ? `<p class="text-xs text-slate-600 font-inter mt-2 pt-2 border-t border-slate-100">${q.enExplanation}</p>` : ""}
+                  </div>
+
+                  <div class="text-xs bg-indigo-50/90 text-indigo-950 p-3 rounded-xl border border-indigo-200/80 flex items-start gap-2">
+                    <span class="font-extrabold text-indigo-700 shrink-0">📌 핵심 포인트:</span>
+                    <span class="font-medium">${q.grammarNote}</span>
+                  </div>
+                </div>
+
+                <!-- SPECIAL LEVEL 7 DEEP-DIVE CARD -->
+                ${isLv7 ? `
+                  <div class="kculture-box rounded-2xl p-5 sm:p-6 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-amber-300/60">
+                      <div class="flex items-center gap-2">
+                        <span class="px-2.5 py-0.5 rounded-full bg-slate-900 text-amber-300 text-[11px] font-inter font-extrabold">
+                          🎬 K-컬처 대사 & 밈 심층 해설 카드
+                        </span>
+                        <span class="text-xs font-bold text-rose-800">${q.sourceWork}</span>
+                      </div>
+                      <button onclick="speakKorean(\`${q.quote.replace(/"/g, "'")}\`)"
+                        class="px-3 py-1 rounded-lg bg-white hover:bg-amber-50 border border-amber-300 text-xs font-bold text-slate-800 transition">
+                        🔊 원대사 듣기
+                      </button>
+                    </div>
+
+                    <!-- Quote Headline -->
+                    <div class="bg-white/90 rounded-xl p-4 border border-amber-200/80">
+                      <div class="text-base sm:text-lg font-extrabold text-slate-900">“${q.quote}”</div>
+                      ${state.showRoman ? `<div class="text-xs font-inter text-teal-700 mt-1">🗣️ ${q.roman}</div>` : ""}
+                      <div class="mt-2 grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                        <div class="bg-slate-50 p-2.5 rounded-lg border border-slate-200/70">
+                          <span class="font-bold text-slate-500 block mb-0.5">🔤 직역 (Literal Meaning)</span>
+                          <span class="text-slate-800 font-medium">${q.literalMeaning}</span>
+                        </div>
+                        <div class="bg-rose-50/70 p-2.5 rounded-lg border border-rose-200/70">
+                          <span class="font-bold text-rose-700 block mb-0.5">💡 실제 뜻풀이 (Real Nuance)</span>
+                          <span class="text-slate-800 font-medium">${q.realNuance}</span>
+                        </div>
+                      </div>
+                      ${state.showEnglish ? `<p class="text-xs text-slate-600 font-inter mt-2 pt-2 border-t border-slate-100">${q.enRealNuance}</p>` : ""}
+                    </div>
+
+                    <!-- When to use -->
+                    <div class="bg-white/90 rounded-xl p-4 border border-amber-200/80 space-y-1.5">
+                      <div class="text-xs font-extrabold text-indigo-800">🎯 언제 쓰나요? (Exact Usage Situations)</div>
+                      <ul class="list-disc list-inside text-xs sm:text-sm text-slate-800 space-y-1">
+                        ${q.whenToUse.map(w => `<li>${w}</li>`).join("")}
+                      </ul>
+                      ${state.showEnglish ? `
+                        <ul class="list-disc list-inside text-xs text-slate-500 font-inter space-y-0.5 pt-1 border-t border-slate-100">
+                          ${q.enWhenToUse.map(ew => `<li>${ew}</li>`).join("")}
+                        </ul>
+                      ` : ""}
+                    </div>
+
+                    <!-- Register Tip & Dialogue -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                      <div class="bg-amber-100/70 rounded-xl p-3.5 border border-amber-300/80 text-xs space-y-1">
+                        <div class="font-extrabold text-amber-950">⚠️ 말투 / 주의점 (Register & Nuance Tip)</div>
+                        <p class="text-amber-950 leading-relaxed">${q.registerTip}</p>
+                        ${state.showEnglish ? `<p class="text-amber-900/80 font-inter pt-1 border-t border-amber-300/50">${q.enRegisterTip}</p>` : ""}
+                      </div>
+
+                      <div class="bg-white/95 rounded-xl p-3.5 border border-indigo-200 text-xs space-y-1.5">
+                        <div class="font-extrabold text-indigo-900">💬 실전 대화 예문 (Dialogue Example)</div>
+                        <p class="text-slate-800 whitespace-pre-line leading-relaxed font-medium">${q.dialogueExample}</p>
+                        ${state.showEnglish ? `<p class="text-slate-500 font-inter whitespace-pre-line pt-1 border-t border-slate-100">${q.enDialogueExample}</p>` : ""}
+                      </div>
+                    </div>
+                  </div>
+                ` : ""}
+              </div>
+            ` : ""}
+          </div>
+
+          <!-- Footer Prev / Next Controls -->
+          <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex items-center justify-between">
+            <button onclick="${prevQ ? `selectQuestion('${prevQ.id}')` : ""}" ${!prevQ ? "disabled" : ""}
+              class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold border transition ${
+                prevQ ? "bg-white hover:bg-slate-100 text-slate-700 border-slate-300" : "bg-slate-100 text-slate-400 border-slate-200 cursor-not-allowed"
+              }">
+              ← 이전 문항
+            </button>
+
+            <span class="text-xs font-inter font-semibold text-slate-500">
+              ${currentIdx + 1} / ${filtered.length}
+            </span>
+
+            <button onclick="${nextQ ? `selectQuestion('${nextQ.id}')` : ""}" ${!nextQ ? "disabled" : ""}
+              class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition ${
+                nextQ ? "bg-indigo-600 hover:bg-indigo-700 text-white shadow-xs" : "bg-slate-100 text-slate-400 border border-slate-200 cursor-not-allowed"
+              }">
+              다음 문항 →
+            </button>
+          </div>
+        </article>
+      `;
+    }
+
+    function submitAnswer(qId, optionIdx) {
+      const q = ALL_QUESTIONS.find(item => item.id === qId);
+      if (!q) return;
+
+      const isCorrect = optionIdx === q.answer;
+      state.progress.solved[qId] = {
+        selected: optionIdx,
+        isCorrect,
+        timestamp: Date.now()
+      };
+
+      if (!isCorrect) {
+        if (!state.progress.wrongIds.includes(qId)) {
+          state.progress.wrongIds.push(qId);
+        }
+        showToast("오답 노트에 자동 등록되었습니다.", "error");
+      } else {
+        showToast(q.level === 7 ? "정답! 아래 K-컬처 심층 해설 카드를 확인하세요!" : "정답입니다! (+1 성취도)", q.level === 7 ? "special" : "success");
+      }
+
+      saveState();
+      updateHeaderUI();
+      renderPractice();
+    }
+
+    function retryQuestion(qId) {
+      delete state.progress.solved[qId];
+      saveState();
+      updateHeaderUI();
+      renderPractice();
+    }
+
+    function toggleBookmark(qId) {
+      const idx = state.progress.bookmarks.indexOf(qId);
+      if (idx === -1) {
+        state.progress.bookmarks.push(qId);
+        showToast("북마크에 저장했습니다.", "info");
+      } else {
+        state.progress.bookmarks.splice(idx, 1);
+        showToast("북마크가 해제되었습니다.", "info");
+      }
+      saveState();
+      renderAll();
+    }
+
+    function renderPractice() {
+      renderLevelGrid();
+      renderLevelBanner();
+      const filtered = getFilteredQuestions();
+      renderQuestionList(filtered);
+      renderActiveProblemCard(filtered);
+    }
+
+    /**
+     * 8. TAB 2: K-CULTURE REFERENCE GUIDE (K-드라마·영화·밈 30선 도감)
+     */
+    function setGuideCategory(cat) {
+      state.guideCategory = cat;
+      document.querySelectorAll(".guide-cat-btn").forEach(btn => {
+        if (btn.dataset.guideCat === cat) {
+          btn.className = "guide-cat-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-900 text-amber-300 transition";
+        } else {
+          btn.className = "guide-cat-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition";
+        }
+      });
+      renderKCultureGuide();
+    }
+
+    function setGuidePoliteness(pol) {
+      state.guidePoliteness = pol;
+      document.querySelectorAll(".guide-pol-btn").forEach(btn => {
+        if (btn.dataset.guidePol === pol) {
+          btn.className = "guide-pol-btn px-2.5 py-1.5 rounded-lg bg-white text-slate-900 shadow-2xs transition";
+        } else {
+          btn.className = "guide-pol-btn px-2.5 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition";
+        }
+      });
+      renderKCultureGuide();
+    }
+
+    function jumpToLevel7Quiz(qId) {
+      state.selectedLevel = 7;
+      state.selectedLv7Category = "ALL";
+      state.activeQuestionId = qId;
+      switchTab("practice");
+    }
+
+    function renderKCultureGuide() {
+      const keyword = (document.getElementById("guide-search-input")?.value || "").trim().toLowerCase();
+      const items = LEVEL7_KCULTURE_ITEMS.filter(item => {
+        if (state.guideCategory !== "ALL" && item.category !== state.guideCategory) return false;
+        if (state.guidePoliteness !== "ALL" && item.politenessLevel !== state.guidePoliteness) return false;
+        if (keyword) {
+          const hay = `${item.quote} ${item.sourceWork} ${item.realNuance} ${item.enRealNuance} ${item.whenToUse.join(" ")}`.toLowerCase();
+          return hay.includes(keyword);
+        }
+        return true;
+      });
+
+      const grid = document.getElementById("kculture-guide-grid");
+      if (items.length === 0) {
+        grid.innerHTML = `
+          <div class="md:col-span-2 bg-white rounded-2xl border border-slate-200 p-10 text-center space-y-2">
+            <div class="text-3xl">🔍</div>
+            <h3 class="font-bold text-slate-800">검색 조건에 맞는 대사나 밈이 없습니다.</h3>
+            <p class="text-xs text-slate-500">다른 키워드(예: 연진아, 선재, 우영우, 이븐, 들기름, 럭키비키)로 검색해 보세요.</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = items.map(item => {
+        const isBookmarked = state.progress.bookmarks.includes(item.id);
+        const catBadgeStyle = item.category === "드라마"
+          ? "bg-purple-100 text-purple-800 border-purple-200"
+          : item.category === "영화"
+            ? "bg-amber-100 text-amber-900 border-amber-200"
+            : "bg-rose-100 text-rose-800 border-rose-200";
+        const polBadgeStyle = item.politenessLevel === "존댓말 가능"
+          ? "bg-teal-50 text-teal-800 border-teal-200"
+          : "bg-orange-50 text-orange-800 border-orange-200";
+
+        return `
+          <article class="bg-white rounded-2xl border border-slate-200 hover:border-amber-400 shadow-xs transition p-5 sm:p-6 flex flex-col justify-between space-y-4">
+            <div class="space-y-3.5">
+              <!-- Top Tag & Source -->
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold border ${catBadgeStyle}">
+                    ${item.category}
+                  </span>
+                  <span class="px-2 py-0.5 rounded-full text-[11px] font-bold border ${polBadgeStyle}">
+                    ${item.politenessLevel}
+                  </span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <button onclick="speakKorean(\`${item.quote.replace(/"/g, "'")}\`)"
+                    class="px-2.5 py-1 rounded-lg bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 text-xs font-bold transition">
+                    🔊 대사 듣기
+                  </button>
+                  <button onclick="toggleBookmark('${item.id}')"
+                    class="px-2.5 py-1 rounded-lg border text-xs font-bold transition ${
+                      isBookmarked ? "bg-amber-100 border-amber-400 text-amber-900" : "bg-white border-slate-200 text-slate-600 hover:bg-slate-50"
+                    }">
+                    ${isBookmarked ? "🔖" : "📑"}
+                  </button>
+                </div>
+              </div>
+
+              <div class="text-xs font-bold text-slate-500">${item.sourceWork}</div>
+
+              <!-- Quote Box -->
+              <div class="p-4 rounded-xl bg-gradient-to-r from-amber-50/70 via-rose-50/50 to-indigo-50/60 border border-amber-200/80">
+                <h3 class="text-lg font-extrabold text-slate-900">“${item.quote}”</h3>
+                ${state.showRoman ? `<p class="text-xs font-inter text-teal-700 mt-1">🗣️ ${item.roman}</p>` : ""}
+                <p class="text-xs text-slate-500 mt-1">직역: ${item.literalMeaning}</p>
+              </div>
+
+              <!-- Real Nuance -->
+              <div class="space-y-1">
+                <div class="text-xs font-extrabold text-rose-700">💡 실제 뜻풀이 & 뉘앙스</div>
+                <p class="text-xs sm:text-sm text-slate-800 leading-relaxed">${item.realNuance}</p>
+                ${state.showEnglish ? `<p class="text-xs text-slate-500 font-inter leading-relaxed">${item.enRealNuance}</p>` : ""}
+              </div>
+
+              <!-- Situational Usage -->
+              <div class="space-y-1 bg-slate-50 p-3.5 rounded-xl border border-slate-200/70">
+                <div class="text-xs font-extrabold text-indigo-800">🎯 어떤 상황에서 쓰나요?</div>
+                <ul class="list-disc list-inside text-xs text-slate-700 space-y-1">
+                  ${item.whenToUse.map(w => `<li>${w}</li>`).join("")}
+                </ul>
+                ${state.showEnglish ? `
+                  <ul class="list-disc list-inside text-[11px] text-slate-500 font-inter space-y-0.5 pt-1 border-t border-slate-200/70">
+                    ${item.enWhenToUse.map(ew => `<li>${ew}</li>`).join("")}
+                  </ul>
+                ` : ""}
+              </div>
+
+              <!-- Register Tip -->
+              <div class="text-xs bg-amber-50/80 text-amber-950 p-3 rounded-xl border border-amber-200">
+                <span class="font-extrabold">⚠️ 말투 주의:</span> ${item.registerTip}
+              </div>
+
+              <!-- Dialogue Example -->
+              <div class="text-xs bg-indigo-50/60 text-slate-800 p-3.5 rounded-xl border border-indigo-100 space-y-1.5">
+                <div class="flex items-center justify-between">
+                  <span class="font-extrabold text-indigo-900">💬 실전 대화</span>
+                  <button onclick="speakKorean(\`${item.dialogueExample.replace(/\n/g, " ").replace(/"/g, "'")}\`)"
+                    class="px-2 py-0.5 rounded bg-white hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-[11px] font-bold transition">
+                    🔊 대화 듣기
+                  </button>
+                </div>
+                <p class="whitespace-pre-line font-medium leading-relaxed">${item.dialogueExample}</p>
+                ${state.showEnglish ? `<p class="whitespace-pre-line text-[11px] text-slate-500 font-inter pt-1 border-t border-indigo-100">${item.enDialogueExample}</p>` : ""}
+              </div>
+            </div>
+
+            <!-- Action Button -->
+            <div class="pt-2 border-t border-slate-100 flex justify-end">
+              <button onclick="jumpToLevel7Quiz('${item.id}')"
+                class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-indigo-700 text-white text-xs font-bold transition flex items-center justify-center gap-1.5">
+                <span>📝 이 표현으로 실전 퀴즈 풀기 →</span>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    /**
+     * 9. TAB 3: ROADMAP RENDERING
+     */
+    function renderRoadmap() {
+      const container = document.getElementById("roadmap-cards");
+      container.innerHTML = CURRICULUM.map(lvl => `
+        <div class="${lvl.isSpecial ? "md:col-span-2 bg-gradient-to-r from-amber-50 via-rose-50 to-indigo-50 border-2 border-amber-400" : "bg-paper/60 border border-slate-200"} rounded-2xl p-5 space-y-2.5">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-1 rounded-lg ${lvl.isSpecial ? "bg-gradient-to-r from-amber-500 to-rose-600" : "bg-indigo-600"} text-white text-xs font-inter font-bold">
+                ${lvl.code}
+              </span>
+              ${lvl.isSpecial ? `<span class="px-2 py-0.5 rounded-full bg-slate-900 text-amber-300 text-[10px] font-inter font-extrabold">★ ${lvl.badgeText}</span>` : ""}
+            </div>
+            <span class="text-xs font-bold ${lvl.isSpecial ? "text-rose-700 bg-white border-rose-200" : "text-teal-700 bg-teal-50 border-teal-200"} px-2.5 py-0.5 rounded-full border">
+              ${lvl.krSchoolMap}
+            </span>
+          </div>
+          <div>
+            <h3 class="font-extrabold text-base text-slate-900">${lvl.title}</h3>
+            <p class="text-xs font-inter text-slate-500">${lvl.enTitle}</p>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">${lvl.description}</p>
+          <div class="pt-1">
+            <button onclick="selectLevel(${lvl.level}); switchTab('practice');"
+              class="text-xs font-bold ${lvl.isSpecial ? "text-rose-700 hover:text-rose-900" : "text-indigo-600 hover:text-indigo-800"} underline">
+              이 레벨 문제 풀러 가기 →
+            </button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    /**
+     * 10. TAB 4: REVIEW NOTEBOOK (오답 노트 & 북마크)
+     */
+    function setReviewFilter(mode) {
+      state.reviewFilter = mode;
+      renderReview();
+    }
+
+    function removeFromWrongNotebook(qId) {
+      state.progress.wrongIds = state.progress.wrongIds.filter(id => id !== qId);
+      saveState();
+      updateHeaderUI();
+      renderReview();
+      showToast("오답 노트에서 학습 완료 처리했습니다.", "success");
+    }
+
+    function jumpToQuestion(qId) {
+      const q = ALL_QUESTIONS.find(item => item.id === qId);
+      if (!q) return;
+      state.selectedLevel = q.level;
+      state.selectedLv7Category = "ALL";
+      state.activeQuestionId = q.id;
+      switchTab("practice");
+    }
+
+    function renderReview() {
+      const wrongIds = state.progress.wrongIds;
+      const bookmarkIds = state.progress.bookmarks;
+
+      document.getElementById("nb-count-wrong").textContent = wrongIds.length;
+      document.getElementById("nb-count-bookmark").textContent = bookmarkIds.length;
+
+      const btnW = document.getElementById("nb-filter-wrong");
+      const btnB = document.getElementById("nb-filter-bookmark");
+      if (state.reviewFilter === "wrong") {
+        btnW.className = "px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-rose-600 text-white transition";
+        btnB.className = "px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition";
+      } else {
+        btnW.className = "px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition";
+        btnB.className = "px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-500 text-white transition";
+      }
+
+      const targetIds = state.reviewFilter === "wrong" ? wrongIds : bookmarkIds;
+      const listEl = document.getElementById("review-list");
+
+      if (targetIds.length === 0) {
+        listEl.innerHTML = `
+          <div class="bg-white rounded-2xl border border-slate-200 p-10 text-center space-y-2">
+            <div class="text-3xl">${state.reviewFilter === "wrong" ? "✨" : "📑"}</div>
+            <h3 class="font-bold text-slate-800 text-base">
+              ${state.reviewFilter === "wrong" ? "현재 기록된 오답 문항이 없습니다!" : "저장된 북마크 문항이 없습니다."}
+            </h3>
+            <p class="text-xs text-slate-500">레벨별 문제 풀이 또는 K-컬처 도감에서 복습할 항목을 저장해 보세요.</p>
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = targetIds.map(id => {
+        const q = ALL_QUESTIONS.find(item => item.id === id);
+        if (!q) return "";
+        const isLv7 = q.level === 7;
+        return `
+          <div class="bg-white rounded-2xl border ${isLv7 ? "border-amber-300" : "border-slate-200"} p-5 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="space-y-1">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="px-2 py-0.5 rounded ${isLv7 ? "bg-amber-100 text-amber-900" : "bg-indigo-50 text-indigo-700"} text-xs font-bold">
+                  LEVEL ${q.level} · ${q.category}
+                </span>
+                <span class="text-xs font-inter text-slate-400">${q.id}</span>
+              </div>
+              <h4 class="font-bold text-sm sm:text-base text-slate-900">
+                ${isLv7 ? `“${q.quote}” — ${q.realNuance}` : q.prompt}
+              </h4>
+              <p class="text-xs text-slate-600">📌 ${q.grammarNote}</p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button onclick="jumpToQuestion('${q.id}')" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold transition">
+                문제 풀기
+              </button>
+              ${state.reviewFilter === "wrong" ? `
+                <button onclick="removeFromWrongNotebook('${q.id}')" class="px-3.5 py-2 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 text-xs font-bold transition">
+                  ✓ 암기 완료
+                </button>
+              ` : `
+                <button onclick="toggleBookmark('${q.id}')" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
+                  북마크 해제
+                </button>
+              `}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    /**
+     * 11. JSON EXPORT / IMPORT / RESET
+     */
+    function openBackupModal() {
+      document.getElementById("backup-modal").classList.remove("hidden");
+    }
+    function closeBackupModal() {
+      document.getElementById("backup-modal").classList.add("hidden");
+    }
+
+    function exportProgressJSON() {
+      const dataStr = JSON.stringify(state.progress, null, 2);
+      const blob = new Blob([dataStr], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `klanguage_1000je_backup_${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("학습 백업 JSON 파일이 다운로드되었습니다.", "success");
+    }
+
+    function importProgressJSON(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const imported = JSON.parse(e.target.result);
+          if (imported && typeof imported.solved === "object") {
+            state.progress = {
+              solved: imported.solved || {},
+              wrongIds: Array.isArray(imported.wrongIds) ? imported.wrongIds : [],
+              bookmarks: Array.isArray(imported.bookmarks) ? imported.bookmarks : []
+            };
+            saveState();
+            updateHeaderUI();
+            renderAll();
+            closeBackupModal();
+            showToast("학습 기록이 성공적으로 복원되었습니다!", "success");
+          } else {
+            showToast("올바른 백업 파일 형식이 아닙니다.", "error");
+          }
+        } catch (err) {
+          showToast("JSON 파일을 읽는 중 오류가 발생했습니다.", "error");
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function resetAllProgress() {
+      state.progress = { solved: {}, wrongIds: [], bookmarks: [] };
+      saveState();
+      updateHeaderUI();
+      renderAll();
+      closeBackupModal();
+      showToast("모든 학습 기록이 초기화되었습니다.", "info");
+    }
+
+    /**
+     * 12. KEYBOARD SHORTCUTS (1-4 select option, Enter next question)
+     */
+    document.addEventListener("keydown", (e) => {
+      if (state.activeTab !== "practice") return;
+      if (["INPUT", "SELECT", "TEXTAREA"].includes(document.activeElement?.tagName)) return;
+
+      const filtered = getFilteredQuestions();
+      const q = ALL_QUESTIONS.find(item => item.id === state.activeQuestionId) || filtered[0];
+      if (!q) return;
+
+      if (["1", "2", "3", "4"].includes(e.key)) {
+        const optIdx = parseInt(e.key, 10) - 1;
+        submitAnswer(q.id, optIdx);
+      } else if (e.key === "Enter") {
+        const currentIdx = filtered.findIndex(item => item.id === q.id);
+        if (currentIdx < filtered.length - 1) {
+          selectQuestion(filtered[currentIdx + 1].id);
+        }
+      }
+    });
+
+    function renderAll() {
+      if (state.activeTab === "practice") renderPractice();
+      if (state.activeTab === "kculture") renderKCultureGuide();
+      if (state.activeTab === "roadmap") renderRoadmap();
+      if (state.activeTab === "review") renderReview();
+    }
+
+    // Initialize App
+    window.addEventListener("DOMContentLoaded", () => {
+      loadState();
+      updateHeaderUI();
+      renderAll();
+    });
+  </script>
+</body>
+</html>

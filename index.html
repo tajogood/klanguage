@@ -2507,7 +2507,7 @@ const ALL_QUESTIONS = [...STANDARD_QUESTIONS, ...LEVEL7_KCULTURE_ITEMS];
       }, 2400);
     }
 
-    function speakKorean(text) {
+    function speakKorean(text,rate=0.93) {
       if (!("speechSynthesis" in window)) {
         showToast("이 브라우저는 음성 합성을 지원하지 않습니다.", "error");
         return;
@@ -2515,7 +2515,7 @@ const ALL_QUESTIONS = [...STANDARD_QUESTIONS, ...LEVEL7_KCULTURE_ITEMS];
       window.speechSynthesis.cancel();
       const utterance = new SpeechSynthesisUtterance(text);
       utterance.lang = "ko-KR";
-      utterance.rate = 0.93;
+      utterance.rate = rate;
       window.speechSynthesis.speak(utterance);
       showToast("🔊 한국어 음성 재생 중...", "info");
     }
@@ -2953,6 +2953,7 @@ const ALL_QUESTIONS = [...STANDARD_QUESTIONS, ...LEVEL7_KCULTURE_ITEMS];
                   </div>
                 </div>
 
+                ${detailedQuiz(q,record)}
                 <!-- SPECIAL LEVEL 7 DEEP-DIVE CARD -->
                 ${isLv7 ? `
                   <div class="kculture-box rounded-2xl p-5 sm:p-6 space-y-4">
@@ -3045,7 +3046,7 @@ const ALL_QUESTIONS = [...STANDARD_QUESTIONS, ...LEVEL7_KCULTURE_ITEMS];
 
     function submitAnswer(qId, optionIdx) {
       const q = ALL_QUESTIONS.find(item => item.id === qId);
-      if (!q) return;
+      if (!q || state.progress.solved[qId]) return;
 
       const isCorrect = optionIdx === q.answer;
       state.progress.solved[qId] = {
@@ -3518,17 +3519,20 @@ function renderLab(){
  const btn="rounded-xl border px-3 py-2 font-bold text-sm ";
  const primary="bg-indigo-600 text-white border-indigo-600";
  const plain="bg-white text-slate-800 border-slate-200";
- const tabs=["hangul","listen","roleplay","sentence","register","writing"].map((m,i)=>'<button class="'+btn+(lab.mode===m?primary:plain)+'" onclick="labMode(\''+m+'\')">'+["Hangul builder","Listening","Role-play","Sentence builder","Speech styles","Handwriting"][i]+'</button>').join("");
+ const tabs=["hangul","particle","tense","listen","roleplay","sentence","register","writing"].map((m,i)=>'<button class="'+btn+(lab.mode===m?primary:plain)+'" onclick="labMode(\''+m+'\')">'+["Hangul builder","Particles","Verb tenses","Listening","Role-play","Sentence builder","Speech styles","Handwriting"][i]+'</button>').join("");
  let body="";
- if(["sentence","register","writing"].includes(lab.mode)){body=extraLabBody();}
+ if(["particle","tense"].includes(lab.mode)){body=conceptBody();}
+ else if(["sentence","register","writing"].includes(lab.mode)){body=extraLabBody();if(lab.mode==="sentence"&&ex.checked)body+=sentenceExplanation();if(lab.mode==="register")body+=registerExplanation();}
  else if(lab.mode==="hangul"){
  const char=String.fromCharCode(44032+(lab.i*21+lab.v)*28+lab.t);
  const target=labTargets[lab.target];
  const picker=(label,arr,key)=>'<div><h3 class="font-bold mb-2">'+label+'</h3><div class="flex flex-wrap gap-2">'+arr.map((x,n)=>'<button aria-pressed="'+(lab[key]===n)+'" class="'+btn+(lab[key]===n?primary:plain)+'" onclick="labPick(\''+key+'\','+n+')">'+x+'</button>').join("")+'</div></div>';
  body='<h3 class="font-bold text-lg">Make this syllable: '+target+'</h3><p class="text-sm text-slate-600">Select an initial consonant, vowel and optional final consonant.</p><div class="flex items-center justify-center flex-wrap gap-4 bg-indigo-50 rounded-2xl p-6 text-3xl font-bold"><span>'+labInitials[lab.i]+'</span> + <span>'+labVowels[lab.v]+'</span> + <span>'+(lab.t?labFinals[lab.t]:"∅")+'</span> → <span class="text-7xl text-indigo-700">'+char+'</span></div>'+picker("Initial · 초성",labInitials,"i")+picker("Vowel · 중성",labVowels,"v")+picker("Final · 받침",labFinals,"t")+'<p aria-live="polite" class="font-bold '+(char===target?"text-teal-700":"text-slate-600")+'">'+(char===target?"Correct! 잘했어요!":"Keep building. 현재 글자: "+char)+'</p><button class="'+btn+plain+'" onclick="labSpeak()">🔊 Hear syllable</button> <button class="'+btn+primary+'" '+(char!==target?"disabled":"")+' onclick="labNext()">Next target</button>';
+  body+=hangulLayout();
  }else if(lab.mode==="listen"){
  const q=listening[lab.listen],order=[0,1,2,3].map(n=>(n+lab.listen)%4);
  body='<h3 class="font-bold text-lg">Listening '+(lab.listen+1)+' / '+listening.length+'</h3><p>Listen first, then choose the English meaning.</p><button class="'+btn+primary+'" onclick="labSpeak()">🔊 Play Korean audio</button><div class="grid gap-2">'+order.map(n=>'<button class="text-left '+btn+(lab.choice===n?primary:plain)+'" onclick="labPick(\'choice\','+n+')">'+q[n+1]+'</button>').join("")+'</div>'+(lab.choice===null?"":'<div aria-live="polite" class="bg-slate-100 p-4 rounded-xl"><strong>'+(lab.choice===0?"Correct!":"Not quite — try again.")+'</strong><p>'+q[0]+'</p><p>'+q[1]+'</p></div><button class="'+btn+primary+'" onclick="labNext()">Next audio</button>');
+  body+=exButton("Slow audio","listenSlow()");if(lab.choice!==null)body+=listenBreakdown();
  }else{
  const sc=scenarios[lab.scene],q=sc.steps[lab.step],order=[0,1,2].map(n=>(n+lab.scene+lab.step)%3);
  body='<div class="flex flex-wrap gap-2">'+scenarios.map((x,n)=>'<button class="'+btn+(lab.scene===n?primary:plain)+'" onclick="labScene('+n+')">'+x.title+'</button>').join("")+'</div><h3 class="font-bold">'+sc.title+' · '+(lab.step+1)+' / '+sc.steps.length+'</h3><div class="bg-indigo-50 rounded-xl p-5"><p class="text-xl font-bold">'+q[0]+'</p><p class="text-sm">'+q[1]+'</p><button class="'+btn+plain+'" onclick="labSpeak()">🔊 Listen</button></div><div class="grid gap-2">'+order.map(n=>'<button class="text-left '+btn+(lab.reply===n?primary:plain)+'" onclick="labPick(\'reply\','+n+')">'+q[n+2]+'</button>').join("")+'</div>'+(lab.reply===null?"":'<p aria-live="polite" class="p-3 bg-slate-100 rounded-xl">'+(lab.reply===0?"Correct! "+q[5]:"Try again. Choose a reply that fits the situation.")+'</p><button '+(lab.reply!==0?"disabled":"")+' class="'+btn+primary+'" onclick="labNext()">Continue →</button>');
@@ -3563,6 +3567,73 @@ function extraLabBody(){
 }
 function clearTrace(){const c=document.getElementById("traceCanvas");if(c)c.getContext("2d").clearRect(0,0,c.width,c.height)}
 function bindTrace(){const c=document.getElementById("traceCanvas");if(!c)return;const ctx=c.getContext("2d");if(!ctx)return;ctx.lineWidth=12;ctx.lineCap="round";ctx.lineJoin="round";ctx.strokeStyle="#4338ca";let drawing=false;function point(e){const r=c.getBoundingClientRect();return [(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height]}c.onpointerdown=e=>{drawing=true;c.setPointerCapture(e.pointerId);const p=point(e);ctx.beginPath();ctx.moveTo(...p);ctx.lineTo(p[0]+.1,p[1]+.1);ctx.stroke()};c.onpointermove=e=>{if(drawing){ctx.lineTo(...point(e));ctx.stroke()}};c.onpointerup=c.onpointercancel=()=>drawing=false}
+
+
+const particleLessons=[
+{title:"Subject · 이/가",rule:"Use 이 after a final consonant (받침), 가 after a vowel. These mark the grammatical subject, often identifying who or what.",words:[["책","이","두꺼워요.","The book is thick."],["날씨","가","좋아요.","The weather is good."],["학생","이","왔어요.","A student came."],["친구","가","왔어요.","A friend came."]],pair:["이","가"]},
+{title:"Object · 을/를",rule:"Use 을 after 받침, 를 after a vowel. These mark what the verb acts on.",words:[["밥","을","먹어요.","I eat rice."],["커피","를","마셔요.","I drink coffee."],["책","을","읽어요.","I read a book."],["영화","를","봐요.","I watch a movie."]],pair:["을","를"]},
+{title:"Topic · 은/는",rule:"Use 은 after 받침, 는 after a vowel. These introduce a topic or contrast; they do not simply mean subject.",words:[["한국","은","처음이에요.","As for Korea, it is my first visit."],["저","는","학생이에요.","As for me, I am a student."],["오늘","은","쉬어요.","Today, I rest."],["커피","는","좋아해요.","As for coffee, I like it."]],pair:["은","는"]},
+{title:"Location · 에/에서",rule:"에 marks a destination or location of existence; 에서 marks the place where an activity occurs. Here the choice depends on meaning, not 받침.",words:[["학교","에","가요.","I go to school."],["학교","에서","공부해요.","I study at school."],["집","에","있어요.","I am at home."],["집","에서","요리해요.","I cook at home."]],pair:["에","에서"]}];
+const tenseLessons=[
+["먹다","먹어요","먹었어요","먹을 거예요","eat","먹- ends in a consonant; use -어요, -었어요 and -을 거예요."],
+["가다","가요","갔어요","갈 거예요","go","가 + 아요 contracts to 가요; 가 + 았어요 contracts to 갔어요."],
+["보다","봐요","봤어요","볼 거예요","watch / see","보 + 아요 contracts to 봐요; 보 + 았어요 contracts to 봤어요."],
+["공부하다","공부해요","공부했어요","공부할 거예요","study","하다 changes to 해요 in polite present and 했어요 in polite past."],
+["읽다","읽어요","읽었어요","읽을 거예요","read","읽- ends in a consonant; use -을 거예요 for a future plan."]];
+const soundChunks=[
+[["지하철역이","subway station (subject)"],["어디예요?","where is it?"]],
+[["따뜻한","hot"],["커피","coffee"],["한 잔","one cup"],["주세요.","please give me"]],
+[["카드로","by card"],["계산할게요.","I'll pay"]],
+[["다음 역에서","at the next station"],["갈아타세요.","please transfer"]],
+[["사진을","photo (object)"],["찍어도 돼요?","may I take?"]],
+[["매운 음식은","as for spicy food"],["잘 못 먹어요.","can't eat well"]],
+[["내일","tomorrow"],["다시","again"],["연락할게요.","I'll contact you"]],
+[["공연은","the performance"],["일곱 시에","at seven"],["시작해요.","starts"]]];
+let learn={particle:0,word:0,answer:null,tense:0,time:0,showHint:false};
+function learnParticle(i){learn.particle=i;learn.word=0;learn.answer=null;renderLab()}
+function learnWord(i){learn.word=i;learn.answer=null;renderLab()}
+function learnAnswer(i){learn.answer=i;renderLab()}
+function learnTense(i){learn.tense=i;renderLab()}
+function learnTime(i){learn.time=i;renderLab()}
+function lastJamo(word){const n=word.charCodeAt(word.length-1)-44032;return n>=0&&n<11172?labFinals[n%28]:"없음"}
+function learnHear(){if(lab.mode==="particle"){const w=particleLessons[learn.particle].words[learn.word];speakKorean(w[0]+w[1]+" "+w[2])}else{speakKorean(tenseLessons[learn.tense][learn.time+1])}}
+function conceptBody(){
+ if(lab.mode==="particle"){
+ const p=particleLessons[learn.particle],w=p.words[learn.word],last=w[0].slice(-1),j=lastJamo(w[0]),loc=learn.particle===3,correct=learn.answer!==null&&p.pair[learn.answer]===w[1];
+ const choices=p.pair.map((x,i)=>exButton(x,"learnAnswer("+i+")",learn.answer===i)).join("");
+ const feedback=learn.answer===null?"Choose a particle.":correct?"Correct! "+(loc?(w[1]==="에"?"This is a destination or place of existence.":"This is where the action happens."):(j==="없음"?"The last syllable has no final consonant.":"The last syllable has a final consonant: "+j+".")):"Not quite. "+(loc?"Look at the verb: going or existing uses 에 here; doing an activity uses 에서.":last+" "+(j==="없음"?"ends in a vowel.":"has final consonant "+j+".")+" Use "+w[1]+".");
+ return '<h3 class="text-xl font-bold">Particles: understand the rule</h3><div class="flex flex-wrap gap-2">'+particleLessons.map((x,i)=>exButton(x.title,"learnParticle("+i+")",learn.particle===i)).join("")+'</div><p class="bg-indigo-50 p-4 rounded-xl">'+p.rule+'</p><div class="flex flex-wrap gap-2">'+p.words.map((x,i)=>exButton(x[0]+" · "+(i+1),"learnWord("+i+")",learn.word===i)).join("")+'</div><div class="rounded-xl border p-4 space-y-3"><div class="flex flex-wrap items-center gap-2 text-xl font-bold"><span class="bg-slate-100 rounded-lg p-3">'+w[0]+'</span><span class="border-2 border-indigo-400 rounded-lg p-3">'+(learn.answer===null?"?":p.pair[learn.answer])+'</span><span>'+w[2]+'</span></div><p>'+w[3]+'</p>'+(loc?'<div class="text-sm text-indigo-800">Meaning clue: '+(w[1]==="에"?"destination / existence":"activity location")+'</div>':'<div class="text-sm">Last syllable <strong>'+last+'</strong> → 받침: <strong>'+(j==="없음"?"none":j)+'</strong></div>')+'<div class="flex gap-2">'+choices+'</div><p aria-live="polite" class="font-bold '+(correct?"text-teal-700":"text-slate-700")+'">'+feedback+'</p>'+(correct?exButton("Hear sentence","learnHear()")+exButton("Next example","learnWord("+((learn.word+1)%p.words.length)+")",true):"")+'</div>';
+ }
+ const q=tenseLessons[learn.tense],time=["Present · 오늘","Past · 어제","Future · 내일"],adverbs=["오늘","어제","내일"];return '<h3 class="text-xl font-bold">Verb time machine</h3><p>Keep the meaning of a verb and change its ending to express time. Future forms here express a plan or expectation.</p><div class="flex flex-wrap gap-2">'+tenseLessons.map((x,i)=>exButton(x[0],"learnTense("+i+")",learn.tense===i)).join("")+'</div><div class="grid grid-cols-3 gap-2">'+time.map((x,i)=>exButton(x,"learnTime("+i+")",learn.time===i)).join("")+'</div><div class="bg-indigo-50 rounded-xl p-5"><p class="text-sm">Dictionary form: '+q[0]+' · '+q[4]+'</p><p class="text-3xl font-bold mt-3">'+adverbs[learn.time]+' '+q[learn.time+1]+'</p><p class="mt-3">'+q[5]+'</p></div>'+exButton("Listen","learnHear()")+ '<div class="grid grid-cols-3 gap-2 text-sm">'+q.slice(1,4).map((x,i)=>'<div class="border p-2 rounded-lg '+(learn.time===i?"border-indigo-500 bg-indigo-50":"")+'">'+time[i]+'<br><strong>'+x+'</strong></div>').join("")+'</div>';
+}
+function hangulLayout(){
+ const vert=[0,1,2,3,4,5,6,7,20].includes(lab.v),horizontal=[8,12,13,17,18].includes(lab.v);
+ const a=labInitials[lab.i],b=labVowels[lab.v],c=lab.t?labFinals[lab.t]:"",t=labTargets[lab.target].charCodeAt(0)-44032;
+ const target=[Math.floor(t/588),Math.floor(t%588/28),t%28];
+ const cell=(x,y,w,h,label,value,color)=>'<g><rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="8" fill="'+color+'" opacity=".15"/><text x="'+(x+w/2)+'" y="'+(y+h*.6)+'" text-anchor="middle" font-size="34" fill="#1e293b">'+value+'</text><text x="'+(x+w/2)+'" y="'+(y+h-5)+'" text-anchor="middle" font-size="9" fill="#475569">'+label+'</text></g>';
+ const h=c?104:148;let cells=vert?cell(8,8,72,h,"initial",a,"#6366f1")+cell(84,8,72,h,"vowel",b,"#0d9488"):horizontal?cell(8,8,148,h/2-2,"initial",a,"#6366f1")+cell(8,8+h/2,148,h/2,"vowel",b,"#0d9488"):cell(8,8,72,h/2,"initial",a,"#6366f1")+cell(8,8+h/2,148,h/2,"vowel",b,"#0d9488");
+ if(c)cells+=cell(8,116,148,44,"final",c,"#d97706");
+ const hint=lab.i!==target[0]?"Start with initial "+labInitials[target[0]]+".":lab.v!==target[1]?"Now choose vowel "+labVowels[target[1]]+".":lab.t!==target[2]?"Choose "+(target[2]?labFinals[target[2]]:"no final consonant")+".":"All three parts match!";
+ return '<div class="grid grid-cols-[120px_1fr] sm:grid-cols-[180px_1fr] gap-3 items-center border rounded-xl p-3"><svg viewBox="0 0 164 168" class="w-full" aria-label="Syllable block layout">'+cells+'</svg><div><strong>Why this shape?</strong><p class="text-sm mt-1">'+(vert?"Vertical vowels sit to the right of the initial.":horizontal?"Horizontal vowels sit below the initial.":"Compound vowels wrap around the initial.")+' '+(c?"The final consonant goes underneath.":"There is no final consonant in this block.")+'</p>'+exButton(learn.showHint?"Hide hint":"Show next hint","toggleLearnHint()")+(learn.showHint?'<p class="text-sm font-bold text-indigo-700 mt-2">'+hint+'</p>':"")+'</div></div>';
+}
+function toggleLearnHint(){learn.showHint=!learn.showHint;renderLab()}
+function listenBreakdown(){return '<div class="rounded-xl border p-3 space-y-2"><strong>Listen in chunks · meaning and rhythm</strong>'+soundChunks[lab.listen].map((c,i)=>'<div class="flex items-center gap-2"><button class="rounded-lg border px-2 py-1" onclick="hearChunk('+i+')">▶ '+c[0]+'</button><span class="text-sm">'+c[1]+'</span></div>').join("")+'<p class="text-xs text-slate-500">Listen to each chunk, then replay the whole sentence.</p></div>'}
+function hearChunk(i){speakKorean(soundChunks[lab.listen][i][0],.75)}
+function listenSlow(){speakKorean(listening[lab.listen][0],.65)}
+const sentenceWhy=["저는 sets the topic, 어제 sets time, 비빔밥을 marks the object and 먹었어요 is the past-tense verb.","저는 marks the topic; 학교에 marks the destination; 가요 is the verb.","오늘 sets the time; 날씨가 marks the subject; 좋아요 describes its state.","커피 is the item; 두 잔 is the quantity; 주세요 makes a polite request.","저는 sets the topic; 한국어를 is the object; 배우고 싶어요 expresses desire.","지하철역이 is the subject; 어디에 asks location; 있어요 expresses existence.","지금 sets time; 영화를 marks the object; 보고 있어요 expresses an ongoing action.","비가 와서 gives the reason; 집에 marks location; 있었어요 expresses past existence."];
+function sentenceExplanation(){return '<div class="rounded-xl bg-indigo-50 p-4"><strong>Why this order?</strong><p class="text-sm mt-2">'+sentenceWhy[ex.sentence]+'</p><p class="text-xs mt-2">Korean often places the predicate last. Particles indicate the role of nouns, allowing some flexibility in word order.</p></div>'}
+function registerExplanation(){return '<div class="grid gap-2">'+styles[ex.register].slice(1,4).map((x,i)=>'<div class="border rounded-lg p-3 '+(ex.style===i?"bg-indigo-50 border-indigo-400":"")+'"><small>'+["해체 · casual","해요체 · polite","하십시오체 · formal polite"][i]+'</small><p class="font-bold">'+x+'</p></div>').join("")+'<p class="text-xs">Politeness and subject honorification are different: -시- honors the subject; sentence endings express speech style. Relationship and context matter, not age alone.</p></div>'}
+function detailedQuiz(q,record){
+ const chosen=q.options[record.selected],right=q.options[q.answer];
+ let html='<section class="rounded-xl border border-indigo-200 bg-indigo-50 p-4 space-y-2"><h4 class="font-bold">Learn from this answer · 왜 맞을까요?</h4>';
+ if(!record.isCorrect)html+='<p class="text-sm"><strong>Your choice:</strong> '+chosen+'<br><strong>Best answer:</strong> '+right+'</p>';
+ html+='<p class="text-sm">'+(q.enExplanation||q.explanation)+'</p>';
+ if(q.level===7)html+='<p class="text-sm"><strong>Use it in context:</strong> '+q.dialogueExample+'</p><p class="text-sm">'+q.enDialogueExample+'</p><p class="text-xs">'+q.enRegisterTip+'</p>';
+ else if(q.level<=2)html+='<p class="text-sm">Try changing the noun or verb in the interactive lab and compare the result.</p><button class="bg-indigo-600 text-white rounded-lg px-3 py-2 text-sm font-bold" onclick="openConcept('+q.level+')">Practice the rule →</button>';
+ else html+='<p class="text-sm">Read the sentence again. Identify the clue that supports the answer before retrying.</p>';
+ return html+'</section>';
+}
+function openConcept(level){switchTab("lab");labMode(level===1?"hangul":"particle")}
 
 // Initialize App
     window.addEventListener("DOMContentLoaded", () => {
